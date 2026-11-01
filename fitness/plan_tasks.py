@@ -1,8 +1,10 @@
 """Taskwarrior als Task-DB pro Klient: geplante Plan-Einheiten (Vorkommen) als Tasks.
 
 Quelle ist der lokale Runtime-Stand (Makrozyklen + Workouts unter ~/.aos/fitness/users/<uid>/),
-Ziel eine eigene Taskwarrior-DB je Klient: ~/.aos/fitness/users/<uid>/taskwarrior/. Einseitig
-(lokal → Taskwarrior), idempotent, ohne Firestore. Die Vorkommen-Logik spiegelt
+Ziel eine eigene Taskwarrior-DB je Klient: ~/.local/Klienten/<klient-id>/tw-data/ (der Klient wird über die
+``firebase_uid`` in ``client.json`` gefunden; ~/.aos/fitness wird nach Firestore gepusht, die DB gehört nicht dorthin).
+Ohne Klienten-Ordner bleibt der bisherige Ort ~/.aos/fitness/users/<uid>/taskwarrior/. Einseitig
+(lokal → Taskwarrior), idempotent. Der Abgleich mit Firestore steht in ``fitness/task_sync.py``. Die Vorkommen-Logik spiegelt
 src/views/Plan/lib/occurrences.js (±1-Tag-Fenster, Offenes bleibt offen, Nachholen).
 
   scheduled = Vortag 00:00 · due = Plantag 23:59 · erledigt = `task done` mit Abschlusszeit
@@ -11,6 +13,8 @@ src/views/Plan/lib/occurrences.js (±1-Tag-Fenster, Offenes bleibt offen, Nachho
 from __future__ import annotations
 
 import json
+import os
+import shutil
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
@@ -22,6 +26,9 @@ WINDOW = 1
 BACKLOG_DAYS = 28
 PROJECT = "fitness.plan"
 TAGS = {"fitness", "plan"}
+
+KLIENTEN_DIR = Path(os.environ.get("KLIENTEN_DIR", Path.home() / ".local" / "Klienten"))
+PLAN_UDAS = ("occkey", "planid", "routineid", "workoutid")
 
 app = typer.Typer(help="Plan-Einheiten eines Klienten nach Taskwarrior synchronisieren.")
 
@@ -117,16 +124,48 @@ def desired(runtime: Path, uid: str, today: date) -> dict[str, dict[str, Any]]:
     return want
 
 
+def client_dir(uid: str) -> Path | None:
+    """Klienten-Ordner (~/.local/Klienten/<id>) zur firebase_uid, None wenn es keinen gibt."""
+    for cj in sorted(KLIENTEN_DIR.glob("*/client.json")):
+        try:
+            if json.loads(cj.read_text("utf-8")).get("firebase_uid") == uid:
+                return cj.parent
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def task_base(runtime: Path, uid: str) -> Path:
+    """Ordner der Task-DB eines Klienten: ``<Klienten-Ordner>/tw-data``. Eine bestehende DB am alten Ort
+    (``<runtime>/users/<uid>/taskwarrior``) wird einmalig dorthin verschoben. Ohne Klienten-Ordner bleibt der alte Ort."""
+    old = runtime / "users" / uid / "taskwarrior"
+    folder = client_dir(uid)
+    if folder is None:
+        return old
+    new = folder / "tw-data"
+    if old.exists() and not new.exists():
+        shutil.move(str(old), str(new))
+    return new
+
+
+def _write_rc(rc: Path, data: Path) -> None:
+    """taskrc anlegen bzw. ergänzen: eigene Zeilen (z. B. die UDAs der aos-Maps) bleiben erhalten."""
+    keep = [line for line in (rc.read_text("utf-8").splitlines() if rc.exists() else [])
+            if line.strip() and not line.startswith("data.location=")]
+    wanted = ["confirmation=off", "verbose=nothing", "hooks=off"]
+    for name in PLAN_UDAS:
+        wanted += [f"uda.{name}.type=string", f"uda.{name}.label={name}"]
+    lines = [f"data.location={data}", *keep, *[line for line in wanted if line not in keep]]
+    rc.write_text("\n".join(lines) + "\n")
+
+
 def _taskwarrior(runtime: Path, uid: str):
     from tasklib import TaskWarrior
 
-    base = runtime / "users" / uid / "taskwarrior"
+    base = task_base(runtime, uid)
     (base / "data").mkdir(parents=True, exist_ok=True)
     rc = base / "taskrc"
-    rc.write_text(
-        f"data.location={base / 'data'}\nconfirmation=off\nverbose=nothing\nhooks=off\n"
-        + "".join(f"uda.{n}.type=string\nuda.{n}.label={n}\n" for n in ("occkey", "planid", "routineid", "workoutid"))
-    )
+    _write_rc(rc, base / "data")
     return TaskWarrior(data_location=str(base / "data"), create=True, taskrc_location=str(rc))
 
 
