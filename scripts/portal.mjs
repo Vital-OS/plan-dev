@@ -166,8 +166,8 @@ const REDIRECT = `<!doctype html><meta charset="utf-8"><title>VitalOS App-Links<
 function navLinks(extra = []) {
   const links = [
     ["Org (nimmsel23/vos)", "https://github.com/nimmsel23/vos"],
-    ["Entwicklungsdashboard", "https://nimmsel23.github.io/vitalos/"],
-    ["App-Links & APKs", "https://nimmsel23.github.io/vitalos/apps.html"],
+    ["Entwicklungsdashboard", "https://vital-os.github.io/vitalos/"],
+    ["App-Links & APKs", "https://vital-os.github.io/vitalos/apps.html"],
     ["Org-Dashboards", "https://vos-dev-dashboards.web.app"],
     ...extra,
   ];
@@ -247,8 +247,8 @@ if (flag("--all")) {
   write(path.join(metaRoot, "portal/index.html"), dash);
   // GitHub Pages publiziert nur /docs — stabiler Spiegel + Raw-Links aufs Overlay.
   const pagesDash = dash
-    .replaceAll('href="./registry.json"', 'href="https://github.com/nimmsel23/vitalos/blob/master/portal/registry.json"')
-    .replaceAll('href="./dev-status.json"', 'href="https://github.com/nimmsel23/vitalos/blob/master/portal/dev-status.json"');
+    .replaceAll('href="./registry.json"', 'href="https://github.com/Vital-OS/vitalos/blob/master/portal/registry.json"')
+    .replaceAll('href="./dev-status.json"', 'href="https://github.com/Vital-OS/vitalos/blob/master/portal/dev-status.json"');
   write(path.join(metaRoot, "docs/apps.html"), pagesDash);
   // Alter Pfad bleibt als Weiterleitung, damit bestehende Links nicht brechen.
   write(path.join(metaRoot, "docs/dev-dashboard.html"), REDIRECT);
