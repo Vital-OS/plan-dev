@@ -1,4 +1,7 @@
-# Check für Plan: Build auf jedem PR/dev-Push, ohne Deploy und ohne Firebase-Secrets.
+# Check für Plan: Build auf jedem PR gegen master (und coach) und auf jedem Push
+# auf master, ohne Deploy und ohne Firebase-Secrets. Kein dev-Trigger mehr
+# (Entscheid 2026-11-30, trunk-basiert): nur so findet auto-shell-pins einen
+# grünen master-Commit.
 #
 # Gleicher Aufbau wie deploy-plan.yml (Preview Plan), aber ohne Pfadfilter und ohne Deploy
 # (Muster aus fitness-dev/check.yml). Lint läuft hier bewusst nicht mit: der Preview-Build
@@ -9,9 +12,9 @@ name: Check (Plan)
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
   pull_request:
-    branches: [master, dev, coach]
+    branches: [master, coach]
 
 concurrency:
   group: check-${{ github.ref }}
@@ -36,7 +39,7 @@ jobs:
       - name: fitness-dev auschecken
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/fitness-dev
+          repository: Vital-OS/fitness-dev
           ref: ${{ steps.fitref.outputs.ref }}
           path: .fitness-dev
           token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -67,7 +70,7 @@ jobs:
       - name: Nachbar 6pack-dev auschecken
         run: |
           git clone --depth 1 --branch master \
-            "https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/nimmsel23/6pack-dev.git" \
+            "https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/Vital-OS/6pack-dev.git" \
             "$GITHUB_WORKSPACE/../6pack-dev"
 
       - uses: pnpm/action-setup@v4
