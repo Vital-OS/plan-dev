@@ -7,8 +7,8 @@ Stand: 2026-11-09. Ehrliche Bestandsaufnahme (Repo + App), kein Wunschdenken.
 | | |
 |---|---|
 | **Rolle** | Brücke Fitness↔Coach — geteilter Plan-/Editor-Code („Fitness-Code für Coach“) |
-| **Repo** | `~/dev/plan-dev` → `nimmsel23/plan-dev` |
-| **Branch** | `dev` @ `3fd427b5` — sync mit `origin/dev` |
+| **Repo** | `~/dev/plan-dev` → `Vital-OS/plan-dev` |
+| **Branch** | `master` (einziger Hauptbranch). `dev` bleibt liegen, wird nicht benutzt |
 | **Pkg** | `plan` 3.0.0 |
 | **Nicht** | eigenes Local-Backend, Catalog-Python, Schmiede-Betrieb |
 
@@ -31,7 +31,7 @@ Stand: 2026-11-09. Ehrliche Bestandsaufnahme (Repo + App), kein Wunschdenken.
 
 ## Repo-Zustand
 
-- **Sauber gepusht** auf `origin/dev` (Breakthrough in `ARCHITECTURE.md`)
+- **Sauber gepusht** auf `origin/master` (Breakthrough in `ARCHITECTURE.md`)
 - Untracked Restarchive: `archive/6pack-kopie-2026-11-06/`,
   `archive/fitness-kb-kopie-2026-11-06/` (nicht committen nötig)
 - Fork-Schuld archiviert: `archive/fitness-fork-schuld-2026-11-09/`
@@ -41,13 +41,13 @@ Stand: 2026-11-09. Ehrliche Bestandsaufnahme (Repo + App), kein Wunschdenken.
 
 ## Release
 
-`dev` → `master` (CI automerge) → Shell via `vos-release plan`.
+PR gegen `master` (Org-Bot bei grünen Checks) → Shell via `vos-release plan`.
 Coach-Pointer (`modules/plan`) bewusst bumpen — kein Auto-Bump.
 
 ## Offen / Drift
 
 - Fork-Backend-Reste weiter nicht füttern
-- Coach-Submodul-Pin (`modules/plan`) kann hinter `plan-dev/dev` liegen —
+- Coach-Submodul-Pin (`modules/plan`) kann hinter `plan-dev/master` liegen —
   Pointer-Hygiene bei Plan-Releases prüfen
 - Große Archive unter `archive/` aufräumen oder `.gitignore`n
 

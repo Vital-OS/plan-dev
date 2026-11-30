@@ -1,9 +1,9 @@
 # Plan development and Fitness integration
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine: Check → automerge-pr → automerge → Deploy (CI.md §1).
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine: Check auf PR und auf `master` → Org-Bot mergt grün → Deploy (`Live Deploy (Plan master)`). Kein Promote `dev` → `master` mehr (Entscheid 30.11.2026).
 
 - Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
-- `~/plan-dev` on `dev` is the canonical working checkout for the Plan mini-app.
+- `~/plan-dev` auf `master` ist der kanonische Checkout der Plan-Mini-App. Agenten arbeiten auf `codex/`, `vibe/`, `claude/`, `research/`, `orch/` und öffnen PRs direkt gegen `master`. Den Branch `dev` weder neu anlegen noch löschen.
 - **Plan-App = Plan-App** (Strong-ähnliche Bedienung): Templates, Routinen, Pläne.
   Das ist **keine Trainings-App** — Trainieren/Logging lebt woanders (u. a.
   fitness-dev). Nichts ungefragt wegräumen; „optionales Feature“-Geschwafel vermeiden.
@@ -30,17 +30,19 @@
 <!-- release-weg:start -->
 ## Release-Weg und Branches (Plan)
 
-Stand 2026-11-09. Ausführlich: `~/vitalos/docs/DEPLOYMENT.md`.
+Stand 2026-11-30. Ausführlich: `~/vitalos/docs/DEPLOYMENT.md`. Entscheid: `nimmsel23/vos` `org/DECISIONS/2026-11-30-trunk-based-dev-repos.md` (vos#187).
 
-**dev → master** (+ Shell-Pin auf `origin/master`)
+**PRs direkt gegen `master`** (+ Shell-Pin auf `origin/master`)
 
 | Branch | Rolle | Lokal |
 |---|---|---|
-| `dev` | Edits und Previews (Preview-Channel `dev`, PR-Channel je PR) | ja — dieser Klon steht fest auf `dev` |
-| `master` | **Standalone-Prod** (Hosting-Target `plan` = vos-plan.web.app); deployt nur per CI (`Live Deploy (Plan master)`) | nein, lokal nicht nötig |
+| `master` | Einziger Hauptbranch. Check auf PR und auf Push. Standalone-Prod (Hosting-Target `plan` = vos-plan.web.app) nur per CI (`Live Deploy (Plan master)`) | ja |
+| `codex/` `vibe/` `claude/` `research/` `orch/` | Agenten-Arbeit, PR gegen `master`. Org-Bot mergt bei grünen Checks | je Aufgabe |
+| `dev` | Liegt noch, wird nicht gelöscht und nicht neu angelegt. Kein Trigger, kein Preview-Kanal | nicht benutzen |
+| `coach` | PR-Ziel bleibt in Check und Preview | — |
 | `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr | nicht für Shell nutzen |
 
-- Release (automatisch): `dev` committen und pushen. Nach grünem Check promotet `automerge.yml` nach `master` und startet den Live-Deploy. Direkte Pushes auf `master` vermeiden; Hotfixes über `dev`.
+- Release: PR gegen `master`. Nach grünem Check mergt der Org-Bot. Kein `automerge.yml` (Promote) und kein `automerge-pr.yml` (Dependabot nach `dev`) mehr; beide liegen unter `.github/workflows.disabled/`. Dependabot zielt auf den Default-Branch `master`.
 - Shell: `vos-release` / `vos-ship` pinnt `origin/master` (detached im `*-app`) und bumpt den Meta-Pointer → `deploy-shell.yml`. Vorher `vos-overview`.
 - `.gitmodules` im Meta-Repo: `branch = master`. Kein Auto-Vorspulen eines App-Branches `vitalos` mehr.
 - Parallel-Branches/Worktrees nur mit Owner-Ausnahme.
@@ -101,6 +103,6 @@ Kurzfassung dauerhaft relevanten Wissens aus dem früheren Arbeitslog, thematisc
 
 ## Branch- und Merge-Regeln (Stand 2026-11-10)
 
-- Shell-Pins zeigen auf `origin/master`. Arbeitsbranch ist `dev`. Der Weg ist `dev` → `master` (Auto-Promote). Danach pinnt `vos-release` bzw. `vos-ship` `origin/master` und bumpt den Meta-Pointer.
-- CI: Kein Auto-Vorspulen von `vitalos`. Der Merge-Agent arbeitet nur auf `master`. PR-Checks laufen auf `[master, dev]`.
-- Draft-PRs gegen `dev` sind falsch geroutet, wenn `TARGET_BRANCHES` nur `master` enthält. Vorfall: PR #43, 2026-11-10. Vor dem Öffnen den Zielbranch prüfen.
+- Shell-Pins zeigen auf `origin/master`. Arbeitszweige sind `codex/`, `vibe/`, `claude/`, `research/`, `orch/`; PRs gehen direkt gegen `master`. Danach pinnt `vos-release` bzw. `vos-ship` `origin/master` und bumpt den Meta-Pointer.
+- CI: Kein Auto-Vorspulen von `vitalos`. Der Org-Bot mergt Agenten-PRs. `merge-agent.yml` liegt unter `.github/workflows.disabled/`. PR-Checks laufen auf `[master, coach]`, der Check zusätzlich auf Push nach `master`.
+- Zielbranch vor dem Öffnen eines PRs prüfen: `master` (Ausnahme `coach`, wo der Workflow ihn noch führt). Vorfall: PR #43, 2026-11-10, Draft gegen `dev`.

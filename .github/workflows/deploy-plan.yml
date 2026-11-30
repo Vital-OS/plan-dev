@@ -1,5 +1,7 @@
-# Deploy der Plan-App (Firebase Hosting, Target `plan` -> https://vos-plan.web.app)
-# bei jedem Push auf `dev`, der Frontend-Code berührt.
+# Preview der Plan-App (Firebase Hosting, Target `plan` -> https://vos-plan.web.app).
+# PR-Kanal je Pull Request bleibt (24h). Der feste Kanal `dev` entfällt
+# (Entscheid 2026-11-30, trunk-basiert). Push auf `master` baut mit, deployt
+# hier nicht: Live bleibt deploy-master.yml. Branch `coach` bleibt PR-Ziel.
 #
 # Ersetzt die geerbten Fitness-Workflows (liegen jetzt in workflows.disabled/):
 # die bauten die Fitness-App über das vitalos-Meta-Repo, nicht die Plan-App.
@@ -9,18 +11,18 @@
 # (Service-Account-JSON, Rolle "Firebase Hosting Admin", Projekt fitness-aos).
 # Fehlt das Secret, baut der Job nur und überspringt den Deploy mit Warnung.
 #
-# PR-Weg (wie fitness-dev): PR -> eigener PR-Channel mit Kommentar, dev-Push -> Channel dev.
+# PR-Weg: Pull Request -> eigener PR-Channel. Kein fester Preview-Kanal mehr.
 #
-# PREVIEW statt Live (Regel 2026-10-16): echte Prod-URLs (vos-*.web.app) werden nur noch
-# aus den Meta-Repo-Pins (`*-app` auf origin/master) (~/vitalos/*-app) deployt. Dieser
-# Workflow veröffentlicht auf dem Branch `dev` ausschließlich einen 24h-Preview-Channel `dev`.
+# PREVIEW statt Live (Regel 2026-10-16): echte Prod-URLs (vos-*.web.app) kommen aus
+# deploy-master.yml bzw. den Meta-Repo-Pins. Dieser Workflow deployt nur den
+# PR-Kanal, nie den Live-Channel und nie einen Kanal `dev`.
 
 name: Preview Plan
 
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
     paths:
       - 'src/**'
       - 'plan.html'
@@ -41,7 +43,7 @@ on:
       - '!**/*.bak*'
       - '!docs/**'
   pull_request:
-    branches: [master, dev, coach]
+    branches: [master, coach]
     paths:
       - 'src/**'
       - 'plan.html'
@@ -88,7 +90,7 @@ jobs:
       - name: fitness-dev auschecken
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/fitness-dev
+          repository: Vital-OS/fitness-dev
           ref: ${{ steps.fitref.outputs.ref }}
           path: .fitness-dev
           token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -121,7 +123,7 @@ jobs:
       - name: Nachbar 6pack-dev auschecken
         run: |
           git clone --depth 1 --branch master \
-            "https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/nimmsel23/6pack-dev.git" \
+            "https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/Vital-OS/6pack-dev.git" \
             "$GITHUB_WORKSPACE/../6pack-dev"
 
       - uses: pnpm/action-setup@v4
@@ -150,8 +152,8 @@ jobs:
         if: env.FIREBASE_SA == ''
         run: echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS fehlt (oder Fork-PR) - Deploy übersprungen."
 
-      - name: Preview hosting:plan (dev-Push -> Channel dev, PR -> PR-Channel, 24h)
-        if: env.FIREBASE_SA != ''
+      - name: Preview hosting:plan (nur PR-Kanal, 24h)
+        if: env.FIREBASE_SA != '' && github.event_name == 'pull_request'
         id: firebase_deploy
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
@@ -159,5 +161,4 @@ jobs:
           firebaseServiceAccount: ${{ env.FIREBASE_SA }}
           projectId: fitness-aos
           target: plan
-          channelId: ${{ github.event_name != 'pull_request' && 'dev' || '' }}
           expires: 24h
