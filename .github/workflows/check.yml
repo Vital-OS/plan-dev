@@ -30,6 +30,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Unquotiertes 07:00 ist in YAML 1.1 ein Integer; Dependabot lehnt das ab.
+      # Fehlende directories (z. B. /functions) lassen die Update-Jobs scheitern.
+      - name: Dependabot-Config prüfen
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --disable-pip-version-check -q pyyaml || python3 -m pip install --disable-pip-version-check --break-system-packages -q pyyaml
+          python3 .github/scripts/check-dependabot.py
+
       # Gemeinsame Quellen: plan-dev/src liegt per Overlay über fitness-dev/src
       # (vite-fitness-overlay.mjs). Der Stand steht in fitness.ref (Branch oder Commit-SHA).
       - name: fitness-dev-Stand lesen
