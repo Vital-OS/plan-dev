@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-30T21:53:57+00:00",
+  "generated_at": "2026-12-01T23:03:26+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-11-30T21:53:38Z",
+   "pushed_at": "2026-12-01T18:55:18Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-10",
-    "n": 0
-   },
-   {
     "day": "2026-11-11",
-    "n": 13
+    "n": 0
    },
    {
     "day": "2026-11-12",
@@ -234,18 +230,272 @@
    {
     "day": "2026-11-30",
     "n": 2
+   },
+   {
+    "day": "2026-12-01",
+    "n": 0
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T18:56:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46720592191",
+    "sha": "f3ba106"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T18:55:24Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46720362245",
+    "sha": "038929e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-11-30T21:53:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521475815",
+    "created_at": "2026-12-01T18:55:22Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46720356421",
+    "sha": "038929e"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T07:16:38Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46597038857",
     "sha": "f3ba106"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/npm_and_yarn/catalog-ui/tailwindcss-4.3.5",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:01:00Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522717828",
+    "sha": "f297ce4"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/catalog-ui/tailwindcss-4.3.5",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:01:00Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522715899",
+    "sha": "f297ce4"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/catalog-ui/js-yaml-5.5.0",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-11-30T22:00:52Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522691956",
+    "sha": "fdc41fb"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/npm_and_yarn/catalog-ui/js-yaml-5.5.0",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:00:50Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522686944",
+    "sha": "fdc41fb"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/npm_and_yarn/catalog-ui/lucide-react-1.78.0",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:00:47Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522679098",
+    "sha": "c2cae98"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/catalog-ui/lucide-react-1.78.0",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:00:47Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522676803",
+    "sha": "c2cae98"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-c19420bd1c",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:00:30Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522621702",
+    "sha": "5db8807"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-c19420bd1c",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:00:28Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522616983",
+    "sha": "5db8807"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-c19420bd1c",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:00:28Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46522616663",
+    "sha": "5db8807"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/firebase-admin-gte-7.8.0",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:55:13Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521722815",
+    "sha": "b694a84"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/pip/firebase-admin-gte-7.8.0",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:55:11Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521718541",
+    "sha": "b694a84"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/pip/textual-gte-8.2.8",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:55:09Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521712011",
+    "sha": "b6eff5d"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/textual-gte-8.2.8",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:55:08Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521708700",
+    "sha": "b6eff5d"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/rapidfuzz-gte-3.14.6",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:55:04Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521697187",
+    "sha": "ccdfe40"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/pip/rapidfuzz-gte-3.14.6",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:55:03Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521695281",
+    "sha": "ccdfe40"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/pyyaml-gte-6.0.4",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:58Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521680731",
+    "sha": "785dcf2"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/pip/pyyaml-gte-6.0.4",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:57Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521676470",
+    "sha": "785dcf2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/typer-gte-0.29.2",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:54Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521667667",
+    "sha": "e4ed886"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/pip/typer-gte-0.29.2",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:54Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521667450",
+    "sha": "e4ed886"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:41Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521633228",
+    "sha": "fbe9e0e"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:39Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521627062",
+    "sha": "fbe9e0e"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:39Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521627035",
+    "sha": "fbe9e0e"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -261,8 +511,8 @@
     "name": "Live Deploy (Plan master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-30T21:53:40Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521460621",
     "sha": "f3ba106"
@@ -271,8 +521,8 @@
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-30T21:53:40Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521460519",
     "sha": "f3ba106"
@@ -368,16 +618,6 @@
     "sha": "005eae4"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T16:09:47Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46458653898",
-    "sha": "b54fd84"
-   },
-   {
     "name": "Merge-Agent",
     "branch": "master",
     "event": "schedule",
@@ -386,55 +626,165 @@
     "created_at": "2026-11-30T12:11:42Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46416258771",
     "sha": "b54fd84"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T14:10:18Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46271339641",
-    "sha": "aab4e6f"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T14:10:18Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46271339437",
-    "sha": "aab4e6f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-29T14:10:18Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46271339292",
-    "sha": "aab4e6f"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T14:10:18Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46271339276",
-    "sha": "aab4e6f"
    }
   ],
   "issues": [],
   "pulls": [
    {
+    "number": 57,
+    "title": "deps: bump tailwindcss from 3.4.19 to 4.3.5 in /catalog-ui",
+    "created_at": "2026-11-30T22:00:53Z",
+    "updated_at": "2026-11-30T22:00:58Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/57",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/catalog-ui/tailwindcss-4.3.5",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 56,
+    "title": "deps: bump js-yaml from 4.3.2 to 5.5.0 in /catalog-ui",
+    "created_at": "2026-11-30T22:00:44Z",
+    "updated_at": "2026-11-30T22:00:49Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/56",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/catalog-ui/js-yaml-5.5.0",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 55,
+    "title": "deps: bump lucide-react from 0.453.0 to 1.78.0 in /catalog-ui",
+    "created_at": "2026-11-30T22:00:39Z",
+    "updated_at": "2026-11-30T22:00:44Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/55",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/catalog-ui/lucide-react-1.78.0",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 54,
+    "title": "deps: bump the minor-and-patch group across 2 directories with 15 updates",
+    "created_at": "2026-11-30T22:00:21Z",
+    "updated_at": "2026-11-30T22:00:27Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/54",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-c19420bd1c",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 53,
+    "title": "deps: update firebase-admin requirement from >=6.0.0 to >=7.8.0",
+    "created_at": "2026-11-30T21:55:06Z",
+    "updated_at": "2026-11-30T21:55:10Z",
+    "labels": [
+     "dependencies",
+     "python"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/53",
+    "author": "dependabot[bot]",
+    "head": "dependabot/pip/firebase-admin-gte-7.8.0",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 52,
+    "title": "deps: update textual requirement from >=0.58.0 to >=8.2.8",
+    "created_at": "2026-11-30T21:55:01Z",
+    "updated_at": "2026-11-30T21:55:06Z",
+    "labels": [
+     "dependencies",
+     "python"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/52",
+    "author": "dependabot[bot]",
+    "head": "dependabot/pip/textual-gte-8.2.8",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 51,
+    "title": "deps: update rapidfuzz requirement from >=3.14.5 to >=3.14.6",
+    "created_at": "2026-11-30T21:54:57Z",
+    "updated_at": "2026-11-30T21:55:01Z",
+    "labels": [
+     "dependencies",
+     "python"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/51",
+    "author": "dependabot[bot]",
+    "head": "dependabot/pip/rapidfuzz-gte-3.14.6",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 50,
+    "title": "deps: update pyyaml requirement from >=6.0 to >=6.0.4",
+    "created_at": "2026-11-30T21:54:51Z",
+    "updated_at": "2026-11-30T21:54:56Z",
+    "labels": [
+     "dependencies",
+     "python"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/50",
+    "author": "dependabot[bot]",
+    "head": "dependabot/pip/pyyaml-gte-6.0.4",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 49,
+    "title": "deps: update typer requirement from >=0.9.0 to >=0.29.2",
+    "created_at": "2026-11-30T21:54:47Z",
+    "updated_at": "2026-11-30T21:54:51Z",
+    "labels": [
+     "dependencies",
+     "python"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/49",
+    "author": "dependabot[bot]",
+    "head": "dependabot/pip/typer-gte-0.29.2",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 48,
+    "title": "ci: bump the actions group with 4 updates",
+    "created_at": "2026-11-30T21:54:33Z",
+    "updated_at": "2026-11-30T21:54:38Z",
+    "labels": [
+     "dependencies",
+     "github_actions"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/pull/48",
+    "author": "dependabot[bot]",
+    "head": "dependabot/github_actions/actions-f53d73353a",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 45,
     "title": "Cutover: dashboard engine in vitalos-org",
     "created_at": "2026-11-29T14:10:14Z",
-    "updated_at": "2026-11-29T14:10:14Z",
+    "updated_at": "2026-12-01T18:56:31Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/plan-dev/pull/45",
     "author": "nimmsel23",
