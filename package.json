@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@11.3.0",
   "scripts": {
-    "predev": "pnpm run build:kb-data",
+    "predev": "pnpm run build:kb-data && pnpm run build:training-data",
     "dev": "node scripts/dev-runner.mjs",
     "start": "node ../plan-backend/server.mjs",
     "fitness:routines": "node scripts/fitness-routines.mjs",
@@ -15,7 +15,8 @@
     "test:plan:browser": "bash scripts/tests/run-plan-browser.sh",
     "test:session:browser": "bash scripts/tests/run-session-browser.sh",
     "lint": "eslint src/ Skills/ --ext .js,.jsx",
-    "prebuild": "pnpm run build:kb-data",
+    "prebuild": "pnpm run build:kb-data && pnpm run build:training-data",
+    "build:training-data": "node training/6pack/build-data.mjs",
     "build": "pnpm run lint && vite build && node scripts/snapshot.mjs dist",
     "build:preview": "pnpm run deploy:preview",
     "prebuild:firebase": "pnpm run build:kb-data",
