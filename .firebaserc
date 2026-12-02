@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "fitness-aos"
+  },
+  "targets": {
+    "fitness-aos": {
+      "hosting": {
+        "sixpack": [
+          "vos-6pack"
+        ],
+        "skills": [
+          "vos-skills"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
