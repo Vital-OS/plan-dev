@@ -14,3 +14,7 @@ Anatomy-KB und Backend gehören weiter Fitness/Coach.
   (`plan-dev`/`plan-app` → `training/6pack`), ohne zweite gepflegte Kopie.
 - Coach erbt den Tree über den bewussten Pin von `modules/plan`. Kein
   Auto-Bump; UI-Embedding ist ein eigener Folgeschritt.
+- Vercel (Team `vitalos1`, Dev/Preview): `vos-sixpack`, `vos-skills`,
+  `vos-video-control` sind an `Vital-OS/plan-dev` gekoppelt (Root
+  `training/6pack` bzw. Skills Root `training`). Firebase bleibt Stable-Prod.
+  Cutover-Issue: #60.
