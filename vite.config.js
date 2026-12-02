@@ -44,11 +44,17 @@ const FITNESS_ROOT = process.env.FITNESS_ROOT
 // entfernt: es stand als workspace:* in package.json ohne Eintrag im Lockfile, ein Standalone-
 // Install mit --frozen-lockfile schlug deshalb fehl.
 function resolveCrossAppAliases() {
+  const localTraining = resolve(__dirname, 'training/6pack')
+  const sixpackRoot = existsSync(localTraining)
+    ? localTraining
+    : siblingDir('6pack-dev', '6pack-app')
   return {
     '@relax': resolve(siblingDir('relax-dev', 'relax-app'), 'src'),
     '@learn': resolve(siblingDir('learn-dev', 'learn-app'), 'src'),
-    // 6Pack: Quelle ist das Nachbar-Checkout (~/dev/6pack-dev bzw. ~/vitalos/6pack-app), keine Kopie mehr.
-    '@6pack': siblingDir('6pack-dev', '6pack-app'),
+    // Training-SOT: lokales training/6pack (Skills darunter); Legacy-Sibling nur Fallback.
+    '@6pack': sixpackRoot,
+    '@vos-6pack': `${sixpackRoot}/`,
+    '@vos-skills': `${resolve(sixpackRoot, 'skills')}/`,
   }
 }
 
@@ -87,7 +93,15 @@ export default defineConfig(async ({ mode }) => {
     },
     server: {
       port: 5902,
-      fs: { allow: [__dirname, FITNESS_ROOT, KB_DIR, siblingDir('6pack-dev', '6pack-app')] },
+      fs: {
+        allow: [
+          __dirname,
+          FITNESS_ROOT,
+          KB_DIR,
+          resolve(__dirname, 'training/6pack'),
+          siblingDir('6pack-dev', '6pack-app'),
+        ],
+      },
       watch: {
         ignored: [
           '**/dist/**',

@@ -1,12 +1,12 @@
-# Quelle unter Fitness (Owner 2026-12-01)
+# Quelle unter Plan (Owner 2026-12-02)
 
-Dieser Ordner ist Teil von `Vital-OS/fitness-dev`, kein eigener Git-Checkout.
-6Pack und Core Skills werden hier auf `master` entwickelt; `coach-dev` ist
-fachlich der übergeordnete Coach-Workspace. Die folgenden technischen
-Datei-/Datenverträge bleiben gültig. Historische Repo-/Branch-Angaben darunter
+Dieser Ordner ist Teil von `Vital-OS/plan-dev` unter `training/6pack/`, kein
+eigener Git-Checkout. 6Pack und Core Skills werden hier auf `master`
+entwickelt; Coach erbt den Tree über `modules/plan`. Fitness konsumiert denselben
+Pfad über den Plan-Nachbar-Checkout. Historische Repo-/Branch-Angaben darunter
 sind keine Anweisung, einen separaten 6pack-dev-Checkout zu bearbeiten.
-Root-Kommandos: `pnpm run build:6pack`, `build:skills`, `test:core-apps`.
-Root-Workflows veröffentlichen 6Pack und Skills unabhängig von Fitness.
+Root-Kommandos (plan-dev): `pnpm run build:6pack`, `build:skills`, `test:core-apps`.
+Root-Workflows in plan-dev veröffentlichen 6Pack und Skills.
 
 # 6Pack — Arbeitsanleitung für Agents
 
