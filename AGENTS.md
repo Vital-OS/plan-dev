@@ -4,15 +4,17 @@
 
 - Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
 - `~/plan-dev` auf `master` ist der kanonische Checkout der Plan-Mini-App. Agenten arbeiten auf `codex/`, `vibe/`, `claude/`, `research/`, `orch/` und öffnen PRs direkt gegen `master`. Den Branch `dev` weder neu anlegen noch löschen.
-- **Plan-App = Plan-App** (Strong-ähnliche Bedienung): Templates, Routinen, Pläne.
-  Das ist **keine Trainings-App** — Trainieren/Logging lebt woanders (u. a.
-  fitness-dev). Nichts ungefragt wegräumen; „optionales Feature“-Geschwafel vermeiden.
+- **Plan-App = Plan + Training-Quelle:** Templates/Routinen/Pläne **und** die
+  Produkt-Training-Apps unter `training/6pack/` (6Pack + Core Skills). Details:
+  `docs/TRAINING-UNDER-PLAN.md`. Session-Logging bleibt fitness-dev.
 - **Zustellung an Klienten fachlich = Coach-App.** Bestehende Coach-UI in Plan
   (z. B. CoachWorkspace) nicht ungefragt entfernen — lieber belassen, bis
   bewusst umgezogen wird. Nicht „aufteilen“ mit Löschen verwechseln.
-- **`fitness-dev` = der ganze Rest** inkl. Training/Sessions usw.
-- Coach consumes the pinned `modules/plan` Git submodule. Fitness resolves Plan
-  through `vite-miniapp-submodules.mjs` (sibling `plan-app`/`plan-dev`).
+- **`fitness-dev` = Observe/Log** (Sessions, Review, Atlas, …) und konsumiert
+  Plan/Training über den Nachbar-Checkout — keine zweite Training-SOT.
+- Coach consumes the pinned `modules/plan` Git submodule (inkl. `training/` nach
+  Pin-Bump). Fitness resolves Plan/Training through
+  `vite-miniapp-submodules.mjs` (sibling `plan-app`/`plan-dev`).
 - Yuhonas Free Exercise DB: gepinntes Submodul `vendor/free-exercise-db` +
   `yuhonas.ref` / `src/lib/yuhonas.pin.js`. Bilder weiter per jsDelivr am Pin
   (kein Bundle der ~200MB). Pin nachziehen: Submodul updaten, dann

@@ -7,6 +7,12 @@
       "hosting": {
         "plan": [
           "vos-plan"
+        ],
+        "sixpack": [
+          "vos-6pack"
+        ],
+        "skills": [
+          "vos-skills"
         ]
       }
     }
