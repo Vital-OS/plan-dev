@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T04:13:33+00:00",
+  "generated_at": "2026-12-03T15:54:59+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-02T01:56:26Z",
+   "pushed_at": "2026-12-03T15:54:40Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 2,
+   "dev_behind": 3,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "f3ba106d 2026-11-30T21:53:36Z"
+   "master_head": "29bb14a9 2026-12-03T16:54:38+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f3ba106d09ca471399eacd45f8485ce796725431"
+   "sha": "29bb14a9a88af935453c7c248035f1fa633b52c4"
   },
   "commits": [
+   {
+    "sha": "29bb14a9",
+    "date": "2026-12-03T16:54:38+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci(org-bot): Dependabot minor/patch automatisch mergen (Pilot) (#61)"
+   },
    {
     "sha": "f3ba106d",
     "date": "2026-11-30T21:53:36Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-24T10:19:06+01:00",
     "author": "nimmsel23",
     "subject": "fix(ci): Org-Bot fail-closed, Merge-Logik ist Klasse B (Security Review vos#125)"
-   },
-   {
-    "sha": "20f9d717",
-    "date": "2026-11-24T10:11:37+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Approval-Agent-Freigabe zählt als peer-ok (Daniel 24.11.2026 10:08)"
    }
   ],
   "activity": [
@@ -233,18 +233,58 @@
    },
    {
     "day": "2026-12-03",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T15:54:42Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47144240490",
+    "sha": "29bb14a"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T15:54:42Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47144240369",
+    "sha": "29bb14a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-dependabot-2026-12-03",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T15:35:49Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47140453319",
+    "sha": "d0549c6"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/org-bot-dependabot-2026-12-03",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T15:35:49Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47140453290",
+    "sha": "d0549c6"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-02T10:47:33Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46864732470",
+    "created_at": "2026-12-03T13:20:18Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47114636267",
     "sha": "f3ba106"
    },
    {
@@ -253,8 +293,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-02T04:59:02Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46813755189",
+    "created_at": "2026-12-03T04:53:43Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47038577150",
     "sha": "f3ba106"
    },
    {
@@ -546,46 +586,6 @@
     "created_at": "2026-11-30T21:54:54Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521667450",
     "sha": "e4ed886"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:54:41Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521633228",
-    "sha": "fbe9e0e"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:54:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521627062",
-    "sha": "fbe9e0e"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:54:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521627035",
-    "sha": "fbe9e0e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-plan-dev-dependabot",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:53:43Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/46521470107",
-    "sha": "89fa357"
    }
   ],
   "issues": [
