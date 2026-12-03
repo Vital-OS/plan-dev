@@ -6,6 +6,10 @@ import tempfile
 import types
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+# Backend ownership moved to Coach; this fixture retains a temporary runtime.
+coach_backend = Path(__file__).resolve().parents[3] / "coach-dev" / "backend"
+if coach_backend.is_dir():
+    sys.path.insert(0, str(coach_backend))
 from fastapi import FastAPI
 import uvicorn
 
@@ -24,6 +28,9 @@ with tempfile.TemporaryDirectory(prefix="plan-browser-runtime-") as root:
     sys.modules["fitness.api.config"] = config
     from fitness.api.routers import workouts, macrocycles
     app = FastAPI()
+    @app.get("/__plan_test_harness")
+    async def isolated_harness():
+        return {"isolated": True}
     app.include_router(workouts.router)
     app.include_router(macrocycles.router)
     app.include_router(workouts.router, prefix="/api")
