@@ -1,0 +1,70 @@
+diff --git a/lib/rules/forbid-component-props.js b/lib/rules/forbid-component-props.js
+index 2dd4412b87e7d57d0d46415cd2816e73f6b34e7e..47850526c50213117566562f4db77502268d1f74 100644
+--- a/lib/rules/forbid-component-props.js
++++ b/lib/rules/forbid-component-props.js
+@@ -5,7 +5,8 @@
+ 
+ 'use strict';
+ 
+-const minimatch = require('minimatch');
++const minimatchExport = require('minimatch');
++const minimatch = typeof minimatchExport === 'function' ? minimatchExport : minimatchExport.minimatch;
+ const docsUrl = require('../util/docsUrl');
+ const report = require('../util/report');
+ 
+diff --git a/lib/rules/jsx-handler-names.js b/lib/rules/jsx-handler-names.js
+index f89f24413e8bd0ae35167c52381b907ef687a2bc..22e79ff2eb201e6843a85428f3dd37d390503173 100644
+--- a/lib/rules/jsx-handler-names.js
++++ b/lib/rules/jsx-handler-names.js
+@@ -5,7 +5,8 @@
+ 
+ 'use strict';
+ 
+-const minimatch = require('minimatch');
++const minimatchExport = require('minimatch');
++const minimatch = typeof minimatchExport === 'function' ? minimatchExport : minimatchExport.minimatch;
+ const docsUrl = require('../util/docsUrl');
+ const getText = require('../util/eslint').getText;
+ const report = require('../util/report');
+diff --git a/lib/rules/jsx-pascal-case.js b/lib/rules/jsx-pascal-case.js
+index efeef4032a97a6918e275d68600d644a242c2b83..d343596bb4687852c7a8debbfb44f05e2c4ce29a 100644
+--- a/lib/rules/jsx-pascal-case.js
++++ b/lib/rules/jsx-pascal-case.js
+@@ -6,7 +6,8 @@
+ 'use strict';
+ 
+ const elementType = require('jsx-ast-utils/elementType');
+-const minimatch = require('minimatch');
++const minimatchExport = require('minimatch');
++const minimatch = typeof minimatchExport === 'function' ? minimatchExport : minimatchExport.minimatch;
+ const docsUrl = require('../util/docsUrl');
+ const jsxUtil = require('../util/jsx');
+ const report = require('../util/report');
+diff --git a/lib/rules/no-danger.js b/lib/rules/no-danger.js
+index 54dbed49cffd1912e2f99a141ff37515b8f1f7c2..79421393b2d4f66b2f587d4acf68d7522e83989f 100644
+--- a/lib/rules/no-danger.js
++++ b/lib/rules/no-danger.js
+@@ -7,7 +7,8 @@
+ 
+ const has = require('hasown');
+ const fromEntries = require('object.fromentries/polyfill')();
+-const minimatch = require('minimatch');
++const minimatchExport = require('minimatch');
++const minimatch = typeof minimatchExport === 'function' ? minimatchExport : minimatchExport.minimatch;
+ 
+ const docsUrl = require('../util/docsUrl');
+ const jsxUtil = require('../util/jsx');
+diff --git a/lib/rules/no-unstable-nested-components.js b/lib/rules/no-unstable-nested-components.js
+index c330795ff0f75802ad2360b9f729d7db21459630..f561b6955a0b077cd48dc2bef51ef86382b54252 100644
+--- a/lib/rules/no-unstable-nested-components.js
++++ b/lib/rules/no-unstable-nested-components.js
+@@ -5,7 +5,8 @@
+ 
+ 'use strict';
+ 
+-const minimatch = require('minimatch');
++const minimatchExport = require('minimatch');
++const minimatch = typeof minimatchExport === 'function' ? minimatchExport : minimatchExport.minimatch;
+ const Components = require('../util/Components');
+ const docsUrl = require('../util/docsUrl');
+ const astUtil = require('../util/ast');
