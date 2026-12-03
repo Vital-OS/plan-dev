@@ -13,6 +13,7 @@ import { createRunner } from './runner/engine.js';
 import { buildWorkoutBlocks } from './runner/blocks.js';
 import { attachRunnerLifecycle } from './runner/lifecycle.js';
 import { runnerView } from './runner/view.js';
+import { stageGoal } from './data/exp.js';
 export { SKILLS, buildWorkoutBlocks };
 
 const SKILL_ORDER = orderedIds(SKILLS);
@@ -64,6 +65,10 @@ function listStats(progress) {
   return { started, mastered, last, total: SKILLS.length };
 }
 
+function displayExp(value = 0) {
+  return Math.min(100, Math.max(0, Math.round(value * 10) / 10));
+}
+
 function SkillRow({ skill, progress, onOpen }) {
   const entry = progress[skill.id] || {};
   const stage = entry.stage ?? 0;
@@ -71,27 +76,41 @@ function SkillRow({ skill, progress, onOpen }) {
   const total = skill.progressions.length;
   const current = skill.progressions[Math.min(stage, total - 1)];
   const next = !done && stage + 1 < total ? skill.progressions[stage + 1] : null;
+  const exp = done ? 100 : displayExp(entry.exp);
   return (
     <button data-nav-row onClick={() => onOpen(skill.id)} className="skills-row">
       <span className="skills-row-body">
         <span className="skills-row-top">
           <span className="skills-row-name">{skill.name}</span>
-          <span className="skills-row-frac">{done ? 'Gemeistert' : `${stage + 1} / ${total}`}</span>
+          <span className={done ? 'skills-row-frac is-mastered' : 'skills-row-frac'}>{done ? 'Gemeistert' : `Stufe ${stage + 1}`}</span>
         </span>
         <span className="skills-row-now">{done ? 'Alle Stufen durch' : current.name}</span>
-        {next && <span className="skills-row-next">danach {next.name}</span>}
+        <span
+          className="skills-meter"
+          role="meter"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={exp}
+          aria-label={done ? `${skill.name} gemeistert` : `${skill.name}: ${exp} Prozent EXP auf Stufe ${stage + 1}`}
+        >
+          <span className="skills-meter-fill" style={{ width: `${exp}%` }} />
+        </span>
+        <span className="skills-row-exp">
+          <span>{exp} % EXP</span>
+          <span>{next ? `danach ${next.name}` : done ? `${total} Stufen` : 'letzte Stufe'}</span>
+        </span>
         <span className="skills-dots" aria-hidden="true">
           {skill.progressions.map((step, i) => (
             <i key={step.id || step.name} className={done || i < stage ? 'is-done' : i === stage ? 'is-now' : undefined} />
           ))}
         </span>
       </span>
-      <ChevronRight size={16} />
+      <ChevronRight size={18} />
     </button>
   );
 }
 
-function CategoryGroup({ category, index, skills, progress, onOpen }) {
+function CategoryGroup({ category, skills, progress, onOpen }) {
   const meta = CATEGORY_META[category];
   const started = skills.filter(skill => {
     const entry = progress[skill.id] || {};
@@ -100,7 +119,6 @@ function CategoryGroup({ category, index, skills, progress, onOpen }) {
   return (
     <section className="skills-group">
       <header className="skills-cat">
-        <span className="skills-cat-index">{String(index).padStart(2, '0')}</span>
         <span className="skills-cat-name">{meta.label}</span>
         <span className="skills-cat-rule" />
         <span className="skills-cat-count">{started}/{skills.length}</span>
@@ -134,10 +152,9 @@ function SkillListScreen({ progress, onOpen }) {
         </div>
       </dl>
       {!stats.started && <p className="skills-empty">Noch kein Training. Wähle einen Skill, um die erste Stufe zu öffnen.</p>}
-      {categories.map((category, i) => (
+      {categories.map(category => (
         <CategoryGroup
           key={category}
-          index={i + 1}
           category={category}
           skills={SKILLS.filter(s => s.category === category)}
           progress={progress}
@@ -195,7 +212,7 @@ function SkillHoldTimer({ stageName, holdsForStage, onLog }) {
 
   return (
     <div className="skills-hold">
-      <div className="skills-kicker">Hold-Timer · {stageName}</div>
+      <div className="skills-section-label">Hold-Timer · {stageName}</div>
       <div className="skills-hold-top">
         <div className="skills-hold-time">{formatHoldTime(elapsedMs)}</div>
         <div className="skills-hold-actions">
@@ -230,6 +247,15 @@ function formatTarget(p) {
   return p.type === 'hold' ? `${p.sets}× ${p.seconds}s halten` : `${p.sets}× ${p.reps} Wdh`;
 }
 
+function expRule(stage, { mastered, last }) {
+  const goal = stageGoal(stage);
+  const share = Math.round(goal.base * 10) / 10;
+  const rule = `Ein Satz mit mindestens ${goal.target} ${goal.unit} bringt ${share} %. Darunter anteilig, darüber Bonus bis +50 %.`;
+  if (mastered) return `${rule} Diese letzte Stufe ist voll.`;
+  if (last) return `${rule} Bei 100 % ist der Skill gemeistert.`;
+  return `${rule} Bei 100 % geht die nächste Stufe auf.`;
+}
+
 const RPE_OPTIONS = [
   { id: 'easy', label: 'Leicht' },
   { id: 'optimal', label: 'Optimal' },
@@ -261,7 +287,14 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
       .filter(video => video?.kind === 'demo').map(video => video.url));
   }, [runner]);
   const { blocks, phase, log, rpe, startedAt, bi: blockIndex, si: setIndex } = runner;
-  const view = runnerView(runner, progressStore.getSnapshot().progress?.[skill.id]?.exp || 0);
+  const entry = progressStore.getSnapshot().progress?.[skill.id] || {};
+  const frontier = entry.stage ?? 0;
+  const mastered = entry.mastered === true;
+  // Previously unlocked stages stay trainable without advancing the current stage.
+  const scores = !mastered && frontier === stage;
+  const standing = mastered ? 100 : displayExp(entry.exp);
+  const view = runnerView(runner, scores ? (entry.exp || 0) : 0);
+  const lastStage = stage === skill.progressions.length - 1;
   const block = runner.p, nextBlock = blocks[blockIndex + 1];
   const skipRest = () => runner.skip();
   const skipBlock = () => runner.skipBlock();
@@ -339,6 +372,29 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
               <button onClick={skipRest} className="skills-btn">{view.primaryButton}</button>
             </>
           )}
+          <div className="skills-live-exp" role="group" aria-label="EXP">
+            {scores ? (
+              <>
+                <div className="skills-exp-top">
+                  <span>Diese Einheit +{view.exp.session} %</span>
+                  <span>Stand {view.exp.after} %</span>
+                </div>
+                <div className="skills-exp-track" aria-hidden="true">
+                  <div className="skills-exp-fill" style={{ width: `${view.exp.after}%` }} />
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="skills-exp-top">
+                  <span>{mastered ? 'Skill gemeistert' : 'Diese Stufe ist frei'}</span>
+                  <span>{mastered ? '100 %' : `Stufe ${frontier + 1} bleibt ${standing} %`}</span>
+                </div>
+                <div className="skills-exp-track" aria-hidden="true">
+                  <div className="skills-exp-fill" style={{ width: `${standing}%` }} />
+                </div>
+              </>
+            )}
+          </div>
         </>
       )}
 
@@ -354,6 +410,9 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
           onSave={saveWorkout}
           metTarget={metTarget}
           exp={view.exp}
+          scores={scores}
+          lastStage={lastStage}
+          mastered={mastered}
         />
       )}
 
@@ -371,7 +430,7 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
   );
 }
 
-function SessionSummary({ blocks, log, startedAt, durationSeconds, partial, rpe, onSetRpe, onSave, metTarget, exp }) {
+function SessionSummary({ blocks, log, startedAt, durationSeconds, partial, rpe, onSetRpe, onSave, metTarget, exp, scores, lastStage, mastered }) {
   const totalSeconds = durationSeconds ?? Math.round((Date.now() - startedAt) / 1000);
   const sumType = type => blocks.reduce((sum, b, i) => sum + (b.type === type ? log[i].reduce((s, v) => s + v, 0) : 0), 0);
 
@@ -384,10 +443,17 @@ function SessionSummary({ blocks, log, startedAt, durationSeconds, partial, rpe,
           Gesamtzeit {formatSeconds(totalSeconds)} · {sumType('hold')} Sek. Haltearbeit · {sumType('reps')} Wiederholungen
         </div>
         {metTarget && <div className="skills-chip">Zielwerte erreicht</div>}
-        {exp && (
-          <div className="skills-hint" style={{ color: 'var(--accent)' }}>
-            +{exp.session} % EXP · Stand {exp.after} %{exp.after >= 100 ? ' — nächste Stufe wird freigeschaltet' : ''}
+        {exp && scores && (
+          <div className="skills-exp-result" role="group" aria-label="EXP">
+            <div className="skills-exp-result-value">+{exp.session} %</div>
+            <div className="skills-hint">EXP dieser Einheit · Stand {exp.after} %{exp.after >= 100 ? (lastStage ? ' · Skill wird gemeistert' : ' · nächste Stufe wird freigeschaltet') : ''}</div>
+            <div className="skills-exp-track" aria-hidden="true">
+              <div className="skills-exp-fill" style={{ width: `${Math.min(100, exp.after)}%` }} />
+            </div>
           </div>
+        )}
+        {exp && !scores && (
+          <div className="skills-hint">{mastered ? 'Der Skill ist gemeistert. Diese Einheit ändert die Stufe nicht.' : 'Diese Stufe ist frei. Die Einheit zählt nicht auf die aktuelle EXP.'}</div>
         )}
       </div>
       <div>
@@ -603,8 +669,10 @@ function SkillDetailScreen({ skill, stage: frontier, mastered, exp, history, hol
   const [picked, setPicked] = useState(frontier);
   const stage = Math.min(picked, frontier);
   const stageInfo = skill.progressions[stage];
+  const frontierInfo = skill.progressions[frontier];
   const next = skill.progressions[frontier + 1];
-  const expPercent = Math.min(100, Math.round(exp));
+  const onFrontier = stage === frontier;
+  const expPercent = mastered ? 100 : displayExp(exp);
   const [runnerActive, setRunnerActive] = useState(false);
   const [expandedVideo, setExpandedVideo] = useState(null);
   const [resumeState, setResumeState] = useState(() => {
@@ -629,9 +697,7 @@ function SkillDetailScreen({ skill, stage: frontier, mastered, exp, history, hol
         </div>
       </div>
       <h3 className="skills-skill-name">{skill.name}</h3>
-      <div className="skills-skill-meta">
-        Stufe {stage + 1} von {skill.progressions.length}{stage < frontier ? ' · bereits freigeschaltet' : ''}
-      </div>
+      <div className="skills-skill-meta">{skill.goal || `${skill.progressions.length} Stufen`}</div>
 
       {runnerActive ? (
         <WorkoutRunner
@@ -650,7 +716,7 @@ function SkillDetailScreen({ skill, stage: frontier, mastered, exp, history, hol
         <>
           {resumeState && (
             <div className="skills-resume">
-              <div className="skills-kicker">Unterbrochenes Workout gefunden</div>
+              <div className="skills-section-label">Unterbrochenes Workout gefunden</div>
               <div className="skills-hint">
                 Übung {resumeState.blockIndex + 1}, Satz {resumeState.setIndex + 1} — bisherige Sätze bleiben erhalten.
               </div>
@@ -661,10 +727,28 @@ function SkillDetailScreen({ skill, stage: frontier, mastered, exp, history, hol
             </div>
           )}
           <div className="skills-now">
-            <div className="skills-now-kicker">Jetzt</div>
             <div className="skills-now-title">{stageInfo.name}</div>
-            <div className="skills-hint">{formatTarget(stageInfo)}</div>
-            <p className="skills-hint">{stageInfo.technique.join(' ')} · Pause {stageInfo.restSeconds}s</p>
+            <div className="skills-stage-label">{mastered && onFrontier ? 'Gemeistert' : `Stufe ${stage + 1} von ${skill.progressions.length}`}</div>
+            <div className="skills-target">{formatTarget(stageInfo)} · Pause {stageInfo.restSeconds}s</div>
+            <p className="skills-hint">{stageInfo.technique.join(' ')}</p>
+            {onFrontier ? (
+              <div className="skills-now-exp" role="group" aria-label="EXP">
+                <div className="skills-exp-top">
+                  <span>{expPercent} % EXP</span>
+                  <span>{mastered ? `${skill.name} gemeistert` : next ? `noch ${displayExp(100 - expPercent)} % bis ${next.name}` : 'bis zur Meisterschaft'}</span>
+                </div>
+                <div className="skills-exp-track" aria-hidden="true">
+                  <div className="skills-exp-fill" style={{ width: `${expPercent}%` }} />
+                </div>
+                <p className="skills-hint">{expRule(frontierInfo, { mastered, last: !next })}</p>
+              </div>
+            ) : (
+              <p className="skills-note">
+                {mastered
+                  ? 'Dieser Skill ist gemeistert. Diese Stufe bleibt zum Trainieren offen.'
+                  : `Diese Stufe ist frei. EXP läuft auf Stufe ${frontier + 1}: ${frontierInfo.name} · ${expPercent} %.`}
+              </p>
+            )}
             <ExerciseVideo key={stageInfo.name} name={stageInfo.name} />
             <button
               onClick={() => {
@@ -685,8 +769,6 @@ function SkillDetailScreen({ skill, stage: frontier, mastered, exp, history, hol
       <SkillLevelChart history={history} />
       <VolumeChart sessions={sessions} />
 
-      {next && <div className="skills-hint" style={{ textAlign: 'center', marginBottom: 18 }}>Als Nächstes: {next.name}</div>}
-
       {stageInfo.type === 'hold' && (
         <SkillHoldTimer
           stageName={stageInfo.name}
@@ -695,31 +777,22 @@ function SkillDetailScreen({ skill, stage: frontier, mastered, exp, history, hol
         />
       )}
 
-      <div className="skills-section" role="group" aria-label="EXP">
-        <div className="skills-exp-top">
-          <span>EXP {mastered ? 100 : expPercent} %</span>
-          <span>{mastered ? skill.name + ' gemeistert' : next ? `Bei 100 % wird „${next.name}“ freigeschaltet` : 'Bei 100 % ist der Skill gemeistert'}</span>
-        </div>
-        <div className="skills-exp-track">
-          <div className="skills-exp-fill" style={{ width: `${mastered ? 100 : expPercent}%` }} />
-        </div>
-        <p className="skills-hint">
-          Jeder Satz mit mindestens {stageInfo.advancement.minimumValue} {stageInfo.type === 'hold' ? 's' : 'Wdh'} bringt vollen EXP-Anteil, Mehrleistung zählt als Bonus.
-        </p>
-      </div>
-
       <div className="skills-section">
-        <div className="skills-section-label">Kette</div>
+        <div className="skills-section-label">Stufen</div>
         {skill.progressions.map((p, i) => {
           const locked = i > frontier && !mastered;
           return (
             <div key={p.name}>
               <div className={`skills-chain-row${i === stage ? ' is-current' : ''}${locked ? ' is-locked' : ''}`}>
                 <button type="button" disabled={locked || runnerActive} onClick={() => setPicked(i)} aria-label={locked ? `${p.name} gesperrt` : `${p.name} trainieren`} className="skills-chain-main">
+                  <span className="skills-chain-index">{String(i + 1).padStart(2, '0')}</span>
                   {locked ? <Lock size={14} />
                     : i < frontier || mastered ? <Check size={15} color="var(--green)" />
                     : <Circle size={15} style={{ color: 'var(--accent)' }} />}
-                  <span className={i === stage ? 'skills-chain-name is-current' : 'skills-chain-name'}>{p.name}</span>
+                  <span className={i === stage ? 'skills-chain-name is-current' : 'skills-chain-name'}>
+                    {p.name}
+                    {i === frontier && !mastered && <span className="skills-chain-exp">{expPercent} %</span>}
+                  </span>
                 </button>
                 <button type="button" onClick={() => setExpandedVideo(value => value === p.name ? null : p.name)} aria-expanded={expandedVideo === p.name} aria-label={`Video zu ${p.name}`} className="skills-video-btn">{formatTarget(p)} · Video</button>
               </div>
@@ -840,12 +913,15 @@ export default function SkillsCard({ onWorkoutComplete, embedded = false, route,
 
   return (
     <section className="skills-classic">
-      <div className="skills-head">
-        <div className="skills-kicker">Calisthenics</div>
-        <h3 className="skills-title">Skills</h3>
-      </div>
+      {!openSkill && (
+        <div className="skills-head">
+          <h3 className="skills-title">Skills</h3>
+          <p className="skills-lede">Stufen steigen nur über EXP. Volle Sätze zählen voll, Mehrleistung gibt Bonus, 100 % öffnet die nächste.</p>
+        </div>
+      )}
 
       {actionError && <p role="alert" className="skills-alert">{actionError}</p>}
+      {!ready && <p className="skills-empty" role="status">Fortschritt wird geladen …</p>}
       <fieldset disabled={!ready || busy} style={{minWidth:0}}>
       {ready && (openSkill ? (
         <SkillDetailScreen

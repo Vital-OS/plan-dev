@@ -580,3 +580,8 @@ Krafttraining sowie Sensomotorik für Balance und Stabilität.
 - Historisches `home`-Goal bei späterer Schemaänderung sauber von Equipment trennen; vorhandene IDs/Pläne erhalten.
 
 - [x] 2026-11-26: Konkreten Reviewfall conditioning-press ohne explizites Template als API-/CLI-Regression abgesichert; historischen Filterbefund direkt in der Matrix als behoben markiert.
+
+## 2026-12-03 — Skills Classic (Plan #63)
+
+- [ ] Optische Owner-Abnahme der Classic-Ansichten; danach den separaten lokalen Redesign-Commit bewusst in Plan veröffentlichen. Bestehenden Cutover-PR #59 nicht stillschweigend erweitern. Details: `docs/SKILLS-CLASSIC-REDESIGN.md`.
+- [ ] Skills PR #32 nach veröffentlichter Übernahme schließen; separaten bestehenden Core-App-Testfehler „Day“/„Workout“ klären.

@@ -2,6 +2,7 @@ import { SKILLS } from '../data/catalog.js';
 import { createRunner } from '../runner/engine.js';
 import { buildWorkoutBlocks } from '../runner/blocks.js';
 import { runnerView } from '../runner/view.js';
+import * as exp from '../data/exp.js';
 import * as navigation from '../navigation.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -9,6 +10,7 @@ import vm from 'node:vm';
 import * as esbuild from 'esbuild';
 const catalog = JSON.parse(await readFile(new URL('../exerciseVideos.json', import.meta.url), 'utf8'));
 let states = [], cursor = 0;
+let progressSnapshot = { owner: 'test', progress: {} };
 const hooks = {
   useState(initial) { const index = cursor++; if (!(index in states)) states[index] = typeof initial === 'function' ? initial() : initial; return [states[index], value => { states[index] = typeof value === 'function' ? value(states[index]) : value; }]; },
   useEffect() {},
@@ -27,7 +29,7 @@ function nodes(tree, match) {
   return [...(match(tree) ? [tree] : []), ...(tree.children || []).flat(Infinity).flatMap(child => nodes(child, match))];
 }
 const player = await compile('../ExerciseVideo.jsx', '', { './exerciseVideos.json': { __esModule: true, default: catalog }, '../useCachedVideo.js': { useCachedVideo: url => ({ src: url, offline: false }) } });
-const app = await compile('../SkillsCard.jsx', '\nexport { WorkoutRunner, SkillDetailScreen };', { './runner/engine.js':{createRunner}, './runner/blocks.js':{buildWorkoutBlocks}, './runner/lifecycle.js':{}, './runner/view.js':{runnerView}, './ExerciseVideo.jsx': { __esModule: true, default: player.default }, './data/catalog.js': { SKILLS, assessStage: () => ({qualified:0,days:0,ready:false}) }, './data/store.js': { progressStore: {runner: () => null, getSnapshot: () => ({owner:'test'})} }, './navigation.js': navigation });
+const app = await compile('../SkillsCard.jsx', '\nexport { WorkoutRunner, SkillDetailScreen, SkillRow, SessionSummary };', { './runner/engine.js':{createRunner}, './runner/blocks.js':{buildWorkoutBlocks}, './runner/lifecycle.js':{}, './runner/view.js':{runnerView}, './data/exp.js':exp, './ExerciseVideo.jsx': { __esModule: true, default: player.default }, './data/catalog.js': { SKILLS, assessStage: () => ({qualified:0,days:0,ready:false}) }, './data/store.js': { progressStore: {runner: () => null, getSnapshot: () => progressSnapshot} }, './navigation.js': navigation });
 const names = new Set([...app.SKILLS.flatMap(skill => skill.progressions.map(p => p.name)), ...app.SKILLS.flatMap(skill => buildWorkoutBlocks(skill,0).map(p => p.name))]);
 assert.equal(names.size, Object.keys(catalog).length, 'catalog must cover every progression and conditioning exercise');
 for (const name of names) assert(player.videoForExercise(name), name);
@@ -67,3 +69,29 @@ button.props.onClick(); cursor = 0; tree = app.SkillDetailScreen(detailProps);
 assert(nodes(tree, node => node.type === player.default && node.props.name === progression.name).length);
 assert.equal(changes, 0, 'video browsing never unlocks a progression');
 console.log(`Skills video checks passed: ${app.SKILLS.length} skills, ${names.size} exercises, native loops, tutorial opt-in, errors, rest cleanup and locked-stage previews.`);
+
+// Classic EXP UI follows the actual frontier; replaying older stages cannot
+// promise EXP toward the current stage, and the final unlock means mastery.
+const skill = app.SKILLS[0];
+let row = app.SkillRow({skill, progress:{[skill.id]:{stage:1,exp:37}},onOpen(){}});
+assert.equal(nodes(row,n=>n.props.role==='meter')[0].props['aria-valuenow'],37);
+row = app.SkillRow({skill, progress:{[skill.id]:{stage:1,exp:99.6}},onOpen(){}});
+assert.equal(nodes(row,n=>n.props.role==='meter')[0].props['aria-valuenow'],99.6,'below-threshold progress must not display 100 percent');
+row = app.SkillRow({skill, progress:{[skill.id]:{stage:skill.progressions.length-1,mastered:true,exp:0}},onOpen(){}});
+assert.equal(nodes(row,n=>n.props.role==='meter')[0].props['aria-valuenow'],100);
+progressSnapshot = {owner:'test',progress:{[skill.id]:{stage:1,exp:37}}};
+states=[];cursor=0;tree=app.WorkoutRunner({...props,skill,stage:0});
+assert(JSON.stringify(tree).includes('Diese Stufe ist frei'));
+assert(!JSON.stringify(tree).includes('Diese Einheit +'));
+states=[];cursor=0;tree=app.WorkoutRunner({...props,skill,stage:1});
+assert(JSON.stringify(tree).includes('Diese Einheit +'));
+progressSnapshot = {owner:'test',progress:{[skill.id]:{stage:skill.progressions.length-1,mastered:true}}};
+states=[];cursor=0;tree=app.WorkoutRunner({...props,skill,stage:0});
+assert(JSON.stringify(tree).includes('Skill gemeistert'));
+const summary = {blocks:[],log:[],startedAt:Date.now(),durationSeconds:0,rpe:'optimal',onSetRpe(){},onSave(){},exp:{session:50,after:100},scores:true,lastStage:true};
+tree=app.SessionSummary(summary);
+assert(JSON.stringify(tree).includes('Skill wird gemeistert'));
+assert(!JSON.stringify(tree).includes('nächste Stufe wird freigeschaltet'));
+tree=app.SessionSummary({...summary,scores:false,mastered:false});
+assert(JSON.stringify(tree).includes('Die Einheit zählt nicht auf die aktuelle EXP'));
+console.log('Classic EXP: list meter, frontier, replay, mastered and final-stage summary passed');

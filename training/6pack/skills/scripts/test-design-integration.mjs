@@ -45,7 +45,7 @@ for (const file of ['a-iron-room.js','b-gravity-map.js','c-riso-climb.js']) {
   const lifecycle=await compile(root+'/runner/lifecycle.js',{},globals);
   const expModule=await compile(root+'/data/exp.js',{},globals);
   const viewModule=await compile(root+'/runner/view.js',{'../data/exp.js':expModule},globals);
-  const runnerDeps = {'./runner/engine.js':engine,'./runner/blocks.js':blocks,'./runner/lifecycle.js':lifecycle,'./runner/view.js':viewModule};
+  const runnerDeps = {'./data/exp.js':expModule,'./runner/engine.js':engine,'./runner/blocks.js':blocks,'./runner/lifecycle.js':lifecycle,'./runner/view.js':viewModule};
   const card=await compile(root+'/SkillsCard.jsx',{
     '../videoCache.js':{cacheVideos:async()=>{}},...runnerDeps,react:{useState() {},useEffect() {},useRef() {}},'./navigation.js':nav,'./ExerciseVideo.jsx':{},'./PersistenceStatus.jsx':{},'lucide-react':{},recharts:{},
     './data/catalog.js':{SKILLS,assessStage},'./data/store.js':{progressStore:store},'./data/useProgress.js':{},'./data/workoutCompletion.js':{toHostWorkout:(skill,stage,data)=>data},
