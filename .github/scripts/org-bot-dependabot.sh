@@ -13,6 +13,8 @@
 # Dateien außerhalb von Manifest/Lockfile, Workflow-Änderungen jenseits von
 # `uses:`-Zeilen. Der Update-Typ kommt aus Titel/Body ("from A to B") per
 # Semver-Vergleich, nicht aus einer Action (kein dependabot/fetch-metadata).
+# Pip-/Cargo-Titel ("update x requirement from >=1.2 to >=1.3") werden gleich behandelt:
+# ein Vergleichsoperator vor der Version (>=, ~=, ==, ^, ~) wird abgeschnitten.
 #
 # Eingabe von dep_decide: Umgebung DEP_TITLE, DEP_BODY, DEP_BRANCH; stdin =
 # JSON-Array der PR-Dateien ([{filename, patch}], wie GET /pulls/N/files).
@@ -29,7 +31,9 @@ dep_author_ok() {
 
 # Versionsteile "M m p" (fehlende = 0); Rückgabe 1, wenn keine Semver-Version.
 dep_version_parts() {
-  local v="${1#v}"
+  local v="$1"
+  v="${v#"${v%%[!<>=~^!]*}"}"  # Vergleichsoperator vorn (>=, ~=, ==, ^, ~) abschneiden
+  v="${v#v}"
   v="${v%%[-+]*}"
   [[ "$v" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || return 1
   [[ "$v" =~ ^[0-9]{7,}$ ]] && return 1  # CalVer/Datum, kein Semver
@@ -69,8 +73,8 @@ dep_pairs() {
   text="${DEP_TITLE}"$'\n'"${body_head}"
   {
     printf '%s\n' "$text" \
-      | grep -oE '[Ff]rom[[:space:]]+`?[A-Za-z0-9._+-]+`?[[:space:]]+to[[:space:]]+`?[A-Za-z0-9._+-]+`?' \
-      | sed -E 's/^[Ff]rom[[:space:]]+`?([A-Za-z0-9._+-]+)`?[[:space:]]+to[[:space:]]+`?([A-Za-z0-9._+-]+)`?$/\1\t\2/'
+      | grep -oE '[Ff]rom[[:space:]]+`?[<>=~^!]{0,2}[A-Za-z0-9._+-]+`?[[:space:]]+to[[:space:]]+`?[<>=~^!]{0,2}[A-Za-z0-9._+-]+`?' \
+      | sed -E 's/^[Ff]rom[[:space:]]+`?([<>=~^!]{0,2}[A-Za-z0-9._+-]+)`?[[:space:]]+to[[:space:]]+`?([<>=~^!]{0,2}[A-Za-z0-9._+-]+)`?$/\1\t\2/'
     # Tabellenzeilen: | [name](url) | `1.2.3` | `1.3.0` |
     printf '%s\n' "$text" \
       | grep -oE '\|[[:space:]]*`[^`|]+`[[:space:]]*\|[[:space:]]*`[^`|]+`[[:space:]]*\|' \

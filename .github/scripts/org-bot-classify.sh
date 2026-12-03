@@ -219,10 +219,10 @@ checks_state() {
   count="$total"
   if [ "$count" != "0" ]; then
     # Vercel-Status einzeln werten: irrelevante Projekte nicht als Blocker.
-    while IFS=$'\t' read -r context st; do
+    while IFS=$'\t' read -r context st description; do
       [ -n "$context" ] || continue
       case "$context" in
-        Vercel*) vercel_status_counts "$context" || continue ;;
+        Vercel*) vercel_status_counts "$context" "$description" || continue ;;
       esac
       seen=1
       case "$st" in
@@ -230,7 +230,7 @@ checks_state() {
         pending) pending=1 ;;
         success) ok=1 ;;
       esac
-    done <<< "$(printf '%s' "$status_json" | jq -r '.statuses[] | [.context, .state] | @tsv')"
+    done <<< "$(printf '%s' "$status_json" | jq -r '.statuses[] | [.context, .state, (.description // "")] | @tsv')"
   fi
   if [ "$failed" = 1 ]; then echo failure
   elif [ "$pending" = 1 ]; then echo pending
