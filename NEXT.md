@@ -589,3 +589,7 @@ Krafttraining sowie Sensomotorik für Balance und Stabilität.
 ### 2026-12-03 — PR #59: 6PP-Switch
 - [ ] Neue PR-Checks nach Push prüfen; Vercel-Rate-Limits separat von Firebase-Checks beurteilen.
 - [ ] Skills-Classic optisch abnehmen (#63); Skills PR #32 erst nach veröffentlichter Übernahme schließen.
+
+### 2026-12-03 — Gemeinsames Vercel-Hosting (PR #67)
+- [ ] Vercel-Preview nach Ablauf des Anbieter-Tageslimits prüfen: /, /6pack/, /skills/, /videos/. Kein weiterer kostenpflichtiger Tarif oder Schutzwechsel.
+- [ ] PR67 bewusst integrieren; Firebase-/Shell-/Coach-Pointer separat halten.
