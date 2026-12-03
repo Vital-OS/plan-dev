@@ -589,3 +589,8 @@ Krafttraining sowie Sensomotorik für Balance und Stabilität.
 ### 2026-12-03 — PR #59: 6PP-Switch
 - [ ] Neue PR-Checks nach Push prüfen; Vercel-Rate-Limits separat von Firebase-Checks beurteilen.
 - [ ] Skills-Classic optisch abnehmen (#63); Skills PR #32 erst nach veröffentlichter Übernahme schließen.
+
+## 2026-12-03 — Plan-Arbeitsoberfläche
+
+- [ ] Neue Sans-Serif-/Supabase-artige Oberfläche optisch abnehmen und bewusst veröffentlichen; ersetzt die visuelle Richtung des früheren Skills-Classic-Entwurfs. Bestehenden Cutover-PR #59 nicht stillschweigend erweitern. Bericht: `docs/PLAN-DESIGN-2026-12-03.md`.
+- [ ] Bedingten Klienten-QA-Befund bei offener Coach-Übungszuordnung mit anonymen Fixtures prüfen: Dosierung und Anleitung ohne Katalog-ID. Keine echten Klientendaten nötig.

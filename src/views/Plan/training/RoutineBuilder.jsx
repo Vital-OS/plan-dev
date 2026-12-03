@@ -16,7 +16,7 @@ import {
   loadRoutineDraft, patchesForExercises, saveRoutineDraft,
 } from "../lib/routineDraft.js";
 
-export default function RoutineBuilder({ routineId, onBack, apiClient = defaultApi }) {
+export default function RoutineBuilder({ routineId, onBack, apiClient = defaultApi, isNew = false }) {
   const api = apiClient;
   const [routine, setRoutine] = useState(null);
   const [saved, setSaved] = useState(null);
@@ -24,12 +24,26 @@ export default function RoutineBuilder({ routineId, onBack, apiClient = defaultA
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState({});
   const [error, setError] = useState('');
+  const [creationPending, setCreationPending] = useState(isNew);
+
+  async function discardCreation() {
+    if (!confirm('Neue Routine verwerfen? Sie wird mit ihren Übungen gelöscht.')) return;
+    setSaving(true); setError('');
+    try { await api.delete(`/routines/${routineId}`); clearRoutineDraft(undefined, routineId); onBack(); }
+    catch (err) { setError(err.message || 'Die Routine konnte nicht verworfen werden.'); }
+    finally { setSaving(false); }
+  }
+
+  async function goBack() {
+    if (creationPending && exercises.length === 0) return discardCreation();
+    try { await savePatches(); onBack(); } catch (err) { setError(err.message); }
+  }
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }));
 
   async function load() {
     const d = await api.get(`/routines/${routineId}`);
-    const draft = loadRoutineDraft();
+    const draft = loadRoutineDraft(undefined, routineId);
     setSaved(d.routine);
     setRoutine(applyDraftToRoutine(d.routine, draft));
     setExercises(applyDraftToExercises(d.routine.exercises, draft));
@@ -106,7 +120,7 @@ export default function RoutineBuilder({ routineId, onBack, apiClient = defaultA
       );
       setSaved(routine);
       setDirty({});
-      clearRoutineDraft();
+      clearRoutineDraft(undefined, routineId);
     } finally {
       setSaving(false);
     }
@@ -127,23 +141,23 @@ export default function RoutineBuilder({ routineId, onBack, apiClient = defaultA
   const hasDirty = Object.keys(dirty).length > 0;
   const excludeIds = exercises.map((e) => e.exercise_id);
 
-  if (error && !routine) return <p role="alert" className="p-6 text-fit-red">{error}<button aria-label="Zurück zu den Vorlagen" onClick={async () => { try { await savePatches(); onBack(); } catch (err) { setError(err.message); } }} className="ml-3 underline">Zurück</button></p>;
+  if (error && !routine) return <p role="alert" className="p-6 text-fit-red">{error}<button aria-label="Zurück zu den Vorlagen" onClick={goBack} className="ml-3 underline">Zurück</button></p>;
 
   if (!routine) return <div className="flex items-center justify-center min-h-[100dvh] text-fit-muted text-sm">Lädt…</div>;
 
   return (
-    <fieldset disabled={saving} className="min-w-0 max-w-2xl mx-auto border-0 px-4 py-6">
+    <fieldset disabled={saving} className="plan-routine-editor min-w-0 border-0">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <button aria-label="Zurück zu den Vorlagen" onClick={async () => { try { await savePatches(); onBack(); } catch (err) { setError(err.message); } }} className="p-2 rounded-xl text-fit-muted hover:text-fit-ink hover:bg-fit-bg2 transition-all">
+        <button aria-label="Zurück zu den Vorlagen" onClick={goBack} className="p-2 rounded-xl text-fit-muted hover:text-fit-ink hover:bg-fit-bg2 transition-all">
           <ArrowLeft size={20} />
         </button>
         <div className="flex-1 min-w-0">
-          <label className="block text-xs text-fit-muted">Workout-Vorlage<input aria-label="Name der Vorlage" value={routine.name} onChange={(e) => setRoutine({ ...routine, name: e.target.value })} className="mt-1 w-full bg-transparent text-xl font-bold text-fit-ink outline-none" /></label>
+          <label className="block text-xs text-fit-muted">Routine<input aria-label="Name der Vorlage" value={routine.name} onChange={(e) => setRoutine({ ...routine, name: e.target.value })} className="mt-1 w-full bg-transparent text-xl font-bold text-fit-ink outline-none" /></label>
           {routine.goal && <p className="text-sm text-fit-muted">{routine.goal}</p>}
         </div>
         {(
-          <button onClick={() => savePatches().catch((err) => setError(err.message))} disabled={saving}
+          <button onClick={() => savePatches().then(() => setCreationPending(false)).catch((err) => setError(err.message))} disabled={saving}
             className="px-4 py-2 rounded-xl bg-fit-accent text-fit-bg text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-colors">
             {saving ? "Speichert…" : "Speichern"}
           </button>
@@ -151,14 +165,16 @@ export default function RoutineBuilder({ routineId, onBack, apiClient = defaultA
       </div>
 
       {error && <p role="alert" className="mb-4 text-sm text-fit-red">{error}</p>}
+      {creationPending && <div className="plan-creation-notice"><p>Stelle deine neue Routine zusammen. Mit „Speichern“ behältst du sie.</p><button type="button" className="plan-button" onClick={discardCreation}>Erstellung verwerfen</button></div>}
       <div className="mb-5">
         <ExerciseSearch onAdd={addExercise} exclude={excludeIds} />
       </div>
 
       {/* Exercise List */}
       {exercises.length === 0 ? (
-        <div className="text-center py-14 text-fit-muted text-sm">
-          Noch keine Übungen.
+        <div className="plan-empty">
+          <h3>Welche Übungen gehören in dein Training?</h3>
+          <p>Suche oben nach einer Übung. Für jede Übung kannst du anschließend Sätze, Wiederholungen und Pausen festlegen und die Reihenfolge anpassen.</p>
         </div>
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(event) => onDragEnd(event).catch((err) => setError(err.message))}>

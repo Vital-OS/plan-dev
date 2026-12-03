@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Dumbbell, Plus, FolderPlus, Play, Layers } from 'lucide-react';
+import { Dumbbell, Plus, FolderPlus, Play, Layers, Search } from 'lucide-react';
 import { api } from '../api.js';
 import { pickNextRoutine } from '../../../lib/habitProgress.js';
 import TrainingPlans from '../plans/TrainingPlans.jsx';
 import AssignedPlans from '../plans/AssignedPlans.jsx';
 import RoutineFolder from '../components/RoutineFolder.jsx';
+import CreateRoutine from '../components/CreateRoutine.jsx';
 import NextUpCard from '../components/NextUpCard.jsx';
 import { groupRoutinesIntoFolders } from '../lib/splitFolders.js';
 import { startWorkout } from '../lib/startWorkout.js';
@@ -30,6 +31,8 @@ export default function WorkoutList({ onEditRoutine, onOpenWorkout }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [section, setSection] = useState('templates');
+  const [creating, setCreating] = useState(false);
+  const [search, setSearch] = useState('');
   const { user } = useUser();
   const [newPlans, setNewPlans] = useState([]);
   const [coachPlans, setCoachPlans] = useState([]);
@@ -110,7 +113,7 @@ export default function WorkoutList({ onEditRoutine, onOpenWorkout }) {
     });
   }
   function newRoutine() {
-    return act(async () => { const r = await api.post('/routines', { name: 'Neue Routine' }); onEditRoutine(r.id); });
+    setSection('templates'); setCreating(true);
   }
   function rename(r) {
     const name = prompt('Name der Routine:', r.name);
@@ -126,8 +129,10 @@ export default function WorkoutList({ onEditRoutine, onOpenWorkout }) {
   function foldersChanged(next) { setEmptyFolders(next); localStorage.setItem(folderKey, JSON.stringify(next)); }
   function createFolder() { const name = prompt('Name des Ordners:'); if (name?.trim() && !emptyFolders.includes(name.trim())) foldersChanged([...emptyFolders, name.trim()]); }
   const next = !loading ? pickNextRoutine(routines, workouts) : null;
-  const { folders, folderNames: detected, uncategorized } = groupRoutinesIntoFolders(routines);
-  const folderNames = [...new Set([...detected, ...emptyFolders])];
+  const filtered = routines.filter(r => `${r.name} ${r.category || ''}`.toLocaleLowerCase('de').includes(search.trim().toLocaleLowerCase('de')));
+  const { folders, folderNames: detected, uncategorized } = groupRoutinesIntoFolders(filtered);
+  const allFolders = [...new Set([...routines.map(r => r.category).filter(Boolean), ...emptyFolders])];
+  const folderNames = [...new Set([...detected, ...(search.trim() ? [] : emptyFolders)])];
   const unfinished = workouts.find((w) => !w.finished_at);
   const now = new Date();
   const RANK = { overdue: 0, due: 1, scheduled: 2 };
@@ -143,26 +148,25 @@ export default function WorkoutList({ onEditRoutine, onOpenWorkout }) {
   const bannerPlans = newPlans.filter((p) => !updates.some((u) => u.plan.id === p.id));
   const cardProps = { onEdit: onEditRoutine, onStart: begin, onRename: rename, onDelete: remove, onSetCategory: category, busy, workouts };
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Plan</h1>
+    <div className="plan-training">
+      <header className="plan-page-head">
+        <div><h1>Training</h1><p>Deine Routinen und Pläne an einem Ort.</p></div>
+        <button type="button" disabled={busy || creating} onClick={newRoutine} className="plan-button is-primary"><Plus size={16}/> Neue Routine</button>
       </header>
+      {creating && <CreateRoutine folders={allFolders} onCreated={id => onEditRoutine(id, {created:true})} onCancel={() => setCreating(false)} />}
       {error && <div role="alert" className="mb-4 rounded-xl border border-red-500/30 p-3 text-sm text-fit-red">{error}<button onClick={load} className="ml-2 underline">Erneut laden</button></div>}
       <PushOptIn user={user} />
       {updates.map((u) => <WhatsNew key={`${u.plan.id}:${u.plan.headVersion}`} update={u} onDismiss={() => dismissUpdate(u.plan)} onOpenPlans={() => { dismissUpdate(u.plan); showPlans(); }} />)}
       {bannerPlans.length > 0 && <button onClick={showPlans} className="mb-4 flex w-full items-center justify-between rounded-2xl border border-fit-accent bg-fit-accent/10 p-4 text-left"><span className="block font-semibold">{bannerPlans.length === 1 ? `Neuer Trainingsplan: ${bannerPlans[0].name}` : `${bannerPlans.length} neue Trainingspläne`}</span><Layers size={20} className="text-fit-accent" /></button>}
       {coachState.error && <div role="alert" className="mb-4 rounded-xl border border-red-500/30 p-3 text-sm text-fit-red">Plan vom Coach konnte nicht geladen werden.<button onClick={loadCoachPlans} className="ml-2 underline">Erneut laden</button></div>}
       {unfinished ? <button disabled={busy} onClick={() => onOpenWorkout(unfinished.id)} className="mb-6 flex w-full items-center justify-between rounded-2xl border border-fit-accent bg-fit-accent/10 p-4 text-left"><span><span className="block font-semibold">{unfinished.name}</span><span className="text-xs text-fit-muted">Workout läuft · Fortsetzen</span></span><Play size={20} className="text-fit-accent" /></button> : coachNext ? <><CoachPlanToday key={dayKey} {...coachNext} onStart={begin} onOpenPlans={showPlans} busy={busy} /><WeekOverview key={`w${dayKey}`} plan={coachNext.plan} workouts={workouts} /></> : next && <NextUpCard routine={next} onStart={begin} onEdit={onEditRoutine} busy={busy} />}
-      <div className="mb-6">
-        <button disabled={busy} onClick={newRoutine} className="flex w-full items-center justify-center gap-2 rounded-xl bg-fit-accent px-3 py-3 text-sm font-semibold text-fit-bg disabled:opacity-50"><Plus size={16} /> Neue Routine</button>
-      </div>
-      <div aria-label="Planbereich" className="mb-5 flex gap-1 rounded-xl bg-fit-bg2 p-1">
+      <div aria-label="Planbereich" className="plan-sections">
         {[['templates', 'Routinen'], ['plans', 'Pläne']].map(([id, label]) => (
           <button
             key={id}
             aria-pressed={section === id}
             onClick={() => { if (id === 'plans' && newPlans.length) acknowledgeNew(); setSection(id); }}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold ${section === id ? 'bg-fit-card text-fit-ink shadow-sm' : 'text-fit-muted'}`}
+            className="plan-section-tab"
           >
             {label}
             {id === 'plans' && newPlans.length > 0 && <span aria-label="neu" className="ml-1.5 inline-block h-2 w-2 rounded-full bg-fit-accent align-middle" />}
@@ -178,19 +182,20 @@ export default function WorkoutList({ onEditRoutine, onOpenWorkout }) {
         <AssignedPlans onStart={(body) => begin(null, body)} />
         <TrainingPlans templates={routines} workouts={workouts} onChanged={load} onStart={begin} />
       </> : <section>
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Deine Routinen {!loading && `(${routines.length})`}</h2>
-          <button onClick={createFolder} className="flex items-center gap-1 text-xs text-fit-muted"><FolderPlus size={15} /> Ordner</button>
+        <div className="plan-toolbar">
+          <label className="plan-search"><Search size={16}/><input aria-label="Routinen suchen" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Routinen suchen …"/></label>
+          <span role="status">{loading ? 'Wird geladen …' : `${filtered.length} ${filtered.length === 1 ? 'Routine' : 'Routinen'}`}</span>
+          <button type="button" onClick={createFolder} className="plan-button"><FolderPlus size={15}/> Neuer Ordner</button>
         </div>
         {loading ? <p className="py-12 text-center text-sm text-fit-muted">Routinen laden…</p> : !routines.length ? (
-          <div className="rounded-2xl border border-dashed border-fit-line p-6 text-center">
+          <div className="plan-empty">
             <Dumbbell size={30} className="mx-auto mb-3 text-fit-accent" />
-            <h3 className="font-semibold">Noch keine Routine</h3>
-            <button onClick={newRoutine} className="rounded-xl bg-fit-accent px-4 py-2 text-sm font-semibold text-fit-bg">Erste Routine erstellen</button>
+            <h3>Noch keine Routine</h3><p>Stelle dein erstes Training zusammen. Beginne mit einem Namen und ergänze danach die Übungen.</p>
+            <button onClick={newRoutine} className="plan-button is-primary">Erste Routine erstellen</button>
           </div>
-        ) : <>
+        ) : !filtered.length ? <div className="plan-empty"><h3>Keine passende Routine</h3><p>Versuche einen anderen Namen oder Ordner.</p><button type="button" className="plan-button" onClick={() => setSearch('')}>Suche zurücksetzen</button></div> : <>
           {folderNames.map((name) => <RoutineFolder key={name} label={name} routines={folders[name] || []} defaultOpen onDeleteFolder={() => foldersChanged(emptyFolders.filter((f) => f !== name))} {...cardProps} />)}
-          {uncategorized.length > 0 && <RoutineFolder label="Routinen" routines={uncategorized} defaultOpen {...cardProps} />}
+          {uncategorized.length > 0 && <RoutineFolder label="Ohne Ordner" routines={uncategorized} defaultOpen {...cardProps} />}
         </>}
       </section>}
     </div>
