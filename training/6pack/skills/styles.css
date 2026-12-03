@@ -7,7 +7,7 @@
 html {
   background: var(--bg, #141413);
   color: var(--ink, #f4f2ec);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, sans-serif;
 }
 
 body {

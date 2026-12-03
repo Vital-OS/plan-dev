@@ -1,8 +1,24 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 599;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+}
+
 /* Classic Skills. Scoped to the app container. Standalone sets
    [data-theme="skills"] on the page; the shell embed keeps it on the
    container and inherits a parent shell theme when one is already set. */
 
 [data-theme="skills"] {
+  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, sans-serif;
   color-scheme: dark;
   --bg: #141413;
   --bg2: #1c1c1a;
@@ -77,7 +93,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--ink, #f4f2ec);
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, sans-serif;
   font-size: 15px;
   line-height: 1.45;
 }
@@ -115,7 +131,7 @@
 .skills-now-title,
 .skills-stats dd,
 .skills-exp-result-value {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, sans-serif;
 }
 
 .skills-title {
@@ -433,7 +449,7 @@
 .skills-phase-accent { color: var(--accent, #9fc3b2); }
 .skills-exercise {
   margin: 8px 0 12px;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, sans-serif;
   font-size: 1.7rem;
   font-weight: 560;
   letter-spacing: -0.03em;
@@ -745,7 +761,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg, #141413) 88%, transparent);
   color: var(--muted, #d5d0c4);
-  font: 560 13px/1 system-ui, sans-serif;
+  font: 560 13px/1 "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, sans-serif;
   letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow: none;
