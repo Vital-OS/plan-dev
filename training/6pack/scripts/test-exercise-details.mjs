@@ -40,6 +40,16 @@ function nodes(tree, match) {
   return [...(match(tree) ? [tree] : []), ...(tree.children || []).flat(Infinity).flatMap(child => nodes(child, match))];
 }
 const app = await compile('../SixPackApp.jsx', '\nexport { DayScreen, ShuffleScreen, FavoritesScreen, WorkoutExerciseRow, SettingsScreen, needsTransition, advanceRunnerState, createRunnerState, workoutTotalSeconds, blockSpeech, TRANSITION_SECONDS };');
+// The 6PP control must publish a host route without touching the browser hash.
+let switchedRoute;
+cursor = 0;
+const switchTree = app.default({ uid: 'test', embedded: true, onRouteChange: next => { switchedRoute = next; } });
+const switchHome = nodes(switchTree, node => node.type?.name === 'HomeScreen')[0];
+const switchButton = nodes(switchHome.type(switchHome.props), node => node.type === 'button' && node.props['aria-label'] === 'Zu Core Skills wechseln')[0];
+assert(switchButton, '6PP exposes an accessible Core Skills switch');
+switchButton.props.onClick();
+assert.equal(switchedRoute, 'skills');
+
 const render = () => { cursor = 0; return app.default({ uid: 'test' }); };
 let tree = render();
 const home = nodes(tree, node => node.type?.name === 'HomeScreen')[0];
@@ -58,7 +68,7 @@ detailButton.props.onClick();
 tree = render();
 const detail = nodes(tree, node => node.type === Detail)[0];
 assert(detail.props.exercise?.id);
-assert.equal(detail.props.backLabel, 'Workout');
+assert.equal(detail.props.backLabel, 'Day');
 assert.equal(detail.props.item.seconds, exerciseRow.props.item.seconds);
 assert.equal(nodes(tree, node => node.type?.name === 'RunnerScreen').length, 0, 'opening details never starts the workout');
 assert(nodes(tree, node => node.type === app.DayScreen).length, 'preview stays mounted');

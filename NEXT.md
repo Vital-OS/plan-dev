@@ -585,3 +585,7 @@ Krafttraining sowie Sensomotorik für Balance und Stabilität.
 
 - [ ] Optische Owner-Abnahme der Classic-Ansichten; danach den separaten lokalen Redesign-Commit bewusst in Plan veröffentlichen. Bestehenden Cutover-PR #59 nicht stillschweigend erweitern. Details: `docs/SKILLS-CLASSIC-REDESIGN.md`.
 - [ ] Skills PR #32 nach veröffentlichter Übernahme schließen; separaten bestehenden Core-App-Testfehler „Day“/„Workout“ klären.
+
+### 2026-12-03 — PR #59: 6PP-Switch
+- [ ] Neue PR-Checks nach Push prüfen; Vercel-Rate-Limits separat von Firebase-Checks beurteilen.
+- [ ] Skills-Classic optisch abnehmen (#63); Skills PR #32 erst nach veröffentlichter Übernahme schließen.
