@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T20:40:43+00:00",
+  "generated_at": "2026-12-03T20:41:37+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-03T20:40:40Z",
+   "pushed_at": "2026-12-03T20:40:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,35 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 6,
+   "dev_behind": 9,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "e6588255 2026-12-03T20:40:12Z"
+   "master_head": "f3cc6e6d 2026-12-03T20:40:49Z"
   },
   "work": {
    "branch": "master",
-   "sha": "e6588255d23b8206c839b41e89129ac2db9f73d3"
+   "sha": "f3cc6e6d3454e0c8ff5fe3c6b7952e6b85a31d82"
   },
   "commits": [
+   {
+    "sha": "f3cc6e6d",
+    "date": "2026-12-03T20:40:49Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update typer requirement from >=0.9.0 to >=0.29.2 (#49)"
+   },
+   {
+    "sha": "688daf6c",
+    "date": "2026-12-03T20:40:37Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update pyyaml requirement from >=6.0 to >=6.0.4 (#50)"
+   },
+   {
+    "sha": "3bc9e3e9",
+    "date": "2026-12-03T20:40:26Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update rapidfuzz requirement from >=3.14.5 to >=3.14.6 (#51)"
+   },
    {
     "sha": "e6588255",
     "date": "2026-12-03T20:40:12Z",
@@ -130,24 +148,6 @@
     "date": "2026-11-26T13:52:37+01:00",
     "author": "Alpha",
     "subject": "feat(plan): broaden workout generator with vitality, home, mobility goals and modular core"
-   },
-   {
-    "sha": "8625c142",
-    "date": "2026-11-26T12:08:45+01:00",
-    "author": "Alpha",
-    "subject": "feat(plan): generate workouts from JSON templates and training levels"
-   },
-   {
-    "sha": "e4bf12a7",
-    "date": "2026-11-26T10:57:34+01:00",
-    "author": "Alpha",
-    "subject": "feat(plan): add selectable basic and Daniel split templates"
-   },
-   {
-    "sha": "d403e715",
-    "date": "2026-11-24T10:39:35+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Merge nur mit --match-head-commit des geprüften Heads"
    }
   ],
   "activity": [
@@ -233,39 +233,59 @@
    },
    {
     "day": "2026-12-03",
-    "n": 4
+    "n": 7
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-03T20:40:42Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198488567",
-    "sha": "688daf6"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-03T20:40:42Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198488492",
-    "sha": "688daf6"
-   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-03T20:40:41Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198486116",
-    "sha": "688daf6"
+    "created_at": "2026-12-03T20:41:02Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198549118",
+    "sha": "f3cc6e6"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/typer-gte-0.29.2",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T20:40:58Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198536355",
+    "sha": "e4ed886"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T20:40:54Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198525576",
+    "sha": "f3cc6e6"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T20:40:54Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198525499",
+    "sha": "f3cc6e6"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/pyyaml-gte-6.0.4",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T20:40:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198505462",
+    "sha": "785dcf2"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -291,8 +311,8 @@
     "name": "Preview Plan",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T20:40:17Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198407828",
     "sha": "e658825"
@@ -321,8 +341,8 @@
     "name": "6Pack deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T20:40:02Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198361776",
     "sha": "ffbf2eb"
@@ -607,21 +627,6 @@
     "url": "https://github.com/Vital-OS/plan-dev/pull/52",
     "author": "dependabot[bot]",
     "head": "dependabot/pip/textual-gte-8.2.8",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 49,
-    "title": "deps: update typer requirement from >=0.9.0 to >=0.29.2",
-    "created_at": "2026-11-30T21:54:47Z",
-    "updated_at": "2026-11-30T21:54:51Z",
-    "labels": [
-     "dependencies",
-     "python"
-    ],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/49",
-    "author": "dependabot[bot]",
-    "head": "dependabot/pip/typer-gte-0.29.2",
     "base": "master",
     "draft": false
    },
