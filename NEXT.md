@@ -590,6 +590,9 @@ Krafttraining sowie Sensomotorik für Balance und Stabilität.
 - [ ] Neue PR-Checks nach Push prüfen; Vercel-Rate-Limits separat von Firebase-Checks beurteilen.
 - [ ] Skills-Classic optisch abnehmen (#63); Skills PR #32 erst nach veröffentlichter Übernahme schließen.
 
+### 2026-12-03 — Gemeinsames Vercel-Hosting (PR #67)
+- [ ] Vercel-Preview nach Ablauf des Anbieter-Tageslimits prüfen: /, /6pack/, /skills/, /videos/. Kein weiterer kostenpflichtiger Tarif oder Schutzwechsel.
+- [ ] PR67 bewusst integrieren; Firebase-/Shell-/Coach-Pointer separat halten.
 ## 2026-12-03 — Plan-Arbeitsoberfläche
 
 - [ ] Neue Sans-Serif-/Supabase-artige Oberfläche optisch abnehmen und bewusst veröffentlichen; ersetzt die visuelle Richtung des früheren Skills-Classic-Entwurfs. Bestehenden Cutover-PR #59 nicht stillschweigend erweitern. Bericht: `docs/PLAN-DESIGN-2026-12-03.md`.
