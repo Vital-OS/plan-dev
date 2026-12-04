@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T14:12:08+00:00",
+  "generated_at": "2026-12-04T17:26:12+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-04T14:11:46Z",
+   "pushed_at": "2026-12-04T17:25:50Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 13,
+   "dev_behind": 14,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "f4a1d27d 2026-12-04T14:11:44Z"
+   "master_head": "db622230 2026-12-04T17:25:47Z"
   },
   "work": {
    "branch": "master",
-   "sha": "f4a1d27d3712eca366203382603d6ffcb6e817ac"
+   "sha": "db622230d8899488c3113be5a0f9a5f394b14c12"
   },
   "commits": [
+   {
+    "sha": "db622230",
+    "date": "2026-12-04T17:25:47Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(video-control): instant list, server-side cut, views layer (#75)"
+   },
    {
     "sha": "f4a1d27d",
     "date": "2026-12-04T14:11:44Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-26T15:00:30+01:00",
     "author": "Alpha",
     "subject": "docs(plan): audit template coverage against coaching priorities"
-   },
-   {
-    "sha": "b37a073c",
-    "date": "2026-11-26T14:54:48+01:00",
-    "author": "Alpha",
-    "subject": "chore(portal): link navigation to vos organization repo"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-04",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "pull_request_target",
     "status": "completed",
     "conclusion": "startup_failure",
-    "created_at": "2026-12-04T14:11:51Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351373593",
-    "sha": "c95fec3"
+    "created_at": "2026-12-04T17:25:56Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386928665",
+    "sha": "357d995"
    },
    {
     "name": "Live Deploy (Plan master)",
@@ -253,79 +253,89 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-04T14:11:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351364366",
+    "created_at": "2026-12-04T17:25:52Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386918314",
+    "sha": "db62223"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T17:25:52Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386918213",
+    "sha": "db62223"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T17:25:35Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386866485",
     "sha": "f4a1d27"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T14:42:13Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47356746925",
+    "sha": "f4a1d27"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "vibe/video-control-views",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T14:21:06Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47353000665",
+    "sha": "357d995"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "vibe/video-control-views",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T14:21:06Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47353000418",
+    "sha": "357d995"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "vibe/video-control-views",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T14:21:06Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47353000379",
+    "sha": "357d995"
    },
    {
     "name": "6Pack deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T14:11:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351364322",
     "sha": "f4a1d27"
    },
    {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T14:11:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351364313",
-    "sha": "f4a1d27"
-   },
-   {
     "name": "Core Skills deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T14:11:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351364280",
     "sha": "f4a1d27"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T14:11:31Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351315257",
-    "sha": "526f8a4"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "vibe/video-control-views",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T14:10:42Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351174162",
-    "sha": "c95fec3"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "vibe/video-control-views",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T14:10:42Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351174140",
-    "sha": "c95fec3"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "vibe/video-control-views",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T14:10:42Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47351174002",
-    "sha": "c95fec3"
    },
    {
     "name": "6Pack deploy (Plan source)",
@@ -478,16 +488,6 @@
     "sha": "82d8085"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T05:52:46Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47277087684",
-    "sha": "32ef37c"
-   },
-   {
     "name": "Preview Plan",
     "branch": "codex/plan-hosting-bundle",
     "event": "pull_request",
@@ -566,66 +566,6 @@
     "created_at": "2026-12-03T22:27:45Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217589940",
     "sha": "05e85bc"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "codex/training-under-plan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:27:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217589759",
-    "sha": "05e85bc"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "codex/training-under-plan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:27:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217589754",
-    "sha": "05e85bc"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "codex/org-bot-vercel-scope",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:18:26Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47215945544",
-    "sha": "285c6ff"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "codex/org-bot-vercel-scope",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:18:26Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47215945438",
-    "sha": "285c6ff"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/org-bot-vercel-scope",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:18:26Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47215945410",
-    "sha": "285c6ff"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/org-bot-vercel-scope",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T22:18:26Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47215945169",
-    "sha": "285c6ff"
    }
   ],
   "issues": [
