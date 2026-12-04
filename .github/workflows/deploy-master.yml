@@ -40,7 +40,7 @@ jobs:
       DO_DEPLOY: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.deploy) }}
     steps:
       - name: Checkout plan-dev
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: plan-dev
           # Volle Historie: der Changelog (scripts/vos-changelog) liest bei workflow_dispatch `git log <parent>..HEAD`.
@@ -57,7 +57,7 @@ jobs:
       # fitness-dev hat das Python-Paket/KB entfernt — SOT ist nimmsel23/fitness.
       # prebuild:firebase → build:kb-data braucht KB_DIR (sonst Live-Deploy rot).
       - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: nimmsel23/fitness
           ref: main
@@ -74,11 +74,11 @@ jobs:
           echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness-kb" >> "$GITHUB_ENV"
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: pnpm
