@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T22:29:01+00:00",
+  "generated_at": "2026-12-04T01:29:34+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-03T22:28:37Z",
+   "pushed_at": "2026-12-04T01:29:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 10,
+   "dev_behind": 11,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "0ea3ba94 2026-12-03T22:28:35Z"
+   "master_head": "32ef37cd 2026-12-04T01:29:09Z"
   },
   "work": {
    "branch": "master",
-   "sha": "0ea3ba9482f322ba72be9243695168a92eee12ac"
+   "sha": "32ef37cd1d0adba1c5867ace9e20d99c8622784d"
   },
   "commits": [
+   {
+    "sha": "32ef37cd",
+    "date": "2026-12-04T01:29:09Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(hosting): Plan, 6Pack, Skills und Videos gemeinsam auf Vercel (#67)"
+   },
    {
     "sha": "0ea3ba94",
     "date": "2026-12-03T22:28:35Z",
@@ -142,19 +148,9 @@
     "date": "2026-11-26T14:27:50+01:00",
     "author": "Alpha",
     "subject": "docs(plan): update generator and architecture docs, untrack RESULTS.md per AGENTS.md rule"
-   },
-   {
-    "sha": "8bb6a9e3",
-    "date": "2026-11-26T14:23:48+01:00",
-    "author": "Alpha",
-    "subject": "feat(plan): group presets by goal in UI picker and sync catalog test assertion"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-13",
-    "n": 0
-   },
    {
     "day": "2026-11-14",
     "n": 1
@@ -234,28 +230,22 @@
    {
     "day": "2026-12-03",
     "n": 8
+   },
+   {
+    "day": "2026-12-04",
+    "n": 1
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-03T22:28:51Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217781962",
-    "sha": "0ea3ba9"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
+    "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-03T22:28:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217748874",
-    "sha": "0ea3ba9"
+    "created_at": "2026-12-04T01:29:13Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243876079",
+    "sha": "32ef37c"
    },
    {
     "name": "Live Deploy (Plan master)",
@@ -263,9 +253,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-03T22:28:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217748743",
-    "sha": "0ea3ba9"
+    "created_at": "2026-12-04T01:29:13Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243876004",
+    "sha": "32ef37c"
    },
    {
     "name": "Preview Plan",
@@ -273,28 +263,88 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-04T01:29:13Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243875906",
+    "sha": "32ef37c"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T01:29:11Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243870644",
+    "sha": "32ef37c"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "codex/plan-hosting-bundle",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T01:28:12Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720971",
+    "sha": "d0045e0"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "codex/plan-hosting-bundle",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T01:28:12Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720847",
+    "sha": "d0045e0"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "codex/plan-hosting-bundle",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T01:28:12Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720803",
+    "sha": "d0045e0"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/plan-hosting-bundle",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T01:28:12Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720773",
+    "sha": "d0045e0"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/plan-hosting-bundle",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T01:28:11Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243716722",
+    "sha": "d0045e0"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T22:28:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217748672",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217748874",
     "sha": "0ea3ba9"
    },
    {
     "name": "6Pack deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T22:28:39Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217748671",
-    "sha": "0ea3ba9"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-03T22:28:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217748644",
     "sha": "0ea3ba9"
    },
    {
@@ -586,76 +636,6 @@
     "created_at": "2026-12-03T21:54:00Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47211586076",
     "sha": "3b97371"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T21:32:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47207675263",
-    "sha": "0f3a7a0"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T21:32:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47207674986",
-    "sha": "0f3a7a0"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T21:32:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47207674896",
-    "sha": "0f3a7a0"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T21:32:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47207674785",
-    "sha": "0f3a7a0"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T21:32:14Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47207667179",
-    "sha": "0f3a7a0"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/pip/typer-gte-0.29.2",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T20:40:58Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198536355",
-    "sha": "e4ed886"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/pip/pyyaml-gte-6.0.4",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T20:40:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47198505462",
-    "sha": "785dcf2"
    }
   ],
   "issues": [
@@ -697,18 +677,6 @@
     "url": "https://github.com/Vital-OS/plan-dev/pull/68",
     "author": "nimmsel23",
     "head": "codex/org-bot-vercel-scope",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 67,
-    "title": "feat(hosting): Plan, 6Pack, Skills und Videos gemeinsam auf Vercel",
-    "created_at": "2026-12-03T21:30:03Z",
-    "updated_at": "2026-12-03T21:34:28Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/67",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/plan-hosting-bundle",
     "base": "master",
     "draft": false
    },
