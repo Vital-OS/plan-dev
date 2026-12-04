@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T01:29:34+00:00",
+  "generated_at": "2026-12-04T05:31:31+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-04T01:29:11Z",
+   "pushed_at": "2026-12-04T01:29:44Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -238,11 +238,21 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-04T01:29:58Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243980044",
+    "sha": "32ef37c"
+   },
+   {
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T01:29:13Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243876079",
     "sha": "32ef37c"
@@ -251,8 +261,8 @@
     "name": "Live Deploy (Plan master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T01:29:13Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243876004",
     "sha": "32ef37c"
@@ -261,28 +271,18 @@
     "name": "Preview Plan",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T01:29:13Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243875906",
-    "sha": "32ef37c"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-04T01:29:11Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243870644",
+    "created_at": "2026-12-04T01:29:13Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243875906",
     "sha": "32ef37c"
    },
    {
     "name": "Preview Plan",
     "branch": "codex/plan-hosting-bundle",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T01:28:12Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720971",
     "sha": "d0045e0"
@@ -291,8 +291,8 @@
     "name": "Core Skills deploy (Plan source)",
     "branch": "codex/plan-hosting-bundle",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T01:28:12Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720847",
     "sha": "d0045e0"
@@ -639,6 +639,24 @@
    }
   ],
   "issues": [
+   {
+    "number": 70,
+    "title": "F05 – Bestehende Routinenbibliothek: Session explizit als Vorlage wiederverwenden",
+    "created_at": "2026-12-04T03:07:40Z",
+    "updated_at": "2026-12-04T03:08:20Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/plan-dev/issues/70",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 69,
+    "title": "F02 – Zielbasierte Progressionsregeln statt pauschaler Steigerung",
+    "created_at": "2026-12-04T03:07:35Z",
+    "updated_at": "2026-12-04T03:08:13Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/plan-dev/issues/69",
+    "author": "nimmsel23"
+   },
    {
     "number": 64,
     "title": "Dashboard-artgies redesign als desktop ansicht ok aber ansonsten doppelte arbeit geleistet.",
