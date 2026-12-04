@@ -1,5 +1,5 @@
 {
-  "_note": "Firestore rules SSOT = ~/vitalos/firestore.rules — NEVER add a firestore block here or deploy rules from fitness-dev. Only vitalos deploys rules. Cloud Functions: ~/dev/backend/functions/fitness (codebase fitness).",
+  "_note": "Firestore rules SSOT = ~/vitalos/firestore.rules \u2014 NEVER add a firestore block here or deploy rules from fitness-dev. Only vitalos deploys rules. Cloud Functions: ~/dev/backend/functions/fitness (codebase fitness).",
   "hosting": [
     {
       "target": "plan",
@@ -42,6 +42,38 @@
               "value": "no-cache"
             }
           ]
+        }
+      ],
+      "redirects": [
+        {
+          "source": "/6pack",
+          "destination": "https://vos-6pack.web.app/",
+          "type": 302
+        },
+        {
+          "source": "/6pack/",
+          "destination": "https://vos-6pack.web.app/",
+          "type": 302
+        },
+        {
+          "source": "/6pack/**",
+          "destination": "https://vos-6pack.web.app/",
+          "type": 302
+        },
+        {
+          "source": "/skills",
+          "destination": "https://vos-skills.web.app/",
+          "type": 302
+        },
+        {
+          "source": "/skills/",
+          "destination": "https://vos-skills.web.app/",
+          "type": 302
+        },
+        {
+          "source": "/skills/**",
+          "destination": "https://vos-skills.web.app/",
+          "type": 302
         }
       ]
     },

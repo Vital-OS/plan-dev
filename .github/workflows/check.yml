@@ -73,13 +73,6 @@ jobs:
           echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness-kb" >> "$GITHUB_ENV"
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      # 6pack-dev ist Quelle fuer @6pack/sixpack.css (vite siblingDir): als Nachbar neben dem Workspace klonen.
-      - name: Nachbar 6pack-dev auschecken
-        run: |
-          git clone --depth 1 --branch master \
-            "https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/Vital-OS/6pack-dev.git" \
-            "$GITHUB_WORKSPACE/../6pack-dev"
-
       - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
@@ -96,6 +89,9 @@ jobs:
 
       - name: Pinned workout exercise source
         run: git submodule update --init --depth 1 vendor/free-exercise-db
+
+      - name: Host worker and standalone push contracts
+        run: node --test scripts/tests/host-workers.test.mjs
 
       - name: Workout generator contract tests
         run: pnpm run test:generator

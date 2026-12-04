@@ -13,7 +13,8 @@
         "file": "plan-sw.js",
         "prefix": "vos-plan-",
         "shell": ["./", "./index.html", "./plan-manifest.webmanifest", "./plan-icon-192.png"],
-        "extras": ["workout-notifications"]
+        "extras": ["workout-notifications"],
+        "navPassthrough": ["/6pack", "/skills", "/videos"]
       }
     }
   }

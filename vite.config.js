@@ -45,13 +45,11 @@ const FITNESS_ROOT = process.env.FITNESS_ROOT
 // Install mit --frozen-lockfile schlug deshalb fehl.
 function resolveCrossAppAliases() {
   const localTraining = resolve(__dirname, 'training/6pack')
-  const sixpackRoot = existsSync(localTraining)
-    ? localTraining
-    : siblingDir('6pack-dev', '6pack-app')
+  const sixpackRoot = localTraining
   return {
     '@relax': resolve(siblingDir('relax-dev', 'relax-app'), 'src'),
-    '@learn': resolve(siblingDir('learn-dev', 'learn-app'), 'src'),
-    // Training-SOT: lokales training/6pack (Skills darunter); Legacy-Sibling nur Fallback.
+    '@learn': resolve(FITNESS_ROOT, 'src'),
+    // Training-SOT: lokales training/6pack (Skills darunter); Kein Fallback auf archivierte Quell-Repos.
     '@6pack': sixpackRoot,
     '@vos-6pack': `${sixpackRoot}/`,
     '@vos-skills': `${resolve(sixpackRoot, 'skills')}/`,
@@ -99,7 +97,6 @@ export default defineConfig(async ({ mode }) => {
           FITNESS_ROOT,
           KB_DIR,
           resolve(__dirname, 'training/6pack'),
-          siblingDir('6pack-dev', '6pack-app'),
         ],
       },
       watch: {

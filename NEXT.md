@@ -597,3 +597,7 @@ Krafttraining sowie Sensomotorik für Balance und Stabilität.
 
 - [ ] Neue Sans-Serif-/Supabase-artige Oberfläche optisch abnehmen und bewusst veröffentlichen; ersetzt die visuelle Richtung des früheren Skills-Classic-Entwurfs. Bestehenden Cutover-PR #59 nicht stillschweigend erweitern. Bericht: `docs/PLAN-DESIGN-2026-12-03.md`.
 - [ ] Bedingten Klienten-QA-Befund bei offener Coach-Übungszuordnung mit anonymen Fixtures prüfen: Dosierung und Anleitung ohne Katalog-ID. Keine echten Klientendaten nötig.
+
+## 2026-12-04 — PWA audit release
+
+- [ ] Publish the scoped PWA/host corrections through the existing PR/check release flow; then repeat live installation, account round-trip and real push checks.
