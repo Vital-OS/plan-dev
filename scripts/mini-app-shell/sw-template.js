@@ -198,6 +198,10 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return
   const path = rel(url.pathname)
 
+  // Canonical @vos/mini-app-shell guards: auth handlers and child apps bypass the host cache.
+  if (path === '/__' || path.startsWith('/__/')) return
+  if (hit(CFG.navPassthrough, path)) return
+
   if (req.mode === 'navigate') {
     e.respondWith(
       CFG.navStrategy === 'network'
