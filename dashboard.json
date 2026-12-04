@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T17:26:12+00:00",
+  "generated_at": "2026-12-04T17:44:44+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-04T17:25:50Z",
+   "pushed_at": "2026-12-04T17:44:23Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 14,
+   "dev_behind": 15,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "db622230 2026-12-04T17:25:47Z"
+   "master_head": "84caadd3 2026-12-04T18:44:20+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "db622230d8899488c3113be5a0f9a5f394b14c12"
+   "sha": "84caadd3e0a9bb17cab0eb34324251785e421af4"
   },
   "commits": [
+   {
+    "sha": "84caadd3",
+    "date": "2026-12-04T18:44:20+01:00",
+    "author": "nimmsel23",
+    "subject": "Cutover: dashboard engine in vitalos-org (#45)"
+   },
    {
     "sha": "db622230",
     "date": "2026-12-04T17:25:47Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-26T15:02:42+01:00",
     "author": "Alpha",
     "subject": "fix(plan): enforce combined workout generator requirements"
-   },
-   {
-    "sha": "901d6b2f",
-    "date": "2026-11-26T15:00:30+01:00",
-    "author": "Alpha",
-    "subject": "docs(plan): audit template coverage against coaching priorities"
    }
   ],
   "activity": [
@@ -233,10 +233,50 @@
    },
    {
     "day": "2026-12-04",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-04T17:44:32Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47390252018",
+    "sha": "84caadd"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T17:44:24Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47390228345",
+    "sha": "84caadd"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T17:44:24Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47390228138",
+    "sha": "84caadd"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T17:44:20Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47390217857",
+    "sha": "038929e"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/video-control-views",
@@ -246,36 +286,6 @@
     "created_at": "2026-12-04T17:25:56Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386928665",
     "sha": "357d995"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T17:25:52Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386918314",
-    "sha": "db62223"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T17:25:52Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386918213",
-    "sha": "db62223"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T17:25:35Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47386866485",
-    "sha": "f4a1d27"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -536,36 +546,6 @@
     "created_at": "2026-12-04T01:28:11Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243716722",
     "sha": "d0045e0"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/training-under-plan",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T22:27:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217590177",
-    "sha": "05e85bc"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/training-under-plan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:27:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217589941",
-    "sha": "05e85bc"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "codex/training-under-plan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:27:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47217589940",
-    "sha": "05e85bc"
    }
   ],
   "issues": [
@@ -752,18 +732,6 @@
     "head": "dependabot/github_actions/actions-f53d73353a",
     "base": "master",
     "draft": false
-   },
-   {
-    "number": 45,
-    "title": "Cutover: dashboard engine in vitalos-org",
-    "created_at": "2026-11-29T14:10:14Z",
-    "updated_at": "2026-12-01T18:56:31Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/45",
-    "author": "nimmsel23",
-    "head": "migration/vitalos-org-engine-cutover",
-    "base": "master",
-    "draft": true
    }
   ],
   "live_sites": [
@@ -777,5 +745,6 @@
   "signals": [],
   "ai": null,
   "ai_at": null
- }
+ },
+ "inventory": {}
 }
