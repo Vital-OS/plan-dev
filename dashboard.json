@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T13:41:29+00:00",
+  "generated_at": "2026-12-05T15:42:22+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-04T17:44:52Z",
+   "pushed_at": "2026-12-05T15:41:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 15,
+   "dev_behind": 16,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "84caadd3 2026-12-04T18:44:20+01:00"
+   "master_head": "d134145e 2026-12-05T15:41:55Z"
   },
   "work": {
    "branch": "master",
-   "sha": "84caadd3e0a9bb17cab0eb34324251785e421af4"
+   "sha": "d134145e7c774312d1b47efe854dc0a710f34135"
   },
   "commits": [
+   {
+    "sha": "d134145e",
+    "date": "2026-12-05T15:41:55Z",
+    "author": "nimmsel23",
+    "subject": "fix(kb-dir): Fitness-KB-Pfad für Apps-Layout ergänzen (#76)"
+   },
    {
     "sha": "84caadd3",
     "date": "2026-12-04T18:44:20+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-26T15:05:46+01:00",
     "author": "Alpha",
     "subject": "fix(plan): show explicit seconds and missing duration honestly"
-   },
-   {
-    "sha": "87309f80",
-    "date": "2026-11-26T15:02:42+01:00",
-    "author": "Alpha",
-    "subject": "fix(plan): enforce combined workout generator requirements"
    }
   ],
   "activity": [
@@ -233,10 +233,110 @@
    },
    {
     "day": "2026-12-05",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/kb-dir-apps-layout",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T15:42:02Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537708420",
+    "sha": "a627a85"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:41:59Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537704492",
+    "sha": "d134145"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:41:59Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537703998",
+    "sha": "d134145"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:41:59Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537703914",
+    "sha": "d134145"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:41:38Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537670800",
+    "sha": "84caadd"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "vibe/kb-dir-apps-layout",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:40:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537572508",
+    "sha": "a627a85"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "vibe/kb-dir-apps-layout",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:40:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537572472",
+    "sha": "a627a85"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "vibe/kb-dir-apps-layout",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:40:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537572462",
+    "sha": "a627a85"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "vibe/kb-dir-apps-layout",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:40:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47537572447",
+    "sha": "a627a85"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/desktop-variant",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T14:47:45Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47532526606",
+    "sha": "84caadd"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -245,36 +345,6 @@
     "conclusion": "success",
     "created_at": "2026-12-05T13:14:34Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47523931023",
-    "sha": "84caadd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T07:37:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47495007744",
-    "sha": "84caadd"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T17:44:24Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47390228345",
-    "sha": "84caadd"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T17:44:24Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47390228138",
     "sha": "84caadd"
    },
    {
@@ -449,16 +519,6 @@
    },
    {
     "name": "Preview Plan",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T12:38:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47336139679",
-    "sha": "526f8a4"
-   },
-   {
-    "name": "Preview Plan",
     "branch": "codex/consolidation-audit",
     "event": "pull_request",
     "status": "completed",
@@ -496,56 +556,6 @@
     "created_at": "2026-12-04T12:37:07Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47335907580",
     "sha": "82d8085"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T01:28:12Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720971",
-    "sha": "d0045e0"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T01:28:12Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720847",
-    "sha": "d0045e0"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T01:28:12Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720803",
-    "sha": "d0045e0"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T01:28:12Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243720773",
-    "sha": "d0045e0"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/plan-hosting-bundle",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T01:28:11Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47243716722",
-    "sha": "d0045e0"
    }
   ],
   "issues": [
@@ -738,7 +748,13 @@
    "https://vos-6pack.web.app",
    "https://vos-plan.web.app",
    "https://vos-skills.web.app"
-  ]
+  ],
+  "app_links": {
+   "live": "https://vos-plan.web.app",
+   "apk": null,
+   "twa_apk": null,
+   "twa_pending": false
+  }
  },
  "assessment": {
   "status": "green",
