@@ -6,8 +6,12 @@ import StrongApp from './views/Plan/shell/StrongApp.jsx'
 import AuthGateModal from './components/AuthGateModal.jsx'
 import ErrorBoundary from './components/common/ErrorBoundary.jsx'
 import '@src/styles.css'
+import './styles/plan-look.css'
 import { UserProvider, useUser } from './contexts/UserContext.jsx'
 import { SettingsProvider } from './contexts/SettingsContext.jsx'
+import { fetchWorkspaceFont } from './lib/workspaceFont.js'
+
+fetchWorkspaceFont()
 
 const subscribeRoute = cb => { window.addEventListener('hashchange', cb); return () => window.removeEventListener('hashchange', cb) }
 function PlanShell() {

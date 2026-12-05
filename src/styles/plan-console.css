@@ -156,3 +156,11 @@
 
 .plan-console .font-mono { font-family: inherit; font-variant-numeric: tabular-nums; }
 @media (max-width: 380px) { .plan-topbar { gap: 6px; padding-left: 12px; padding-right: 12px; } .plan-topbar > div { gap: 7px; } .plan-topbar .plan-button { font-size: 12px; padding: 6px 8px; } }
+
+/* Workspace-Schrift-Option (Settings → Erscheinungsbild, Owner 2026-12-05):
+   JetBrainsMono Nerd Font, sofern am System installiert. Nur Plan-Konsolen-Flächen.
+   Farblich gilt überall in plan-dev der Supabase-Look (plan-look.css); die
+   Schrift bleibt bewusst auf die Konsole begrenzt (DESIGN.md). */
+[data-workspace-font='jetbrains-nf'] .plan-console {
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NFM", ui-monospace, Menlo, monospace;
+}

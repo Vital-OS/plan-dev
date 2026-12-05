@@ -1,4 +1,4 @@
-import { Dumbbell, Brain, BarChart3, Settings2, CalendarDays, ClipboardList, History, LibraryBig, Microscope, HelpCircle, Layers, Zap, Crosshair, TimerReset, Sparkles } from "lucide-react";
+import { Dumbbell, Brain, BarChart3, Settings2, CalendarDays, ClipboardList, History, LibraryBig, Microscope, HelpCircle, Layers, Zap, Crosshair, TimerReset, Sparkles, BookOpen, Map, Bike } from "lucide-react";
 
 const baseItems = [
   { id: 'session',  label: 'Training', Icon: Dumbbell,  sub: [
@@ -25,6 +25,11 @@ const baseItems = [
     { id: 'anatomy',   label: 'Anatomie', Icon: Microscope },
     { id: 'quiz',      label: 'Quiz',     Icon: HelpCircle },
   ]},
+  // Desktop-Variante (Owner 2026-12-05): restliche Fitness-Views als eigene
+  // Top-Level-Flächen, per Fitness-Overlay aus dem Nachbar-Checkout aufgelöst.
+  { id: 'logbuch', label: 'Logbuch', Icon: BookOpen },
+  { id: 'atlas',   label: 'Atlas',   Icon: Map },
+  { id: 'touren',  label: 'Touren',  Icon: Bike },
   { id: 'settings', label: 'Setup',    Icon: Settings2 },
 ];
 
@@ -54,3 +59,8 @@ export const VALID_TABS = new Set([
   'focus',
   'inbox',
 ]);
+
+// Solo-Build (wie fitness-dev: vite --mode training → nur dieser eine Haupt-Tab).
+// In der Plan-Desktop-Variante leer → IS_SOLO=false, Logbuch rendert die normale Variante.
+export const SOLO_TAB = import.meta.env.VITE_SOLO_TAB || '';
+export const IS_SOLO = Boolean(SOLO_TAB);
