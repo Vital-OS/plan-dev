@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 import { existsSync } from 'fs'
 import { fitnessOverlay } from './vite-fitness-overlay.mjs'
+import { sixpackSources } from './vite-sixpack-sources.mjs'
 import { KB_DIR } from './scripts/lib/kb-dir.mjs'
 
 const BACKEND = 'http://localhost:9150'
@@ -67,7 +68,7 @@ export default defineConfig(async ({ mode }) => {
     // Präfix (z.B. /fitness-dev/) fälschlich zur Domain-Wurzel auf (404 →
     // Whitescreen). Core4/Door/Game/Fuel haben denselben Fix schon.
     base: './',
-    plugins: [fitnessOverlay({ planRoot: __dirname, fitnessRoot: FITNESS_ROOT }), vosChangelog({ appId: 'plan', appName: 'Plan', accent: '#fb923c' }), react()],
+    plugins: [sixpackSources({ planRoot: __dirname, fitnessRoot: FITNESS_ROOT }), fitnessOverlay({ planRoot: __dirname, fitnessRoot: FITNESS_ROOT }), vosChangelog({ appId: 'plan', appName: 'Plan', accent: '#fb923c' }), react()],
     resolve: {
       preserveSymlinks: true,
       alias: {
