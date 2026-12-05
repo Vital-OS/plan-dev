@@ -53,7 +53,9 @@
     "build:6pack": "node scripts/build-core-app.mjs 6pack",
     "build:skills": "node scripts/build-core-app.mjs skills",
     "test:core-apps": "node scripts/test-core-apps.mjs",
-    "build:vercel": "node scripts/build-vercel.mjs"
+    "build:vercel": "node scripts/build-vercel.mjs",
+    "twa:build": "../../vitalos/scripts/twa-apk.sh build",
+    "twa:send": "../../vitalos/scripts/twa-apk.sh send"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
