@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T13:53:37+00:00",
+  "generated_at": "2026-12-06T15:07:12+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-06T12:43:51Z",
+   "pushed_at": "2026-12-06T15:06:53Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 22,
+   "dev_behind": 23,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "ac69a326 2026-12-06T11:15:59Z"
+   "master_head": "2180c00c 2026-12-06T16:06:51+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ac69a326c1ad24a9f5642003e1a803005ec1bad1"
+   "sha": "2180c00c27b307d7ac5813d05bff18c1e6eef618"
   },
   "commits": [
+   {
+    "sha": "2180c00c",
+    "date": "2026-12-06T16:06:51+01:00",
+    "author": "dependabot[bot]",
+    "subject": "ci: bump the actions group across 1 directory with 4 updates (#48)"
+   },
    {
     "sha": "ac69a326",
     "date": "2026-12-06T11:15:59Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-03T21:39:33+01:00",
     "author": "nimmsel23",
     "subject": "ci(org-bot): pip-Requirement-Titel erkennen, Vercel-Rate-Limit nicht blockierend (#65)"
-   },
-   {
-    "sha": "29bb14a9",
-    "date": "2026-12-03T16:54:38+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "ci(org-bot): Dependabot minor/patch automatisch mergen (Pilot) (#61)"
    }
   ],
   "activity": [
@@ -233,10 +233,40 @@
    },
    {
     "day": "2026-12-06",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:06:54Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47664904751",
+    "sha": "2180c00"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:06:54Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47664904706",
+    "sha": "2180c00"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:06:54Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47664904663",
+    "sha": "2180c00"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -266,26 +296,6 @@
     "created_at": "2026-12-06T11:16:05Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642885463",
     "sha": "b385f86"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:16:02Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642879935",
-    "sha": "ac69a32"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:16:02Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642879930",
-    "sha": "ac69a32"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -408,16 +418,6 @@
     "sha": "7073fc2"
    },
    {
-    "name": "Preview Plan",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:31:30Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47638896510",
-    "sha": "ef4ff74"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/coach-microcycle-roundtrip",
     "event": "pull_request_target",
@@ -506,16 +506,6 @@
     "created_at": "2026-12-06T00:48:15Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47589711361",
     "sha": "635426e"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/training-workout-sections",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T00:48:15Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47589711310",
-    "sha": "635426e"
    }
   ],
   "issues": [
@@ -536,17 +526,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/plan-dev/issues/84",
     "author": "nimmsel23"
-   },
-   {
-    "number": 83,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-06T12:43:50Z",
-    "updated_at": "2026-12-06T12:43:50Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/plan-dev/issues/83",
-    "author": "github-actions[bot]"
    },
    {
     "number": 70,
@@ -651,21 +630,6 @@
     "url": "https://github.com/Vital-OS/plan-dev/pull/58",
     "author": "nimmsel23",
     "head": "codex/ci-fix-plan-dev-minimatch",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 48,
-    "title": "ci: bump the actions group across 1 directory with 4 updates",
-    "created_at": "2026-11-30T21:54:33Z",
-    "updated_at": "2026-12-06T11:25:21Z",
-    "labels": [
-     "dependencies",
-     "github_actions"
-    ],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/48",
-    "author": "dependabot[bot]",
-    "head": "dependabot/github_actions/actions-f53d73353a",
     "base": "master",
     "draft": false
    }
