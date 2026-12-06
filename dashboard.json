@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T15:07:12+00:00",
+  "generated_at": "2026-12-06T15:30:37+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-06T15:06:53Z",
+   "pushed_at": "2026-12-06T15:30:12Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 23,
+   "dev_behind": 24,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "2180c00c 2026-12-06T16:06:51+01:00"
+   "master_head": "a78ae503 2026-12-06T15:30:10Z"
   },
   "work": {
    "branch": "master",
-   "sha": "2180c00c27b307d7ac5813d05bff18c1e6eef618"
+   "sha": "a78ae503cc6529f349a9f9cd49ab1236b338aa09"
   },
   "commits": [
+   {
+    "sha": "a78ae503",
+    "date": "2026-12-06T15:30:10Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): raise the minimatch floor to 11.0.8 (#58)"
+   },
    {
     "sha": "2180c00c",
     "date": "2026-12-06T16:06:51+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-03T20:39:57Z",
     "author": "nimmsel23",
     "subject": "feat(training): Plan owns 6Pack/Skills with working 6PP switch (#59)"
-   },
-   {
-    "sha": "dcf516cb",
-    "date": "2026-12-03T21:39:33+01:00",
-    "author": "nimmsel23",
-    "subject": "ci(org-bot): pip-Requirement-Titel erkennen, Vercel-Rate-Limit nicht blockierend (#65)"
    }
   ],
   "activity": [
@@ -233,29 +233,19 @@
    },
    {
     "day": "2026-12-06",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T15:06:54Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47664904751",
-    "sha": "2180c00"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T15:06:54Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47664904706",
-    "sha": "2180c00"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-plan-dev-minimatch",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:30:18Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667307309",
+    "sha": "522fdd3"
    },
    {
     "name": "Preview Plan",
@@ -263,19 +253,79 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T15:06:54Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47664904663",
-    "sha": "2180c00"
+    "created_at": "2026-12-06T15:30:14Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667299848",
+    "sha": "a78ae50"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:30:14Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667299231",
+    "sha": "a78ae50"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:30:14Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667299160",
+    "sha": "a78ae50"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-06T13:23:34Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47654711648",
-    "sha": "ac69a32"
+    "created_at": "2026-12-06T15:29:56Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667265909",
+    "sha": "2180c00"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/ci-fix-plan-dev-minimatch",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:28:40Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143758",
+    "sha": "522fdd3"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "codex/ci-fix-plan-dev-minimatch",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:28:40Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143683",
+    "sha": "522fdd3"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "codex/ci-fix-plan-dev-minimatch",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:28:40Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143650",
+    "sha": "522fdd3"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "codex/ci-fix-plan-dev-minimatch",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:28:40Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143648",
+    "sha": "522fdd3"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -456,56 +506,6 @@
     "created_at": "2026-12-06T00:56:13Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47590423221",
     "sha": "bf788a1"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/coach-microcycle-roundtrip",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T00:56:13Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47590423176",
-    "sha": "bf788a1"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/training-workout-sections",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T00:54:09Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47590237340",
-    "sha": "7dec34f"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "codex/training-workout-sections",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T00:48:15Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47589711391",
-    "sha": "635426e"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "codex/training-workout-sections",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T00:48:15Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47589711365",
-    "sha": "635426e"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "codex/training-workout-sections",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T00:48:15Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47589711361",
-    "sha": "635426e"
    }
   ],
   "issues": [
@@ -618,18 +618,6 @@
     "url": "https://github.com/Vital-OS/plan-dev/pull/68",
     "author": "nimmsel23",
     "head": "codex/org-bot-vercel-scope",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 58,
-    "title": "fix(ci): raise the minimatch floor to 11.0.8",
-    "created_at": "2026-12-02T00:00:21Z",
-    "updated_at": "2026-12-02T00:10:24Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/58",
-    "author": "nimmsel23",
-    "head": "codex/ci-fix-plan-dev-minimatch",
     "base": "master",
     "draft": false
    }
