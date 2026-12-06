@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T12:43:44+00:00",
+  "generated_at": "2026-12-06T13:53:37+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-06T11:16:32Z",
+   "pushed_at": "2026-12-06T12:43:51Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -238,6 +238,16 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T13:23:34Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47654711648",
+    "sha": "ac69a32"
+   },
+   {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
@@ -245,16 +255,6 @@
     "conclusion": "success",
     "created_at": "2026-12-06T11:44:56Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47645449997",
-    "sha": "ac69a32"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T11:16:50Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642952319",
     "sha": "ac69a32"
    },
    {
@@ -520,6 +520,35 @@
   ],
   "issues": [
    {
+    "number": 85,
+    "title": "Impeccable init: Produktkontext für Core Skills in plan-dev erstellen",
+    "created_at": "2026-12-06T12:46:59Z",
+    "updated_at": "2026-12-06T12:47:46Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/plan-dev/issues/85",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 84,
+    "title": "Impeccable init: Produktkontext für 6Pack in plan-dev erstellen",
+    "created_at": "2026-12-06T12:46:57Z",
+    "updated_at": "2026-12-06T12:47:45Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/plan-dev/issues/84",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 83,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-06T12:43:50Z",
+    "updated_at": "2026-12-06T12:43:50Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/plan-dev/issues/83",
+    "author": "github-actions[bot]"
+   },
+   {
     "number": 70,
     "title": "F05 – Bestehende Routinenbibliothek: Session explizit als Vorlage wiederverwenden",
     "created_at": "2026-12-04T03:07:40Z",
@@ -654,15 +683,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Org-Bot (PR anlegen & mergen):master",
-    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (startup_failure, ac69a32)",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642952319"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
