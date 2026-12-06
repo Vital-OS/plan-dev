@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { muskelDe, muskelColor, dedupeMuskeln } from "../../../lib/kb/muscles.js";
 import ExercisePhotoStrip from "../../../components/ExercisePhotoStrip.jsx";
 import { ensureTemplateSets } from "../lib/templateSets.js";
+import { DEFAULT_WORKOUT_SECTION, WORKOUT_SECTIONS } from "../lib/workoutSections.js";
 
 // Common prescriptions stay editable; photos and advanced settings are optional.
 export default function ExerciseRow({ ex, onPatch, onDelete, onInspect }) {
@@ -52,6 +53,14 @@ export default function ExerciseRow({ ex, onPatch, onDelete, onInspect }) {
       </div>
 
       <div role="group" aria-label={`${ex.name}: Basisvorgaben`} className="px-3 pb-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <label className="flex flex-col gap-1 col-span-2 sm:col-span-4">
+            <span className="text-xs text-fit-muted font-medium">Abschnitt der Einheit</span>
+            <select value={ex.section || DEFAULT_WORKOUT_SECTION}
+              onChange={(e) => onPatch("section", e.target.value)}
+              className="min-h-[44px] min-w-0 w-full px-3 py-2 rounded-lg bg-fit-bg2 border border-fit-line text-fit-ink text-sm focus:outline-none focus:border-fit-accent">
+              {WORKOUT_SECTIONS.map((section) => <option key={section.id} value={section.id}>{section.label}</option>)}
+            </select>
+          </label>
           <label className="flex flex-col gap-1">
             <span className="text-xs text-fit-muted font-medium">Ziel-Sätze{ex.prescriptionIncomplete ? ' · zuerst ergänzen' : ''}</span>
             <input type="number" min="1" max="100" placeholder="offen" value={ex.prescriptionIncomplete ? '' : templateSets.length}
