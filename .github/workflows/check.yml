@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Unquotiertes 07:00 ist in YAML 1.1 ein Integer; Dependabot lehnt das ab.
       # Fehlende directories (z. B. /functions) lassen die Update-Jobs scheitern.
@@ -44,7 +44,7 @@ jobs:
         run: echo "ref=$(tr -d '[:space:]' < fitness.ref)" >> "$GITHUB_OUTPUT"
 
       - name: fitness-dev auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Vital-OS/fitness-dev
           ref: ${{ steps.fitref.outputs.ref }}
@@ -56,7 +56,7 @@ jobs:
 
       # KB-SOT: nimmsel23/fitness (fitness-dev-Pin kann das Paket schon nicht mehr haben).
       - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: nimmsel23/fitness
           ref: main
@@ -73,9 +73,9 @@ jobs:
           echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness-kb" >> "$GITHUB_ENV"
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
