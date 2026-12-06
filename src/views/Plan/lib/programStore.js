@@ -2,6 +2,7 @@ import { collection, doc, getDoc, getDocs, setDoc, updateDoc, runTransaction } f
 import { db } from '@cloud/firebase.js';
 import { createRoutine, getRoutine, listRoutines, updateRoutine as updateWorkoutRoutine, deleteRoutine as deleteWorkoutRoutine } from '../../../lib/db/firestore/routines.js';
 import { createMacrocycle, deleteMacrocycle, listMacrocycles, publishMacrocycle } from '../../../lib/db/firestore/macrocycles.js';
+import { normalizeMicrocycles } from './microcycles.js';
 
 const programs = (uid) => collection(db, 'fitness', uid, 'coachTrainingPrograms');
 const programRef = (uid, id) => doc(db, 'fitness', uid, 'coachTrainingPrograms', id);
@@ -21,6 +22,7 @@ export async function saveCoachProgram(uid, value) {
     goal: String(value.goal || '').trim(),
     description: String(value.description || '').trim(),
     durationWeeks: Math.max(1, Number(value.durationWeeks) || 1),
+    microcycles: normalizeMicrocycles(value.microcycles),
     workouts: Array.isArray(value.workouts) ? value.workouts : [],
     updatedAt: now,
   };
@@ -58,6 +60,7 @@ export async function publishCoachProgram(uid, program) {
       goal: current.goal || '',
       description: current.description || '',
       durationWeeks: current.durationWeeks || 1,
+      microcycles: normalizeMicrocycles(current.microcycles),
       workouts,
     },
   };
@@ -110,6 +113,7 @@ export async function assignCoachProgram({ coachUid, clientUid, program }) {
       totalWeeks: snapshot.durationWeeks,
       status: 'draft',
       routines: prepared,
+      microcycles: snapshot.microcycles || [],
     });
     if (!assigned?.id) throw new Error('Der Klientenplan konnte nicht angelegt werden.');
     assignedId = assigned.id;
