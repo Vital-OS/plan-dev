@@ -52,6 +52,7 @@ Quellen: [Hevy Coach Workout Builder](https://hevycoach.com/features/workout-bui
 - Dauer, Wiederholungen, Sätze und Gewicht bleiben die bereits vorhandenen Übungsvorgaben. So lässt sich zum Beispiel Crosstrainer mit 600 Sekunden, Glute-Raises mit 20 Wiederholungen und Leg Extensions mit 20 Wiederholungen plus leichtem Gewicht anlegen.
 - Klientenvorschau/Druckansicht gruppiert nach Abschnitt; die Klientenansicht ordnet und beschriftet die Abschnitte ebenfalls. Ältere Pläne ohne Abschnitt bleiben im Hauptteil sichtbar.
 - Der Abschnitt wird direkt am einzelnen Übungsobjekt in `routines[].exercises[]` gespeichert. Makrozyklen, Mikrozyklen und Coach-Programm-Editor behalten damit eine gemeinsame Planquelle.
+- Coach-Programme übernehmen Mikrozyklen jetzt beim Öffnen, Speichern, Veröffentlichen und Zuweisen in den Klienten-Makrozyklus. Vorher verlor der gemeinsame Editor die Phasen an den `programToPlan`/`planToProgram`-Grenzen.
 
 ## Noch offen
 
