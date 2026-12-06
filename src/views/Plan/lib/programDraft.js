@@ -4,8 +4,8 @@ export async function programToPlan(program, loadTemplate) {
     const exercises = Array.isArray(item.exercises) ? item.exercises : (await loadTemplate(item.templateId)).exercises;
     return { ...item, id: item.id || `program-day-${index}`, label: item.label || 'Training', exercises: exercises || [], weekdays: item.weekdays || [] };
   }));
-  return { id: program.id, updatedAt: program.updatedAt, name: program.name, description: program.description || '', totalWeeks: program.durationWeeks || 8, routines };
+  return { id: program.id, updatedAt: program.updatedAt, name: program.name, description: program.description || '', totalWeeks: program.durationWeeks || 8, microcycles: program.microcycles || [], routines };
 }
 export function planToProgram(program, draft) {
-  return { ...program, name: draft.name, description: draft.description, durationWeeks: draft.totalWeeks, workouts: draft.routines, expectedUpdatedAt: draft.expectedUpdatedAt };
+  return { ...program, name: draft.name, description: draft.description, durationWeeks: draft.totalWeeks, microcycles: draft.microcycles || [], workouts: draft.routines, expectedUpdatedAt: draft.expectedUpdatedAt };
 }

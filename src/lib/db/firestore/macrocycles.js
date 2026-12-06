@@ -96,7 +96,7 @@ export async function getMacrocycle(clientUid, cycleId) {
   }
 }
 
-export async function createMacrocycle(clientUid, { name, coachUid, totalWeeks, status = 'draft', description = '', routines = [] }) {
+export async function createMacrocycle(clientUid, { name, coachUid, totalWeeks, status = 'draft', description = '', routines = [], microcycles = [] }) {
   try {
     const ref = doc(collection(db, 'fitness', clientUid, 'macrocycles'))
     const record = {
@@ -105,6 +105,7 @@ export async function createMacrocycle(clientUid, { name, coachUid, totalWeeks, 
       updatedAt: new Date().toISOString(),
       totalWeeks: Number(totalWeeks) || 10,
       routines: (Array.isArray(routines) ? routines : []).map(newRoutine),
+      microcycles: normalizeMicrocycles(microcycles),
     }
     await setDoc(ref, record)
     return { id: ref.id, ...record }
