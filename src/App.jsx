@@ -190,10 +190,7 @@ export default function App() {
     navMode: localStorage.getItem('fitness-navMode') || 'tabs',
   })
 
-  const [tab, setTab]             = useState(() => {
-     if (window.location.pathname === '/catalog-ui') return 'coach';
-     return initialRoute.tab;
-  });
+  const [tab, setTab]             = useState(() => initialRoute.tab);
   const [subTab, setSubTab] = useState(() => initialRoute.subTab);
 
   const [authEmail, setAuthEmail] = useState('');
@@ -357,13 +354,6 @@ export default function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.pathname === '/catalog-ui') {
-        setSubTab(null)
-        setSessionDate(null)
-        setFocusLayer(null)
-        setTab('coach')
-        return
-      }
       const route = parseHashRoute({ resolveFlowTab, navMode })
       setTab(route.tab)
       setSubTab(route.subTab)
