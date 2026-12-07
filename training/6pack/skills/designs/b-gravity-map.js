@@ -203,5 +203,6 @@ function mount(host) {
 export default {
   id: 'b', name: 'Gravity Map', hint: 'Sternkarte · Sternbild je Skill',
   swatch: ['#04050a', '#c8ff00', '#8fb6ff'], bg: '#04050a',
+  fonts: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap',
   mount,
 };

@@ -12,11 +12,10 @@ import { api } from "../api.js";
 import { formatClock } from "../lib/history.js";
 import { ACTIVE_WORKOUT_EVENT, readActiveWorkout, writeActiveWorkout, setActiveWorkoutOwner } from "../lib/activeWorkout.js";
 
-import PlanSidebar from '../../../shell/PlanSidebar.jsx';
-import PlanHeader from '../../../shell/PlanHeader.jsx';
+import { PlanSidebar, PlanHeader, PLAN_NAV as NAV_ITEMS } from './PlanNavigation.jsx';
+import '../../../styles/plan-console.css';
 import PlanTabBar from '../../../shell/PlanTabBar.jsx';
 import ThemeSheet from '../../../shell/ThemeSheet.jsx';
-import { NAV_ITEMS } from '../../../shell/NavigationItems.js';
 import { useSettingsStore } from '../../../store/index.js';
 
 export default function StrongApp({ user, onSignOut }) {
@@ -71,21 +70,14 @@ export default function StrongApp({ user, onSignOut }) {
   const startedMs = Date.parse(active?.started_at);
 
   return (
-    <div style={{ '--mobile-nav-height': `calc(var(--nav-grip-h) + var(--safe-bottom)${navExpanded ? ' + var(--tabbar-h)' : ''})` }}>
+    <div className="plan-console" data-nav-collapsed={!pinned} style={{ '--mobile-nav-height': `calc(var(--nav-grip-h) + var(--safe-bottom)${navExpanded ? ' + var(--tabbar-h)' : ''})` }}>
       <PlanSidebar active={tab} onNavigate={selectTab} pinned={pinned} setPinned={setSidebarPinned} user={user} onTheme={() => setThemeOpen(true)} onRefresh={() => window.location.reload()} onSignOut={onSignOut} />
-      <div className={`min-w-0 transition-all duration-500 ${pinned ? 'lg:ml-[304px]' : 'lg:ml-[108px]'}`}>
+      <div className="plan-shell-main min-w-0">
         <PlanHeader
           title={coachOpen && isCoach ? 'Klientenpläne' : (NAV_ITEMS.find((item) => item.id === tab)?.label)}
+          actions={tab === 'workout' && isCoach && !coachOpen && !inActiveWorkout ? <button type="button" onClick={() => setCoachOpen(true)} className="plan-button"><Users size={15}/> Klientenpläne</button> : null}
         />
-        <div className="mx-auto max-w-[1600px] px-[var(--safe-left)]" style={{ paddingRight: 'var(--safe-right)', paddingBottom: 'calc(var(--mobile-nav-height) + 88px)' }}>
-          {tab === 'workout' && isCoach && !coachOpen && !inActiveWorkout && (
-            <div className="mx-auto max-w-2xl px-4 pt-4">
-              <button onClick={() => setCoachOpen(true)} className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-fit-accent/30 bg-fit-accent/5 p-4 text-left">
-                <Users size={24} className="shrink-0 text-fit-accent" />
-                <span className="block font-semibold">Klientenpläne</span>
-              </button>
-            </div>
-          )}
+        <div className="plan-content" style={{ paddingBottom: 'calc(var(--mobile-nav-height) + 88px)' }}>
           {tab === 'workout' && coachOpen && isCoach && <CoachWorkspace onBack={() => setCoachOpen(false)} />}
           {tab === "profile" && <ProfileView user={user} />}
           {tab === "history" && (
@@ -106,7 +98,7 @@ export default function StrongApp({ user, onSignOut }) {
           {tab === "exercises" && <ExercisesView openKey={exerciseKey} onOpenKeyChange={setExerciseKey} />}
         </div>
       </div>
-      <div className={`fixed inset-x-0 z-50 ${pinned ? 'lg:left-[304px]' : 'lg:left-[108px]'}`} style={{ bottom: 'var(--plan-active-bottom, var(--mobile-nav-height))' }}>
+      <div className="plan-active-bar fixed inset-x-0 z-50" style={{ bottom: 'var(--plan-active-bottom, var(--mobile-nav-height))' }}>
         {showActiveBar && (
           <button
             onClick={openActiveWorkout}

@@ -1,0 +1,44 @@
+/* Supabase-Look-Durchgriff für plan-dev (Owner 2026-12-05).
+   Alles in plan-dev — eigene Views wie die über das Fitness-Overlay eingebundenen
+   Views (Logbuch, Atlas, Touren …) — rendert die Supabase-Palette aus DESIGN.md.
+   Die fit-*-Tailwind-Tokens bleiben technisch bestehen, aber ihre CSS-Variablen
+   bekommen hier global Supabase-Werte: `:root[data-theme]` (Spezifität 0,2,0)
+   schlägt jeden `[data-theme="x"]`-Block (0,1,0) der Theme-Dateien — unabhängig
+   von der Bundle-Reihenfolge.
+   Die Theme-Auswahl entfällt: [data-theme] steuert nur noch Hell/Dunkel über
+   `color-scheme` (Circadian: Tag = Light, Nacht = Dark). Die Werte spiegeln
+   plan-console.css, damit Portale auf Body-Ebene und die Konsole identisch
+   aussehen. */
+
+:root,
+:root[data-theme] {
+  --bg: light-dark(#fcfcfc, #171717);
+  --bg2: light-dark(#f5f5f5, #1c1c1c);
+  --panel: light-dark(#ffffff, #202020);
+  --card: light-dark(#ffffff, #202020);
+  --card-hover: light-dark(#f0f0f0, #272727);
+  --line: light-dark(#dedede, #343434);
+  --ink: light-dark(#202020, #ededed);
+  --muted: light-dark(#555555, #b4b4b4);
+  --dim: light-dark(#626262, #a3a3a3);
+  --accent: light-dark(#167746, #3ecf8e);
+  --accent-ink: light-dark(#ffffff, #102b1d);
+  --accent-glow: light-dark(#eaf5ee, #1d3227);
+  --accent-subtle: light-dark(#eaf5ee, #1d3227);
+  --accent-subtle-hover: light-dark(#dcf0e3, #23422f);
+  --accent-border: light-dark(#9fd9b6, #2f5c43);
+  --green: var(--accent);
+  --red: light-dark(#b42318, #ff938b);
+  --orange: light-dark(#b45309, #fb923c);
+  --scrim: light-dark(rgba(20, 20, 20, 0.45), rgba(10, 10, 10, 0.7));
+  --surface-selected: var(--accent-glow);
+  --glass: light-dark(rgba(252, 252, 252, 0.9), rgba(28, 28, 28, 0.85));
+  --glass-border: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08));
+}
+
+/* Hell/Dunkel deterministisch machen: Dark ist der Default, die Light-Themes
+   (dieselbe Liste wie plan-console.css) schalten auf Light. Gilt für das ganze
+   Dokument, nicht nur .plan-console — Portale folgen damit derselben
+   Tageszeit-Logik wie die Konsole. */
+:root { color-scheme: dark; }
+:is([data-theme="vital-light"], [data-theme="latte"], [data-theme="honey"], [data-theme="solarized"], [data-theme="gruvbox-light"], [data-theme="arc"], [data-theme="ant"], [data-theme="alucard"], [data-theme="sweet-amber-blue"]) { color-scheme: light; }

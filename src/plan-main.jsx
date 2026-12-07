@@ -6,8 +6,12 @@ import StrongApp from './views/Plan/shell/StrongApp.jsx'
 import AuthGateModal from './components/AuthGateModal.jsx'
 import ErrorBoundary from './components/common/ErrorBoundary.jsx'
 import '@src/styles.css'
+import './styles/plan-look.css'
 import { UserProvider, useUser } from './contexts/UserContext.jsx'
 import { SettingsProvider } from './contexts/SettingsContext.jsx'
+import { fetchWorkspaceFont } from './lib/workspaceFont.js'
+
+fetchWorkspaceFont()
 
 const subscribeRoute = cb => { window.addEventListener('hashchange', cb); return () => window.removeEventListener('hashchange', cb) }
 function PlanShell() {
@@ -43,11 +47,11 @@ function PlanShell() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-fit-bg text-fit-ink">
+      <div className="plan-console min-h-screen">
 
         {allowed ? (
           <main className="min-w-0">
-            {settingsOpen ? <div className="p-4"><a href="#">Zurück zu Plan</a><Settings /></div> : <><a href="#settings" className="block p-3 text-right text-sm">Setup</a><StrongApp key={user.uid || "local"} user={user} onSignOut={signOut} /></>}
+            {settingsOpen ? <div className="p-4"><a href="#">Zurück zu Plan</a><Settings /></div> : <><StrongApp key={user.uid || "local"} user={user} onSignOut={signOut} /></>}
           </main>
         ) : (
           <main className="mx-auto flex min-h-[calc(100vh-65px)] max-w-lg flex-col items-center justify-center px-4 py-12 text-center">

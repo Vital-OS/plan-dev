@@ -4,6 +4,7 @@ import { useUser } from '../../contexts/UserContext'
 import { clientView } from '../Plan/lib/planVersions.js'
 import { pickActiveMacrocycle } from '../Plan/lib/activeMacrocycle.js'
 import { microcycleForWeek, microcycleSummary, planWeek, applyMicrocycleToRoutine } from '../Plan/lib/microcycles.js'
+import { exercisesBySection, orderExercises } from '../Plan/lib/workoutSections.js'
 import { routineToSessionDraft, prescriptionText, lastPerformanceMap, withLastPerformance } from '../Plan/lib/sessionDraft.js'
 import TemplateLauncher from './TemplateLauncher.jsx'
 import { getSessionHistory, watchAuth, listMacrocycles, getMacrocycle, completeRoutine, getLastPerformance } from '@db'
@@ -51,6 +52,8 @@ export default function TodayPlan({ cycle: rawCycle, nextRoutine: next, lastPerf
   const week = planWeek(cycle)
   const microcycle = microcycleForWeek(cycle.microcycles, week)
   const nextRoutine = applyMicrocycleToRoutine(picked, microcycle, week)
+  const orderedRoutine = { ...nextRoutine, exercises: orderExercises(nextRoutine.exercises || []) }
+  const orderedPicked = { ...picked, exercises: orderExercises(picked.exercises || []) }
 
   function lastFor(exerciseId) {
     return lastPerformance?.exercises?.find(e => e.exercise_id === exerciseId)
@@ -59,7 +62,7 @@ export default function TodayPlan({ cycle: rawCycle, nextRoutine: next, lastPerf
   async function markDone() {
     setCompleting(true)
     try {
-      await completeRoutine(clientUid, cycle.id, picked.id, nextRoutine.exercises || [])
+      await completeRoutine(clientUid, cycle.id, picked.id, orderedRoutine.exercises)
       onDone()
     } finally {
       setCompleting(false)
@@ -86,12 +89,14 @@ export default function TodayPlan({ cycle: rawCycle, nextRoutine: next, lastPerf
         )}
         {microcycle && <div aria-label="Aktueller Mikrozyklus" className={`mx-3 mt-3 rounded-lg px-3 py-2 text-xs font-bold ${microcycle.kind === 'deload' ? 'bg-green-500/10 text-green-500' : 'bg-fit-accent/10 text-fit-accent'}`}>{microcycleSummary(cycle.microcycles, week)}{microcycle.note ? <span className="block font-normal text-fit-dim">{microcycle.note}</span> : null}</div>}
 
-        {(nextRoutine.exercises || []).length > 0 ? (
-          <div className="divide-y divide-fit-line/20">
-            {nextRoutine.exercises.map((ex, i) => {
+        {orderedRoutine.exercises.length > 0 ? (
+          <div>
+            {exercisesBySection(orderedRoutine.exercises).map((section) => <section key={section.id} aria-label={section.label}>
+              <h3 className="px-4 pt-3 pb-1 text-[10px] font-black uppercase tracking-wide text-fit-dim">{section.label}</h3>
+              <div className="divide-y divide-fit-line/20">{section.exercises.map((ex, i) => {
               const last = picked.id === next.id ? lastFor(ex.exercise_id) : null
               return (
-                <div key={i} className="px-4 py-2.5 flex items-center justify-between">
+                <div key={ex.id || ex.exercise_id || `${section.id}-${i}`} className="px-4 py-2.5 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Dumbbell size={13} className="text-fit-dim flex-shrink-0" />
                     <span className="text-sm font-bold text-fit-ink">{ex.name}</span>
@@ -108,16 +113,17 @@ export default function TodayPlan({ cycle: rawCycle, nextRoutine: next, lastPerf
                   </div>
                 </div>
               )
-            })}
+            })}</div>
+            </section>)}
           </div>
         ) : (
           <div className="px-4 py-4 text-xs text-fit-dim text-center">Keine Übungen hinterlegt</div>
         )}
 
         <div className="p-3 space-y-2">
-          {onLoadDraft && (nextRoutine.exercises || []).length > 0 && (
+          {onLoadDraft && orderedRoutine.exercises.length > 0 && (
             <button
-              onClick={() => onLoadDraft(withLastPerformance(routineToSessionDraft(picked, { microcycle, week, planName: cycle.name }), lastPerformanceMap(history)))}
+              onClick={() => onLoadDraft(withLastPerformance(routineToSessionDraft(orderedPicked, { microcycle, week, planName: cycle.name }), lastPerformanceMap(history)))}
               className="w-full btn btn-primary py-3 text-sm font-black uppercase"
             >
               Mit Vorbereitung loggen

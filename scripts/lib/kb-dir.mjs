@@ -13,6 +13,9 @@ const candidates = [
   join(root, '..', 'fitness-dev', rel),
   // Meta-Repo ~/vitalos: Nachbar heißt fitness-app (nicht fitness-dev)
   join(root, '..', 'fitness-app', rel),
+  // Meta-Repo ~/vitalos seit Apps-Layout (2026-12-04): Nachbar ist apps/fitness.
+  // Der Product-Check mountet die KB per Symlink genau dorthin.
+  join(root, '..', 'fitness', rel),
   // coach-dev nested: modules/plan → ../../fitness/catalog/kb bzw. ../../.fitness-dev/...
   join(root, '..', '..', rel),
   join(root, '..', '..', '.fitness-dev', rel),

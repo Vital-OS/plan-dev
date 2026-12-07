@@ -20,4 +20,4 @@ for i in $(seq 1 30); do
   sleep 1
 done
 if [[ "$plan_ready" != true ]]; then cat "$plan_test_dir"/*.log; exit 1; fi
-node scripts/tests/plan-browser.mjs | tee "$plan_test_dir/result.log"
+node "${PLAN_TEST_SCRIPT:-scripts/tests/plan-browser.mjs}" | tee "$plan_test_dir/result.log"

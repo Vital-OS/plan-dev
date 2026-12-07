@@ -1,3 +1,4 @@
+import { watchStandaloneSixpackPush } from './sixpackCloud.js';
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import { SixPackEmbed } from './embed.jsx';
@@ -75,6 +76,8 @@ function Root() {
     </main>
   );
 }
+
+watchStandaloneSixpackPush();
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -12,6 +12,7 @@ import AssignedPlans from '../plans/AssignedPlans.jsx'
 // zurück, bleibt also weiter eigenständig nutzbar.
 export default function PlanView({ routeView, routeId, onRouteChange }) {
   const [localRoute, setLocalRoute] = useState({ view: 'list' })
+  const [newRoutineId, setNewRoutineId] = useState(null)
   const controlled = typeof onRouteChange === 'function'
 
   const route = controlled
@@ -27,11 +28,11 @@ export default function PlanView({ routeView, routeId, onRouteChange }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <div className="plan-view">
       {route.view === 'list' && (
         <>
           <WorkoutList
-            onEditRoutine={(id) => setRoute({ view: 'routine', routineId: id })}
+            onEditRoutine={(id, options) => { setNewRoutineId(options?.created ? id : null); setRoute({ view: 'routine', routineId: id }) }}
             onOpenWorkout={(id) => setRoute({ view: 'workout', workoutId: id })}
           />
         </>
@@ -39,7 +40,8 @@ export default function PlanView({ routeView, routeId, onRouteChange }) {
       {route.view === 'routine' && (
         <RoutineBuilder
           routineId={route.routineId}
-          onBack={() => setRoute({ view: 'list' })}
+          isNew={newRoutineId === route.routineId}
+          onBack={() => { setNewRoutineId(null); setRoute({ view: 'list' }) }}
         />
       )}
       {route.view === 'workout' && (
