@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T07:48:52+00:00",
+  "generated_at": "2026-12-07T07:53:32+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-07T07:48:35Z",
+   "pushed_at": "2026-12-07T07:53:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 26,
+   "dev_behind": 27,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "a17bb532 2026-12-07T07:48:33Z"
+   "master_head": "3a0047fe 2026-12-07T07:53:14Z"
   },
   "work": {
    "branch": "master",
-   "sha": "a17bb532dfe974905dd4703a93eb94beaa8c027d"
+   "sha": "3a0047feb2a5073b14f0276f97bd36c557eedcff"
   },
   "commits": [
+   {
+    "sha": "3a0047fe",
+    "date": "2026-12-07T07:53:14Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(plan): preserve coach program microcycles (#79)"
+   },
    {
     "sha": "a17bb532",
     "date": "2026-12-07T07:48:33Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-03T20:40:37Z",
     "author": "dependabot[bot]",
     "subject": "deps: update pyyaml requirement from >=6.0 to >=6.0.4 (#50)"
-   },
-   {
-    "sha": "3bc9e3e9",
-    "date": "2026-12-03T20:40:26Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: update rapidfuzz requirement from >=3.14.5 to >=3.14.6 (#51)"
    }
   ],
   "activity": [
@@ -233,10 +233,110 @@
    },
    {
     "day": "2026-12-07",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/training-workout-sections",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:53:21Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775515992",
+    "sha": "f79a98a"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T07:53:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775507426",
+    "sha": "3a0047f"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T07:53:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775507384",
+    "sha": "3a0047f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:52:58Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775465738",
+    "sha": "a17bb53"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "codex/training-workout-sections",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:51:58Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775330291",
+    "sha": "f79a98a"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/training-workout-sections",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:51:58Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775330148",
+    "sha": "f79a98a"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:51:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775307301",
+    "sha": "ae4f299"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:51:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775307112",
+    "sha": "ae4f299"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:51:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775307097",
+    "sha": "ae4f299"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-07T07:51:46Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775302734",
+    "sha": "ae4f299"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/org-bot-vercel-scope",
@@ -246,36 +346,6 @@
     "created_at": "2026-12-07T07:48:39Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774867840",
     "sha": "08dc7c9"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T07:48:36Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774861721",
-    "sha": "a17bb53"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T07:48:36Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774861598",
-    "sha": "a17bb53"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T07:48:23Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774831374",
-    "sha": "3545cb1"
    },
    {
     "name": "Check (Plan)",
@@ -426,116 +496,6 @@
     "created_at": "2026-12-06T11:13:15Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642633642",
     "sha": "7073fc2"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "dependabot/pip/httpx-gte-0.28.1",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:57Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47639029328",
-    "sha": "b385f86"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "dependabot/pip/httpx-gte-0.28.1",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:57Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47639029254",
-    "sha": "b385f86"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "dependabot/pip/httpx-gte-0.28.1",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:57Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47639029239",
-    "sha": "b385f86"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "dependabot/pip/tqdm-gte-4.70.1",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:54Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47639023804",
-    "sha": "7460203"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "dependabot/pip/tqdm-gte-4.70.1",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:54Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47639023779",
-    "sha": "7460203"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "dependabot/pip/tqdm-gte-4.70.1",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:54Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47639023775",
-    "sha": "7460203"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/pip/tqdm-gte-4.70.1",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T10:32:53Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47639022384",
-    "sha": "7460203"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:36Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47638996384",
-    "sha": "7073fc2"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:36Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47638996331",
-    "sha": "7073fc2"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:36Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47638996307",
-    "sha": "7073fc2"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:32:36Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47638996266",
-    "sha": "7073fc2"
    }
   ],
   "issues": [
@@ -616,22 +576,10 @@
   ],
   "pulls": [
    {
-    "number": 79,
-    "title": "fix(plan): preserve coach program microcycles",
-    "created_at": "2026-12-06T00:54:05Z",
-    "updated_at": "2026-12-06T00:54:05Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/79",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/training-workout-sections",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 72,
     "title": "feat(dashboard): define Plan view inventory",
     "created_at": "2026-12-04T13:29:08Z",
-    "updated_at": "2026-12-04T13:30:09Z",
+    "updated_at": "2026-12-07T07:52:40Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/plan-dev/pull/72",
     "author": "nimmsel23",
