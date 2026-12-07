@@ -72,7 +72,7 @@ function Root() {
           <button type="button" onClick={() => { location.hash = ''; }} aria-label="Zu 6Pack wechseln" className="min-h-11 font-bold" style={{ color: 'var(--accent)' }}>Core Skills <span aria-hidden="true">⇄</span> 6PP</button>
         </header>
         <SkillsEmbed uid={state.user?.uid || 'local'} route={route.replace(/^skills\/?/, '')} onRouteChange={next => { location.hash = next ? `skills/${next}` : 'skills'; }} onWorkoutComplete={submitWorkout} />
-      </> : <SixPackEmbed onNavigate={target => { if (target === 'fuel') window.location.assign('https://fuel-vos.web.app'); }} route={route} onRouteChange={next => { location.hash = next; }} uid={state.user?.uid || 'local'} setupContent={<SyncSettings state={state} />} onWorkoutComplete={submitWorkout} loadRemoteProgram={loadProgram} saveRemoteProgram={saveProgram} enablePush={isNativeApp ? undefined : enableSixpackPush} localReminders={nativeReminderDelivery} />}
+      </> : <SixPackEmbed standaloneEat route={route} onRouteChange={next => { location.hash = next; }} uid={state.user?.uid || 'local'} setupContent={<SyncSettings state={state} />} onWorkoutComplete={submitWorkout} loadRemoteProgram={loadProgram} saveRemoteProgram={saveProgram} enablePush={isNativeApp ? undefined : enableSixpackPush} localReminders={nativeReminderDelivery} />}
     </main>
   );
 }

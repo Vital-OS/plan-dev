@@ -381,6 +381,9 @@ function EatScreen({ onBack }) {
   return (
     <div className="h-full flex flex-col">
       <BackHeader label="Eat" onBack={onBack} />
+      <a href="https://fuel-vos.web.app/" className="shrink-0 self-end px-4 py-2 text-sm underline">
+        Fuel direkt öffnen
+      </a>
       <iframe
         title="Eat"
         src={`${import.meta.env.BASE_URL}eat/index.html`}
@@ -1791,7 +1794,7 @@ function coreHiitActivity(items, runId) {
   };
 }
 
-export default function SixPackPromiseCard({ onSubNav, coachingNotes = [], uid, onWorkoutComplete, loadRemoteProgram, saveRemoteProgram, enablePush, localReminders, setupContent, embedded = false, route = '', onRouteChange, onNavigate }) {
+export default function SixPackPromiseCard({ onSubNav, coachingNotes = [], uid, onWorkoutComplete, loadRemoteProgram, saveRemoteProgram, enablePush, localReminders, setupContent, embedded = false, standaloneEat = false, route = '', onRouteChange, onNavigate }) {
   const [program, setProgram] = useState(() => loadProgram());
   const [favorites, setFavorites] = useState(loadFavorites);
   const [ownVideos, setOwnVideos] = useState({});
@@ -1948,7 +1951,7 @@ export default function SixPackPromiseCard({ onSubNav, coachingNotes = [], uid, 
   }
 
   function handleNav(id) {
-    if (id === 'eat' && (embedded || onNavigate)) {
+    if (id === 'eat' && !standaloneEat && (embedded || onNavigate)) {
       onNavigate?.('fuel');
       return;
     }

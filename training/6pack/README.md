@@ -31,7 +31,8 @@ npm run build
 ```
 
 **Eat** bleibt in der Standalone-App im gleichen Dokument (iframe unter
-`public/eat/`). In der Shell ruft Eat `onNavigate('fuel')` auf. Der bisherige
+`public/eat/`), das erst beim Öffnen geladen wird. „Fuel direkt öffnen“
+führt bei Bedarf zur Standalone-Fuel-App. In der Shell ruft Eat `onNavigate('fuel')` auf. Der bisherige
 Host, der nur `onSubNav` übergibt, verlinkt weiter über `getFuelUrl()`:
 Firebase-Hosts (`*.web.app`, `*.firebaseapp.com`) auf
 `https://fuel-vos.web.app/`, sonst derselbe Hostname auf Port `7000`.
