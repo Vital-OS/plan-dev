@@ -380,7 +380,7 @@ test('standalone entry opens Eat in place and preserves the Fuel redirect', () =
   assert.deepEqual(routes, ['eat']);
   const tree = renderEmbed({ ...props, route: 'eat' });
   const screen = invokeChild(nodes(tree, node => node.type?.name === 'EatScreen')[0]);
-  assert.match(nodes(screen, node => node.type === 'iframe')[0].props.src, /eat\/index\.html$/);
+  assert.equal(nodes(screen, node => node.type === 'iframe')[0].props.src, 'https://vos-fuel.web.app/embed/eat/index.html');
   assert.equal(nodes(screen, node => node.type === 'a')[0].props.href, 'https://fuel-vos.web.app/');
 });
 
