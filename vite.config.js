@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 import { existsSync } from 'fs'
 import { fitnessOverlay } from './vite-fitness-overlay.mjs'
+import { sixpackSources } from './vite-sixpack-sources.mjs'
 import { KB_DIR } from './scripts/lib/kb-dir.mjs'
 
 const BACKEND = 'http://localhost:9150'
@@ -45,13 +46,11 @@ const FITNESS_ROOT = process.env.FITNESS_ROOT
 // Install mit --frozen-lockfile schlug deshalb fehl.
 function resolveCrossAppAliases() {
   const localTraining = resolve(__dirname, 'training/6pack')
-  const sixpackRoot = existsSync(localTraining)
-    ? localTraining
-    : siblingDir('6pack-dev', '6pack-app')
+  const sixpackRoot = localTraining
   return {
     '@relax': resolve(siblingDir('relax-dev', 'relax-app'), 'src'),
-    '@learn': resolve(siblingDir('learn-dev', 'learn-app'), 'src'),
-    // Training-SOT: lokales training/6pack (Skills darunter); Legacy-Sibling nur Fallback.
+    '@learn': resolve(FITNESS_ROOT, 'src'),
+    // Training-SOT: lokales training/6pack (Skills darunter); Kein Fallback auf archivierte Quell-Repos.
     '@6pack': sixpackRoot,
     '@vos-6pack': `${sixpackRoot}/`,
     '@vos-skills': `${resolve(sixpackRoot, 'skills')}/`,
@@ -69,7 +68,7 @@ export default defineConfig(async ({ mode }) => {
     // Präfix (z.B. /fitness-dev/) fälschlich zur Domain-Wurzel auf (404 →
     // Whitescreen). Core4/Door/Game/Fuel haben denselben Fix schon.
     base: './',
-    plugins: [fitnessOverlay({ planRoot: __dirname, fitnessRoot: FITNESS_ROOT }), vosChangelog({ appId: 'plan', appName: 'Plan', accent: '#fb923c' }), react()],
+    plugins: [sixpackSources({ planRoot: __dirname, fitnessRoot: FITNESS_ROOT }), fitnessOverlay({ planRoot: __dirname, fitnessRoot: FITNESS_ROOT }), vosChangelog({ appId: 'plan', appName: 'Plan', accent: '#fb923c' }), react()],
     resolve: {
       preserveSymlinks: true,
       alias: {
@@ -99,7 +98,6 @@ export default defineConfig(async ({ mode }) => {
           FITNESS_ROOT,
           KB_DIR,
           resolve(__dirname, 'training/6pack'),
-          siblingDir('6pack-dev', '6pack-app'),
         ],
       },
       watch: {
@@ -111,14 +109,13 @@ export default defineConfig(async ({ mode }) => {
           '**/cloud_chamber/vitalos/**',
           '**/cloud_chamber/fitness-dev/**',
           // Python-/Build-/Nested-App-Bäume — kein Frontend-Code, aber viele
-          // Dateien (u.a. .venv: 3300+, katalog-ui: 145M node_modules) die
+          // Dateien (u.a. .venv: 3300+) die
           // chokidar sonst mitüberwacht und den Vite-Dev-Server irgendwann
           // (OOM/EMFILE) abschmieren lassen (beobachtet 2026-09-02).
           '**/.venv/**',
           '**/.worktrees/**',
           '**/__pycache__/**',
           '**/.pytest_cache/**',
-          '**/catalog-ui/**',
           '**/functions/**',
           '**/fitness_agent.egg-info/**',
           '**/.git/**',

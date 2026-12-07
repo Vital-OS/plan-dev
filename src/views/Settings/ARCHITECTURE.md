@@ -27,5 +27,6 @@ Kurzfassung dauerhaft relevanten Wissens aus dem früheren Arbeitslog, thematisc
 - Korrigiert wurden Gruvbox, Solarized (beide Varianten), Homunculus, Nothing (reines Monochrom) und Midnight.
 - Der Settings-Tab ist modular aufgeteilt:
   - `AppearanceSection`: Themes, Circadian, Layout-Skalierung, Geschlecht.
+    - **Plan-Override (2026-12-05, Desktop-Variante)**: plan-seitige Kopie — Theme-Auswahl entfällt (Supabase-Look ist fix, globale Variablen-Überschreibung in `src/styles/plan-look.css`, siehe DESIGN.md). Übrig bleiben der Farbwelt-Statushinweis und die Workspace-Schrift-Option (System ↔ JetBrainsMono Nerd Font), persistiert in den User-Settings via `@db`; Wirkung nur auf `.plan-console`.
   - `TrainingSection`: Split, Zykluslänge, Standort, Highlighter-Modus (`body` oder `react-muscle-highlighter`).
   - `LocalDevSection`: lokale Endpunkte und Sync-Konfiguration.

@@ -78,3 +78,7 @@ alle Sections von `font-black uppercase tracking-widest` auf sentence-case
 harte `border-t-4`-Akzente entfernt. Struktur ist sauber aufgeteilt, keine
 kritischen Bugs mehr offen. Viel Wiederholung beim Segmented-Control-Pattern
 die bei einem Refactoring als erstes raus sollte.
+
+## Plan-Overrides (Desktop-Variante 2026-12-05)
+
+- `AppearanceSection.jsx` liegt plan-seitig als Override vor (Muster wie `NotificationsSection.jsx`): Theme-Picker und Circadian-Selects entfallen — der Supabase-Look ist fix (globale Variablen-Überschreibung in `src/styles/plan-look.css`, siehe DESIGN.md); Hell/Dunkel folgt weiter automatisch der Tageszeit. Übrig bleiben der Farbwelt-Statushinweis und "Workspace-Schrift" — System ↔ JetBrainsMono Nerd Font. Speichert über `src/lib/workspaceFont.js` in den User-Settings (`@db`: Firestore-Doc des jeweiligen Users im Cloud-Modus; lokal localStorage). Schrift-Wirkung nur auf `.plan-console`.

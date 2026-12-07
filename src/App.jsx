@@ -7,6 +7,10 @@ import Settings from './views/Settings/index.jsx'
 import Anamnese from './views/Anamnese/index.jsx'
 import Fokus from './views/Fokus/index.jsx'
 import Inbox from './views/Inbox/index.js'
+// Desktop-Variante (Owner 2026-12-05): restliche Fitness-Views via Overlay.
+import Logbuch   from './views/Logbuch/index.jsx'
+import Exercises from './views/Exercises/index.jsx'
+import Touren    from './views/Touren/index.jsx'
 import ExerciseInsightModal from './components/ExerciseInsightModal.jsx'
 import { isLocalMode, getAnatomy, getAllMuscles } from '@db'
 
@@ -186,10 +190,7 @@ export default function App() {
     navMode: localStorage.getItem('fitness-navMode') || 'tabs',
   })
 
-  const [tab, setTab]             = useState(() => {
-     if (window.location.pathname === '/catalog-ui') return 'coach';
-     return initialRoute.tab;
-  });
+  const [tab, setTab]             = useState(() => initialRoute.tab);
   const [subTab, setSubTab] = useState(() => initialRoute.subTab);
 
   const [authEmail, setAuthEmail] = useState('');
@@ -353,13 +354,6 @@ export default function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.pathname === '/catalog-ui') {
-        setSubTab(null)
-        setSessionDate(null)
-        setFocusLayer(null)
-        setTab('coach')
-        return
-      }
       const route = parseHashRoute({ resolveFlowTab, navMode })
       setTab(route.tab)
       setSubTab(route.subTab)
@@ -516,6 +510,9 @@ export default function App() {
                       {tab === 'session'  && <Session key={sessionDate || 'today'} initialDate={sessionDate} initialDraft={sessionDraft} onInspectExercise={inspectExercise} onOpenSession={openSession} recentDays={recentDays} coverageThreshold={coverageThreshold} subTab={subTab} onDateChange={setSessionDate} onSubNav={navigateSub} planView={planView} planId={planId} onPlanRouteChange={(view, id) => { setPlanView(view); setPlanId(id); }} gateAutoOpenFlag={gateAutoOpenFlag} onGateAutoOpenConsumed={() => setGateAutoOpenFlag(false)} />}
                       {tab === 'review'   && <WeeklyReview onOpenSession={openSession} onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} gender={gender} recentDays={recentDays} subTab={subTab} onSubNav={navigateSub} />}
                       {tab === 'learn'    && <Learn subTab={subTab} />}
+                      {tab === 'logbuch'  && <Logbuch onOpenSession={openSession} onInspectExercise={inspectExercise} />}
+                      {tab === 'atlas'    && <Exercises onInspectExercise={inspectExercise} />}
+                      {tab === 'touren'   && <Touren onOpenSession={openSession} />}
                       {tab === 'inbox'    && (user ? <Inbox /> : (
                         <div className="card mx-auto max-w-2xl p-6 text-center">
                           <h2 className="text-lg font-black tracking-tight">Inbox nur mit Login</h2>

@@ -42,7 +42,7 @@ const show = (v) => (v === undefined || v === null || v === '' ? '–' : typeof 
 const ROUTINE_SKIP = new Set(['id', 'label', 'exercises', 'weekdays', 'sourceTemplateId', 'targetCount', 'targetPeriodDays']);
 const ROUTINE_LABEL = { isDeload: 'Deload', restHoursAfter: 'Pause danach (h)' };
 const EX_SKIP = new Set(['name', 'templateSets', 'exercise_id', 'id']);
-const EX_LABEL = { notes: 'Hinweis', rest_seconds: 'Pause', instructions: 'Anleitung', target_sets: 'Sätze', target_reps: 'Wdh.', target_weight: 'Gewicht' };
+const EX_LABEL = { section: 'Abschnitt', notes: 'Hinweis', rest_seconds: 'Pause', instructions: 'Anleitung', target_sets: 'Sätze', target_reps: 'Wdh.', target_weight: 'Gewicht' };
 const SET_LABEL = { targetReps: 'Wdh.', targetWeight: 'kg', targetDistance: 'km', targetDuration: 's', setType: 'Typ', progressionStage: 'Stufe' };
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 const keysOf = (a, b) => [...new Set([...Object.keys(isObj(a) ? a : {}), ...Object.keys(isObj(b) ? b : {})])];

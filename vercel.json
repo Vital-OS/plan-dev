@@ -1,0 +1,63 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "dependabot/*": false,
+      "dependabot/**": false,
+      "codex/*": false,
+      "vibe/*": false,
+      "claude/*": false,
+      "research/*": false,
+      "orch/*": false,
+      "ci-test/*": false
+    }
+  },
+  "buildCommand": "node scripts/build-vercel.mjs",
+  "outputDirectory": "dist-plan",
+  "rewrites": [
+    {
+      "source": "/6pack/:path*",
+      "destination": "/6pack/index.html"
+    },
+    {
+      "source": "/skills/:path*",
+      "destination": "/skills/index.html"
+    },
+    {
+      "source": "/videos/:path*",
+      "destination": "/videos/index.html"
+    },
+    {
+      "source": "/((?!assets/|6pack/|skills/|videos/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*\\.(?:html|webmanifest)|(?:6pack|skills|videos)/sw\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/6pack",
+      "destination": "/6pack/",
+      "permanent": false
+    },
+    {
+      "source": "/skills",
+      "destination": "/skills/",
+      "permanent": false
+    },
+    {
+      "source": "/videos",
+      "destination": "/videos/",
+      "permanent": false
+    }
+  ]
+}
