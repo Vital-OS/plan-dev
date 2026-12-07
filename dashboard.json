@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T16:51:17+00:00",
+  "generated_at": "2026-12-07T07:48:52+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-06T16:51:00Z",
+   "pushed_at": "2026-12-07T07:48:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 25,
+   "dev_behind": 26,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "3545cb1f 2026-12-06T16:50:58Z"
+   "master_head": "a17bb532 2026-12-07T07:48:33Z"
   },
   "work": {
    "branch": "master",
-   "sha": "3545cb1f5d378fcf470369fd2c1f2c4a5d79ed19"
+   "sha": "a17bb532dfe974905dd4703a93eb94beaa8c027d"
   },
   "commits": [
+   {
+    "sha": "a17bb532",
+    "date": "2026-12-07T07:48:33Z",
+    "author": "nimmsel23",
+    "subject": "ci: Vercel-Previews für Bot-Branches aus und Rate-Limit-Status ignorieren (#68)"
+   },
    {
     "sha": "3545cb1f",
     "date": "2026-12-06T16:50:58Z",
@@ -142,19 +148,9 @@
     "date": "2026-12-03T20:40:26Z",
     "author": "dependabot[bot]",
     "subject": "deps: update rapidfuzz requirement from >=3.14.5 to >=3.14.6 (#51)"
-   },
-   {
-    "sha": "e6588255",
-    "date": "2026-12-03T20:40:12Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: bump the minor-and-patch group across 2 directories with 15 updates (#54)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-16",
-    "n": 0
-   },
    {
     "day": "2026-11-17",
     "n": 1
@@ -234,9 +230,93 @@
    {
     "day": "2026-12-06",
     "n": 8
+   },
+   {
+    "day": "2026-12-07",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-vercel-scope",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:48:39Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774867840",
+    "sha": "08dc7c9"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T07:48:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774861721",
+    "sha": "a17bb53"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T07:48:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774861598",
+    "sha": "a17bb53"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:48:23Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774831374",
+    "sha": "3545cb1"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/org-bot-vercel-scope",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:44:20Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774264350",
+    "sha": "08dc7c9"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "codex/org-bot-vercel-scope",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:44:20Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774264347",
+    "sha": "08dc7c9"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "codex/org-bot-vercel-scope",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:44:20Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47774264337",
+    "sha": "08dc7c9"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T02:03:34Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47733007529",
+    "sha": "3545cb1"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/training-creator-ux-v2",
@@ -246,36 +326,6 @@
     "created_at": "2026-12-06T16:51:04Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47675532629",
     "sha": "8e02dde"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T16:51:02Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47675529075",
-    "sha": "3545cb1"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T16:51:02Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47675529024",
-    "sha": "3545cb1"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T16:50:46Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47675502173",
-    "sha": "a78ae50"
    },
    {
     "name": "Check (Plan)",
@@ -356,16 +406,6 @@
     "created_at": "2026-12-06T15:28:40Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143648",
     "sha": "522fdd3"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:44:56Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47645449997",
-    "sha": "ac69a32"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -496,16 +536,6 @@
     "created_at": "2026-12-06T10:32:36Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47638996266",
     "sha": "7073fc2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-microcycle-roundtrip",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T00:57:34Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47590542066",
-    "sha": "bf788a1"
    }
   ],
   "issues": [
@@ -608,18 +638,6 @@
     "head": "codex/dashboard-inventory",
     "base": "master",
     "draft": true
-   },
-   {
-    "number": 68,
-    "title": "ci(org-bot): Rate-Limit-Ausnahme auch für den Vercel-Status ohne Projektnamen",
-    "created_at": "2026-12-03T22:18:22Z",
-    "updated_at": "2026-12-03T22:19:34Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/68",
-    "author": "nimmsel23",
-    "head": "codex/org-bot-vercel-scope",
-    "base": "master",
-    "draft": false
    }
   ],
   "live_sites": [
