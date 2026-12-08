@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T16:10:59+00:00",
+  "generated_at": "2026-12-08T14:18:06+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-07T07:53:39Z",
+   "pushed_at": "2026-12-08T14:17:44Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 27,
+   "dev_behind": 28,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "3a0047fe 2026-12-07T07:53:14Z"
+   "master_head": "fe6f41c4 2026-12-08T14:17:42Z"
   },
   "work": {
    "branch": "master",
-   "sha": "3a0047feb2a5073b14f0276f97bd36c557eedcff"
+   "sha": "fe6f41c4c0bcfa079704953775e2c992a259bf47"
   },
   "commits": [
+   {
+    "sha": "fe6f41c4",
+    "date": "2026-12-08T14:17:42Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(org-bot): cursor/ als Agenten-Branch erkennen (#87)"
+   },
    {
     "sha": "3a0047fe",
     "date": "2026-12-07T07:53:14Z",
@@ -142,19 +148,9 @@
     "date": "2026-12-03T20:40:49Z",
     "author": "dependabot[bot]",
     "subject": "deps: update typer requirement from >=0.9.0 to >=0.29.2 (#49)"
-   },
-   {
-    "sha": "688daf6c",
-    "date": "2026-12-03T20:40:37Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: update pyyaml requirement from >=6.0 to >=6.0.4 (#50)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-17",
-    "n": 0
-   },
    {
     "day": "2026-11-18",
     "n": 0
@@ -234,17 +230,51 @@
    {
     "day": "2026-12-07",
     "n": 2
+   },
+   {
+    "day": "2026-12-08",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T14:17:52Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079736087",
+    "sha": "a90b106"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T14:17:46Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079718790",
+    "sha": "fe6f41c"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T14:17:46Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079718688",
+    "sha": "fe6f41c"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-07T13:12:02Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47827955579",
+    "created_at": "2026-12-08T14:17:26Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079656159",
     "sha": "3a0047f"
    },
    {
@@ -253,9 +283,39 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-07T11:27:33Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47810292623",
+    "created_at": "2026-12-08T11:49:30Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48053486309",
     "sha": "3a0047f"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:47:24Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48013668597",
+    "sha": "a90b106"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:47:24Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48013668530",
+    "sha": "a90b106"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:47:24Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48013668519",
+    "sha": "a90b106"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -266,26 +326,6 @@
     "created_at": "2026-12-07T07:53:21Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775515992",
     "sha": "f79a98a"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T07:53:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775507426",
-    "sha": "3a0047f"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T07:53:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47775507384",
-    "sha": "3a0047f"
    },
    {
     "name": "Core Skills deploy (Plan source)",
@@ -476,26 +516,6 @@
     "created_at": "2026-12-06T15:28:40Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143648",
     "sha": "522fdd3"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/pip/httpx-gte-0.28.1",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:16:05Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642885463",
-    "sha": "b385f86"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:13:15Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47642633642",
-    "sha": "7073fc2"
    }
   ],
   "issues": [
