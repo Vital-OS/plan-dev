@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-08T14:18:06+00:00",
+  "generated_at": "2026-12-08T15:51:43+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-08T14:17:44Z",
+   "pushed_at": "2026-12-08T14:18:13Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -239,6 +239,16 @@
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-08T14:18:40Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079893289",
+    "sha": "fe6f41c"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/org-bot-cursor-prefix",
     "event": "pull_request_target",
     "status": "completed",
@@ -251,8 +261,8 @@
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-08T14:17:46Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079718790",
     "sha": "fe6f41c"
@@ -261,21 +271,11 @@
     "name": "Live Deploy (Plan master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-08T14:17:46Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079718688",
     "sha": "fe6f41c"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T14:17:26Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079656159",
-    "sha": "3a0047f"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
