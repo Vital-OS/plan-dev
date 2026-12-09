@@ -127,3 +127,11 @@ Workout-Muskeln erklären, Übungsdetails beim Anklicken zeigen, gleiche
 Interaktion in der Klientenvorschau und dem Plan-Dokument bereitstellen.
 
 - [x] Lokale Freigabe: offene Übungen vorab nennen, leere Satzlisten korrekt behandeln.
+
+## [ ] 2026-12-04: Plan-Dev-Dashboard: Funktionsinventur aus src/views
+
+Gemeinsamer Owner-Auftrag mit Fitness und `nimmsel23/dashboards`: Das Ziel ist eine codegestützte Übersicht der real erreichbaren App-Funktionen, nicht nur ein zentraler Wochenbericht. Für Plan die `src/views`-Bereiche anhand von Navigation/Hash-Routen, Host-Einstiegen, Daten-/Service-Verknüpfungen und Tests/Doku inventarisieren; pro Bereich Ausbaustufe (Idee, Gerüst, halb fertig, benutzbar, verwaist) mit Belegen und Unsicherheit festhalten. Ergebnis dauerhaft pro App im Dev-Dashboard erreichbar machen und von der Claude-Wochenanalyse unabhängig halten.
+
+Zusätzlich am gemeinsamen Secret-Fehler arbeiten: Plan-Runs zeigen `HAS_CLAUDE: false` (auch Gemini-Secret leer), obwohl die Workflow-Aufrufvorlage `secrets: inherit` nutzt. Prüfen, ob Org-Repo-Secret/Scope oder reusable-workflow-Übergabe die Ursache ist; Geheimniswerte nicht lesen/ausgeben. Dashboardzustand muss Secret fehlt, Analyse übersprungen/fehlgeschlagen und letzten Erfolg getrennt zeigen. Tägliche Läufe dürfen gespeicherte Tiefenanalyse/Metadaten nicht verlieren.
+
+Koordination: offener Dashboard-Engine-Cutover PR #45 (Plan) und entsprechender PR #130 (Fitness) berücksichtigen, nicht parallel daran vorbei ändern. Bestehende lokale Änderungen in plan-dev erhalten. Abnahme: Inventur aus echten Views/Routes, echter Claude-Lauf mit Metadaten, verständlicher No-Secret-Zustand, CI/PR-Weg. Keine Shell-Pins oder Produktdeploys ohne separaten Auftrag.
