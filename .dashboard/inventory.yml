@@ -1,0 +1,152 @@
+version: 1
+app: plan
+source_roots:
+  - src/views
+navigation_sources:
+  - src/constants/NavigationItems.js
+  - src/App.jsx
+  - src/views/Session/index.jsx
+areas:
+  - id: training-today
+    label: Training · heute / Session
+    entry: src/views/Session/index.jsx
+    nav_refs: [session, session/today]
+    host: Plan-PWA; Fitness konsumiert Plan/Training separat als integrierte Ansichten.
+    task: Trainingstag erfassen und den Session-Entwurf bearbeiten; bei aktivem Coach-Zyklus kann TodayPlan den heutigen Einstieg übernehmen.
+    services: ["@db Session-Daten", "TodayPlan/Coach-Zuweisung"]
+    stage: benutzbar
+    gap: Der heutige Coach-Zyklus-Einstieg und das freie Session-Journal sind unterschiedliche Flows; Inventar soll die Abzweigung sichtbar halten.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 4}
+      - {path: src/views/Session/index.jsx, line: 43}
+      - {path: src/views/Session/index.jsx, line: 98}
+  - id: training-timer
+    label: 6Pack / Timer
+    entry: src/views/Session/index.jsx
+    nav_refs: [session/timer]
+    host: Plan-PWA Session-Unteransicht; die 6Pack-Oberfläche kommt aus dem Trainingsbereich.
+    task: 6Pack-Workout und zugehörige Timer-/Runner-Funktionen öffnen.
+    services: ["@6pack/SixPackPromiseCard", "Coaching Notes"]
+    stage: benutzbar
+    gap: Eigenständige 6Pack-Unterfunktionen sind im 6Pack-Code zu inventarisieren, nicht aus diesem Host-Wrapper abzuleiten.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 6}
+      - {path: src/views/Session/index.jsx, line: 58}
+  - id: training-skills
+    label: Skills
+    entry: src/views/Session/index.jsx
+    nav_refs: [session/skills]
+    host: Plan-PWA Session-Unteransicht; SkillsCard ist in der gemeinsamen Trainingsquelle eingebettet.
+    task: Skills-Runner sowie Workout-Timer öffnen.
+    services: ["SkillsCard", "WorkoutTimerCard"]
+    stage: benutzbar
+    gap: Skills-Funktionsinventur gehört zusätzlich in die eigenständige Skills-Ansicht und soll nicht aus dem Host abgeleitet werden.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 7}
+      - {path: src/views/Session/index.jsx, line: 62}
+  - id: plan-editor
+    label: Plan / Routinen
+    entry: src/views/Plan/training/PlanView.jsx
+    nav_refs: [session/plan, "session/plan?view=routine&id=…", "session/plan?view=workout&id=…"]
+    host: Primäre Plan-Funktion in Plan-PWA; auch von Fitness konsumiert. Coach nutzt gepinnten modules/plan-Stand.
+    task: Routinen und Workouts durchsuchen, Routinen bearbeiten und Workouts öffnen/abschließen.
+    services: ["Plan API", "@db Makrozyklen/Coach-Pläne", "lokale Entwürfe"]
+    stage: benutzbar
+    gap: Programmeditor und Klientenzustellung werden in Coach-Integration weitergeführt; Fitness hostet Plan als Unteransicht.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 8}
+      - {path: src/App.jsx, line: 91}
+      - {path: src/views/Session/index.jsx, line: 74}
+      - {path: src/views/Plan/training/PlanView.jsx, line: 11}
+  - id: training-history
+    label: Session-History
+    entry: src/views/Session/index.jsx
+    nav_refs: [session/history]
+    host: Plan-PWA Session-Unteransicht.
+    task: Vergangene Workouts öffnen, paginieren, neu datieren oder löschen.
+    services: ["useSessionHistory", "Session-Datenadapter"]
+    stage: benutzbar
+    gap: Änderungen und Historienkorrekturen benötigen gesonderte angemeldete Cloud-Abnahme.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 9}
+      - {path: src/views/Session/index.jsx, line: 78}
+  - id: review-report
+    label: Review / Bericht
+    entry: src/views/WeeklyReview/index.jsx
+    nav_refs: [review]
+    host: Plan-PWA; zusätzlich als Fitness-Review-Ansicht eingebunden.
+    task: Trainingsaktivität und Monats-/Wochenauswertung ansehen und exportieren.
+    services: ["@db getMonthlyReport", "@db exportFitnessData", "reportCache"]
+    stage: benutzbar
+    gap: Review ist Default-Unteransicht ohne eigenen Subnav-Eintrag; benachbarte Analyse-Views sind verschachtelt.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 11}
+      - {path: src/views/WeeklyReview/index.jsx, line: 19}
+      - {path: src/views/WeeklyReview/index.jsx, line: 23}
+  - id: review-muscles
+    label: Review / Muskeln
+    entry: src/views/WeeklyReview/index.jsx
+    nav_refs: [review/muscles]
+    host: Verschachtelte Review-Ansicht.
+    task: Muskelbelastung aus Trainingsdaten untersuchen.
+    services: ["Muscles view", "Review data"]
+    stage: benutzbar
+    gap: Prüfe pro Berichtslauf, ob Datenabdeckung die gezeigte Zeitspanne vollständig unterstützt.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 18}
+      - {path: src/views/WeeklyReview/index.jsx, line: 16}
+  - id: review-readiness-strength-history
+    label: Review / Readiness, Stärke-Matrix, Verlauf
+    entry: src/views/WeeklyReview/index.jsx
+    nav_refs: [review/readiness, review/strength, review/verlauf]
+    host: Verschachtelte Review-Ansichten.
+    task: Erholung, Kraftkennzahlen und Workout-Verlauf prüfen.
+    services: ["ReviewReadiness", "ReviewStrengthMatrix", "getRecentSessions"]
+    stage: benutzbar
+    gap: Drei fachlich getrennte Teilansichten; für präzise Einzelaussagen später in der Inventur aufteilen.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 19}
+      - {path: src/constants/NavigationItems.js, line: 20}
+      - {path: src/constants/NavigationItems.js, line: 21}
+      - {path: src/views/WeeklyReview/index.jsx, line: 14}
+      - {path: src/views/WeeklyReview/index.jsx, line: 15}
+      - {path: src/views/WeeklyReview/index.jsx, line: 33}
+  - id: learn
+    label: Lernen
+    entry: src/App.jsx
+    nav_refs: [learn, learn/exercises, learn/anatomy, learn/quiz]
+    host: Plan resolves @learn from sibling learn-dev/learn-app; view source is external to this repo.
+    task: Übungen, Anatomie und Quiz als Lernoberfläche öffnen.
+    services: ["@learn/views/Learn/index.jsx", "learn-dev sibling checkout"]
+    stage: benutzbar
+    gap: Featuredetails und Reifegrad müssen aus dem Learn-Owner-Repo stammen; dieser Eintrag dokumentiert nur Plan-Integration und Abhängigkeit.
+    evidence:
+      - {path: vite.config.js, line: 41}
+      - {path: vite.config.js, line: 53}
+      - {path: src/App.jsx, line: 4}
+      - {path: src/constants/NavigationItems.js, line: 23}
+  - id: inbox
+    label: Inbox / Coach-Daten
+    entry: src/App.jsx
+    nav_refs: [inbox]
+    host: Route ist erlaubt, aber nicht Teil der regulären Navigation; Cloud-Ansicht erfordert Login.
+    task: Inbox für Coach- und Klientendaten öffnen.
+    services: ["Inbox view", "authenticated user"]
+    stage: halb fertig
+    gap: Kein regulärer Navigationseintrag; ungeklärt, ob die Plan-App diese Oberfläche weiterhin selbst besitzen soll oder nur Fitness/Coach konsumieren.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 51}
+      - {path: src/App.jsx, line: 519}
+      - {path: src/App.jsx, line: 521}
+  - id: settings
+    label: Setup
+    entry: src/App.jsx
+    nav_refs: [settings]
+    host: Plan-PWA.
+    task: App-Einstellungen verwalten.
+    services: ["Settings view", "settings context"]
+    stage: benutzbar
+    gap: Einzelne Einstellungen separat nach Persistenz und Host-Abweichungen bewerten.
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 28}
+      - {path: src/App.jsx, line: 532}
