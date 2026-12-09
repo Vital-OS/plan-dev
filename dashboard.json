@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T18:20:49+00:00",
+  "generated_at": "2026-12-09T19:19:05+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-09T17:35:25Z",
+   "pushed_at": "2026-12-09T19:18:48Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 29,
+   "dev_behind": 35,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "3db0e459 2026-12-09T17:34:51Z"
+   "master_head": "9506395c 2026-12-09T20:18:28+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3db0e45993b40ffb65b3fde988d083ff91522a7c"
+   "sha": "9506395cc6d085037dd8d9a98eb1e5a7c04413b8"
   },
   "commits": [
+   {
+    "sha": "9506395c",
+    "date": "2026-12-09T20:18:28+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: Fuel-in-6Pack + A/B-Workflow-Doku aus codex/consolidation-audit"
+   },
+   {
+    "sha": "21a8feb7",
+    "date": "2026-12-09T20:16:28+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(pins): fitness.ref + fitness-kb.ref folgen master statt gefrorener SHA"
+   },
    {
     "sha": "3db0e459",
     "date": "2026-12-09T17:34:51Z",
@@ -40,6 +52,18 @@
     "date": "2026-12-08T14:17:42Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(org-bot): cursor/ als Agenten-Branch erkennen (#87)"
+   },
+   {
+    "sha": "25352cf5",
+    "date": "2026-12-07T13:55:53+01:00",
+    "author": "nimmsel23",
+    "subject": "Load hosted Fuel Eat in standalone 6Pack"
+   },
+   {
+    "sha": "e9af544a",
+    "date": "2026-12-07T13:46:19+01:00",
+    "author": "nimmsel23",
+    "subject": "Open Fuel inside standalone 6Pack"
    },
    {
     "sha": "3a0047fe",
@@ -58,6 +82,12 @@
     "date": "2026-12-06T16:50:58Z",
     "author": "nimmsel23",
     "subject": "Design the A/B training plan workflow from session to macrocycle (#86)"
+   },
+   {
+    "sha": "ad696810",
+    "date": "2026-12-06T17:49:27+01:00",
+    "author": "nimmsel23",
+    "subject": "Design the A/B training plan workflow from session to macrocycle"
    },
    {
     "sha": "a78ae503",
@@ -118,36 +148,6 @@
     "date": "2026-12-04T18:44:20+01:00",
     "author": "nimmsel23",
     "subject": "Cutover: dashboard engine in vitalos-org (#45)"
-   },
-   {
-    "sha": "db622230",
-    "date": "2026-12-04T17:25:47Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(video-control): instant list, server-side cut, views layer (#75)"
-   },
-   {
-    "sha": "f4a1d27d",
-    "date": "2026-12-04T14:11:44Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(video-control): instant list, server-side cut, views layer (#74)"
-   },
-   {
-    "sha": "526f8a41",
-    "date": "2026-12-04T12:38:35Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(pwa): isolate training app workers and retire legacy CI sources (#71)"
-   },
-   {
-    "sha": "32ef37cd",
-    "date": "2026-12-04T01:29:09Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(hosting): Plan, 6Pack, Skills und Videos gemeinsam auf Vercel (#67)"
-   },
-   {
-    "sha": "0ea3ba94",
-    "date": "2026-12-03T22:28:35Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(plan): redesign training workspace and routine creation (#66)"
    }
   ],
   "activity": [
@@ -213,7 +213,7 @@
    },
    {
     "day": "2026-12-04",
-    "n": 5
+    "n": 6
    },
    {
     "day": "2026-12-05",
@@ -221,11 +221,11 @@
    },
    {
     "day": "2026-12-06",
-    "n": 8
+    "n": 9
    },
    {
     "day": "2026-12-07",
-    "n": 2
+    "n": 4
    },
    {
     "day": "2026-12-08",
@@ -233,10 +233,60 @@
    },
    {
     "day": "2026-12-09",
-    "n": 1
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T19:18:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371928",
+    "sha": "9506395"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T19:18:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371817",
+    "sha": "9506395"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T19:18:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371793",
+    "sha": "9506395"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T19:18:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371790",
+    "sha": "9506395"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T19:18:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371708",
+    "sha": "9506395"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -256,36 +306,6 @@
     "created_at": "2026-12-09T17:34:59Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363388447",
     "sha": "f682f6e"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:34:55Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363373995",
-    "sha": "3db0e45"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:34:55Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363373928",
-    "sha": "3db0e45"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:34:55Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363373834",
-    "sha": "3db0e45"
    },
    {
     "name": "6Pack deploy (Plan source)",
@@ -626,18 +646,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 89,
-    "title": "Load hosted Fuel Eat in standalone 6Pack",
-    "created_at": "2026-12-09T15:46:21Z",
-    "updated_at": "2026-12-09T15:46:21Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/89",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/consolidation-audit",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 72,
     "title": "feat(dashboard): define Plan view inventory",
