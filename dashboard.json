@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T17:35:16+00:00",
+  "generated_at": "2026-12-09T18:20:49+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-09T17:34:53Z",
+   "pushed_at": "2026-12-09T17:35:25Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -239,6 +239,16 @@
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-09T17:36:00Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363599030",
+    "sha": "3db0e45"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/plan-checkout-recovery",
     "event": "pull_request_target",
     "status": "completed",
@@ -251,8 +261,8 @@
     "name": "Preview Plan",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T17:34:55Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363373995",
     "sha": "3db0e45"
@@ -261,8 +271,8 @@
     "name": "Live Deploy (Plan master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T17:34:55Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363373928",
     "sha": "3db0e45"
@@ -271,21 +281,11 @@
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T17:34:55Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363373834",
     "sha": "3db0e45"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:34:40Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363325737",
-    "sha": "fe6f41c"
    },
    {
     "name": "6Pack deploy (Plan source)",
@@ -535,26 +535,6 @@
     "conclusion": "success",
     "created_at": "2026-12-06T15:30:18Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667307309",
-    "sha": "522fdd3"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/ci-fix-plan-dev-minimatch",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T15:28:40Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143758",
-    "sha": "522fdd3"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "codex/ci-fix-plan-dev-minimatch",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T15:28:40Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667143683",
     "sha": "522fdd3"
    }
   ],
