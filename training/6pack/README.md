@@ -30,11 +30,11 @@ npm run dev
 npm run build
 ```
 
-**Eat** bleibt in der Standalone-App im gleichen Dokument (iframe unter
-`public/eat/`). In der Shell ruft Eat `onNavigate('fuel')` auf. Der bisherige
-Host, der nur `onSubNav` übergibt, verlinkt weiter über `getFuelUrl()`:
-Firebase-Hosts (`*.web.app`, `*.firebaseapp.com`) auf
-`https://fuel-vos.web.app/`, sonst derselbe Hostname auf Port `7000`.
+**Eat** lädt den Fuel-Schnelleinstieg von `vos-fuel.web.app/embed/eat/` im
+6Pack-iframe. „Mit 6Pack-Anmeldung öffnen“ wechselt zum mitgelieferten Einstieg
+unter `public/eat/`. „Fuel direkt öffnen“ führt zur Standalone-Fuel-App.
+In der Shell ruft Eat `onNavigate('fuel')` auf. Ältere Hosts mit `onSubNav`
+verlinken weiterhin über `getFuelUrl()`.
 
 **Favorites** speichert ganze Tages- und Shuffle-Workouts über den Stern in
 der jeweiligen Workout-Ansicht. Übungen, Reihenfolge, Zeiten und Pausen bleiben
