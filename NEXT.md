@@ -601,3 +601,5 @@ Krafttraining sowie Sensomotorik für Balance und Stabilität.
 ## 2026-12-04 — PWA audit release
 
 - [ ] Publish the scoped PWA/host corrections through the existing PR/check release flow; then repeat live installation, account round-trip and real push checks.
+
+- [ ] Dev-Dashboard-Auftrag 2026-12-04: Plan-Views aus `src/views` als belegte Funktionsinventur sichtbar machen; mit Fitness und Dashboard-Engine abstimmen, Secret-Übergabe sowie Status-/Persistenzanzeige reparieren. Offenen Engine-Cutover PR #45 berücksichtigen. Details/Abnahme in `TODO.md`.
