@@ -16,7 +16,7 @@ function run(command, args, cwd = root) {
 function checkout(name, repo, refFile) {
   const dir = resolve(sourceDir, name)
   const ref = readFileSync(resolve(root, refFile), 'utf8').trim()
-  if (!/^[a-f0-9]{40}$/.test(ref)) throw new Error(`Expected pinned SHA in ${refFile}`)
+  if (!/^([a-f0-9]{40}|[A-Za-z0-9][A-Za-z0-9._/-]*)$/.test(ref)) throw new Error(`Expected pinned SHA or branch in ${refFile}`)
   mkdirSync(dir, { recursive: true })
   if (!existsSync(resolve(dir, '.git'))) run('git', ['init', '--quiet'], dir)
   run('git', ['fetch', '--depth=1', `https://github.com/${repo}.git`, ref], dir)
