@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T19:19:05+00:00",
+  "generated_at": "2026-12-10T20:06:48+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-09T19:18:48Z",
+   "pushed_at": "2026-12-09T19:19:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-19",
-    "n": 0
-   },
-   {
     "day": "2026-11-20",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-11-21",
@@ -234,15 +230,39 @@
    {
     "day": "2026-12-09",
     "n": 3
+   },
+   {
+    "day": "2026-12-10",
+    "n": 0
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T18:56:15Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48622135707",
+    "sha": "9506395"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T11:33:28Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48536587542",
+    "sha": "9506395"
+   },
+   {
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-09T19:18:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371928",
     "sha": "9506395"
@@ -251,8 +271,8 @@
     "name": "Live Deploy (Plan master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T19:18:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371817",
     "sha": "9506395"
@@ -261,8 +281,8 @@
     "name": "Preview Plan",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-09T19:18:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371793",
     "sha": "9506395"
@@ -271,8 +291,8 @@
     "name": "6Pack deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T19:18:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371790",
     "sha": "9506395"
@@ -281,21 +301,11 @@
     "name": "Core Skills deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T19:18:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371708",
     "sha": "9506395"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-09T17:36:00Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363599030",
-    "sha": "3db0e45"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -356,16 +366,6 @@
     "created_at": "2026-12-09T15:46:26Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48340552468",
     "sha": "25352cf"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T07:55:03Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48256086784",
-    "sha": "fe6f41c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -526,36 +526,6 @@
     "created_at": "2026-12-06T16:51:04Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47675532629",
     "sha": "8e02dde"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/training-creator-ux-v2",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T16:49:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47675400955",
-    "sha": "8e02dde"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "codex/training-creator-ux-v2",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T16:49:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47675400943",
-    "sha": "8e02dde"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-plan-dev-minimatch",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T15:30:18Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/47667307309",
-    "sha": "522fdd3"
    }
   ],
   "issues": [
@@ -672,8 +642,21 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Plan):master",
+    "text": "„Check (Plan)“ auf master ist rot (failure, 9506395)",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371928"
+   },
+   {
+    "level": "red",
+    "key": "ci:Preview Plan:master",
+    "text": "„Preview Plan“ auf master ist rot (failure, 9506395)",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48384371793"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
