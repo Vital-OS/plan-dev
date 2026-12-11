@@ -2,3 +2,7 @@
 	path = vendor/free-exercise-db
 	url = https://github.com/yuhonas/free-exercise-db.git
 	branch = main
+[submodule "training/6pack"]
+	path = training/6pack
+	url = https://github.com/Vital-OS/6pack-dev.git
+	branch = master
