@@ -90,8 +90,10 @@ jobs:
         working-directory: .fitness-dev
         run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Checkout pinned 6Pack and test exercise source
-        run: git submodule update --init --depth 1 training/6pack vendor/free-exercise-db
+      - name: Checkout 6Pack master and pinned exercise catalog
+        run: |
+          git submodule update --init --remote --depth 1 training/6pack
+          git submodule update --init --depth 1 vendor/free-exercise-db
 
       - name: Host worker and standalone push contracts
         run: node --test scripts/tests/host-workers.test.mjs

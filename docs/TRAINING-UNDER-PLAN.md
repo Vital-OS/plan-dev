@@ -1,8 +1,10 @@
 # Training unter Plan
 
-Plan bindet 6Pack und Core Skills als gepinntes Git-Submodul unter `training/6pack/` ein. Die Quelle liegt auf `master` von `Vital-OS/6pack-dev`.
+Plan bindet 6Pack und Core Skills über `training/6pack/` ein. CI und Vercel
+checken bei jedem Build `master` von `Vital-OS/6pack-dev` aus.
 
-- Lokaler Checkout: `git submodule update --init training/6pack`
+- Lokal lässt sich das Submodul wie üblich auschecken oder mit
+  `git submodule update --init --remote training/6pack` auf `master` aktualisieren.
 - Builds: `pnpm run build:6pack`, `pnpm run build:skills`, `pnpm run test:core-apps`
 - Deploys: `.github/workflows/deploy-sixpack.yml`, `deploy-core-skills.yml`
   (Sites `vos-6pack` / `vos-skills`, Projekt `fitness-aos`). Calendar-Functions
