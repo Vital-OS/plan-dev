@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T08:09:06+00:00",
+  "generated_at": "2026-12-13T08:10:22+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-13T08:08:46Z",
+   "pushed_at": "2026-12-13T08:10:04Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 42,
+   "dev_behind": 43,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "dca4c952 2026-12-13T09:08:44+01:00"
+   "master_head": "4a0a547e 2026-12-13T09:09:42+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "dca4c952be4b5850cfff1d177d8f071df2653ee1"
+   "sha": "4a0a547e0beadea32a6cbf96d4ecb21959f9f5c1"
   },
   "commits": [
+   {
+    "sha": "4a0a547e",
+    "date": "2026-12-13T09:09:42+01:00",
+    "author": "nimmsel23",
+    "subject": "Fix Plan preview dependency install and tooling format"
+   },
    {
     "sha": "dca4c952",
     "date": "2026-12-13T09:08:44+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-06T16:06:51+01:00",
     "author": "dependabot[bot]",
     "subject": "ci: bump the actions group across 1 directory with 4 updates (#48)"
-   },
-   {
-    "sha": "ac69a326",
-    "date": "2026-12-06T11:15:59Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: update httpx requirement from >=0.27.0 to >=0.28.1 (#82)"
    }
   ],
   "activity": [
@@ -233,36 +233,56 @@
    },
    {
     "day": "2026-12-13",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-13T08:08:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085483092",
-    "sha": "dca4c95"
-   },
    {
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T08:08:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085483073",
+    "created_at": "2026-12-13T08:10:06Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085594628",
+    "sha": "4a0a547"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T08:10:06Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085594622",
+    "sha": "4a0a547"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-13T08:10:06Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085594593",
+    "sha": "4a0a547"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T08:09:36Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085551608",
     "sha": "dca4c95"
    },
    {
     "name": "Core Skills deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T08:08:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085483062",
     "sha": "dca4c95"
@@ -271,31 +291,11 @@
     "name": "6Pack deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T08:08:48Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085483059",
     "sha": "dca4c95"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T08:08:36Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085466311",
-    "sha": "81c22b9"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-13T08:07:55Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085408082",
-    "sha": "81c22b9"
    },
    {
     "name": "Preview Plan",
@@ -426,36 +426,6 @@
     "created_at": "2026-12-08T14:17:52Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079736087",
     "sha": "a90b106"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "codex/org-bot-cursor-prefix",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T07:47:24Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48013668597",
-    "sha": "a90b106"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "codex/org-bot-cursor-prefix",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T07:47:24Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48013668530",
-    "sha": "a90b106"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "codex/org-bot-cursor-prefix",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T07:47:24Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48013668519",
-    "sha": "a90b106"
    }
   ],
   "issues": [
@@ -463,7 +433,7 @@
     "number": 91,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-10T20:06:55Z",
-    "updated_at": "2026-12-13T08:08:16Z",
+    "updated_at": "2026-12-13T08:09:12Z",
     "labels": [
      "dashboard"
     ],
@@ -595,14 +565,8 @@
   }
  },
  "assessment": {
-  "status": "red",
+  "status": "yellow",
   "signals": [
-   {
-    "level": "red",
-    "key": "ci:Preview Plan:master",
-    "text": "„Preview Plan“ auf master ist rot (failure, 81c22b9)",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085408082"
-   },
    {
     "level": "yellow",
     "key": "pr:72",
