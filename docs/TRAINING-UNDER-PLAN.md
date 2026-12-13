@@ -3,9 +3,6 @@
 Plan bindet 6Pack und Core Skills als gepinntes Git-Submodul unter `training/6pack/` ein. Die Quelle liegt auf `master` von `Vital-OS/6pack-dev`.
 
 - Lokaler Checkout: `git submodule update --init training/6pack`
-- Der Workflow `sync-6pack-pin.yml` prüft zweimal pro Stunde den aktuellen
-  `6pack-dev/master`. Ein neuer Gitlink landet nach bestandenem Plan-Check
-  direkt auf Plan-`master`. Jeder Plan-Commit behält seinen festen 6Pack-Stand.
 - Builds: `pnpm run build:6pack`, `pnpm run build:skills`, `pnpm run test:core-apps`
 - Deploys: `.github/workflows/deploy-sixpack.yml`, `deploy-core-skills.yml`
   (Sites `vos-6pack` / `vos-skills`, Projekt `fitness-aos`). Calendar-Functions

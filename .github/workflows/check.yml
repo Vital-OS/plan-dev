@@ -12,7 +12,7 @@ name: Check (Plan)
 on:
   workflow_dispatch:
   push:
-    branches: [master, 'ci-test/6pack-pin-*']
+    branches: [master]
   pull_request:
     branches: [master, coach]
 
@@ -112,29 +112,3 @@ jobs:
 
       - name: Build (Plan)
         run: pnpm run build:firebase:plan
-
-  publish-6pack-pin:
-    needs: check
-    if: >-
-      always() && github.event_name == 'push' &&
-      github.actor == 'vitalos-org-bot[bot]' &&
-      startsWith(github.ref, 'refs/heads/ci-test/6pack-pin-')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/create-github-app-token@v3
-        id: app
-        with:
-          app-id: ${{ vars.ORG_BOT_APP_ID }}
-          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
-
-      - uses: actions/checkout@v7
-        with:
-          token: ${{ steps.app.outputs.token }}
-
-      - name: Publish the checked pin
-        if: needs.check.result == 'success'
-        run: git push origin HEAD:refs/heads/master
-
-      - name: Remove the temporary branch
-        if: always() && steps.app.outcome == 'success'
-        run: git push origin --delete "$GITHUB_REF_NAME"
