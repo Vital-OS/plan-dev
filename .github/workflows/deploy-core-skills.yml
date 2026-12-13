@@ -41,6 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Checkout pinned 6Pack
+        working-directory: .
         run: git submodule update --init --depth 1 training/6pack
       - uses: pnpm/action-setup@v6
         with:
