@@ -1,0 +1,50 @@
+name: Sync 6Pack master pin
+
+on:
+  schedule:
+    - cron: '23,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-6pack-master-pin
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          token: ${{ steps.app.outputs.token }}
+
+      - name: Pin the current 6Pack master commit
+        run: |
+          set -euo pipefail
+          path=training/6pack
+          test "$(git config -f .gitmodules --get submodule.training/6pack.branch)" = master
+          url=$(git config -f .gitmodules --get submodule.training/6pack.url)
+          current=$(git rev-parse "HEAD:$path")
+          target=$(git ls-remote --exit-code "$url" refs/heads/master | cut -f1)
+          if [ "$current" = "$target" ]; then
+            echo "6Pack is already pinned at $target"
+            exit 0
+          fi
+
+          git update-index --cacheinfo "160000,$target,$path"
+          git -c user.name='vitalos-org-bot[bot]' \
+            -c user.email='357914247+vitalos-org-bot[bot]@users.noreply.github.com' \
+            commit -m "Update 6Pack master pin to ${target:0:8}"
+
+          branch="ci-test/6pack-pin-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
