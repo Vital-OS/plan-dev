@@ -87,6 +87,10 @@ jobs:
           node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));for(const k of ['dependencies','devDependencies','optionalDependencies'])delete p[k]?.['@vos/cross-app-aliases'];fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
           pnpm install --frozen-lockfile --ignore-scripts --config.node-linker=hoisted
 
+      - name: Install Fitness overlay dependencies
+        working-directory: .fitness-dev
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
       - name: Checkout pinned 6Pack and test exercise source
         run: git submodule update --init --depth 1 training/6pack vendor/free-exercise-db
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import { LogOut, RefreshCw, Shield } from 'lucide-react'
 import Coach from './views/Coach/index.jsx'
 import ExerciseInsightModal from './components/ExerciseInsightModal.jsx'
@@ -185,6 +186,7 @@ createRoot(document.getElementById('root')).render(
   <UserProvider>
     <SettingsProvider>
       <CoachShell />
+      <Analytics />
     </SettingsProvider>
   </UserProvider>
 )
