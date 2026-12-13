@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T10:05:35+00:00",
+  "generated_at": "2026-12-13T10:29:17+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-13T10:05:14Z",
+   "pushed_at": "2026-12-13T10:28:57Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 50,
+   "dev_behind": 51,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "c7bc0a0d 2026-12-13T11:04:51+01:00"
+   "master_head": "0f8fb0da 2026-12-13T11:28:55+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "c7bc0a0d6bf2906342943cd77bd25828c0d91733"
+   "sha": "0f8fb0da7181916b5079441dca988eae9fcda9df"
   },
   "commits": [
+   {
+    "sha": "0f8fb0da",
+    "date": "2026-12-13T11:28:55+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(dashboard): define Plan view inventory (#72)"
+   },
    {
     "sha": "c7bc0a0d",
     "date": "2026-12-13T11:04:51+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-08T14:17:42Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(org-bot): cursor/ als Agenten-Branch erkennen (#87)"
-   },
-   {
-    "sha": "25352cf5",
-    "date": "2026-12-07T13:55:53+01:00",
-    "author": "nimmsel23",
-    "subject": "Load hosted Fuel Eat in standalone 6Pack"
    }
   ],
   "activity": [
@@ -233,29 +233,19 @@
    },
    {
     "day": "2026-12-13",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
-   {
-    "name": "Preview Plan",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-13T10:05:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243445",
-    "sha": "c7bc0a0"
-   },
    {
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T10:05:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243416",
-    "sha": "c7bc0a0"
+    "created_at": "2026-12-13T10:28:59Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098437528",
+    "sha": "0f8fb0d"
    },
    {
     "name": "Live Deploy (Plan master)",
@@ -263,16 +253,76 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-13T10:28:59Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098437282",
+    "sha": "0f8fb0d"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T10:28:55Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098432020",
+    "sha": "94f598e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T10:28:30Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098394587",
+    "sha": "c7bc0a0"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T10:27:27Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098300763",
+    "sha": "94f598e"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T10:27:27Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098300745",
+    "sha": "94f598e"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "codex/dashboard-inventory",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T10:27:27Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098300727",
+    "sha": "94f598e"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T10:05:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243411",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243445",
     "sha": "c7bc0a0"
    },
    {
     "name": "6Pack deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T10:05:17Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243381",
     "sha": "c7bc0a0"
@@ -281,21 +331,11 @@
     "name": "Core Skills deploy (Plan source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T10:05:17Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243329",
     "sha": "c7bc0a0"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T10:00:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095809805",
-    "sha": "faeffc0"
    },
    {
     "name": "Sync 6Pack master pin",
@@ -366,16 +406,6 @@
     "created_at": "2026-12-13T04:19:52Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49066046800",
     "sha": "3064584"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/plan-checkout-recovery",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:34:59Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363388447",
-    "sha": "f682f6e"
    }
   ],
   "issues": [
@@ -465,32 +495,7 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [
-   {
-    "number": 92,
-    "title": "Install Vercel Web Analytics",
-    "created_at": "2026-12-13T08:05:11Z",
-    "updated_at": "2026-12-13T08:05:15Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/92",
-    "author": "vercel[bot]",
-    "head": "vercel/install-vercel-web-analytics-va6kbv",
-    "base": "master",
-    "draft": true
-   },
-   {
-    "number": 72,
-    "title": "feat(dashboard): define Plan view inventory",
-    "created_at": "2026-12-04T13:29:08Z",
-    "updated_at": "2026-12-07T07:52:40Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/plan-dev/pull/72",
-    "author": "nimmsel23",
-    "head": "codex/dashboard-inventory",
-    "base": "master",
-    "draft": true
-   }
-  ],
+  "pulls": [],
   "live_sites": [
    "https://vos-6pack.web.app",
    "https://vos-plan.web.app",
@@ -504,15 +509,8 @@
   }
  },
  "assessment": {
-  "status": "yellow",
-  "signals": [
-   {
-    "level": "yellow",
-    "key": "pr:72",
-    "text": "PR #72 seit 9 Tagen offen: feat(dashboard): define Plan view inventory",
-    "url": "https://github.com/Vital-OS/plan-dev/pull/72"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
