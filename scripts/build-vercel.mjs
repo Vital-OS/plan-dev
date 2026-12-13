@@ -25,8 +25,9 @@ function checkout(name, repo, refFile) {
 }
 // Hosted builds have no sibling checkouts. Fetch only the public pinned sources.
 if (process.env.VERCEL) {
-  if (!existsSync(resolve(root, 'training/6pack/build-data.mjs')))
+  if (!existsSync(resolve(root, 'training/6pack/build-data.mjs'))) {
     run('git', ['submodule', 'update', '--init', '--depth', '1', 'training/6pack'])
+  }
   run('pnpm', ['install', '--ignore-scripts', '--frozen-lockfile'], resolve(root, 'training/6pack'))
   env.FITNESS_ROOT = checkout('fitness', 'Vital-OS/fitness-dev', 'fitness.ref')
   env.FITNESS_KB_DIR = checkout('kb', 'nimmsel23/fitness', 'fitness-kb.ref')

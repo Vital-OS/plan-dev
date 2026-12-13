@@ -27,7 +27,13 @@ const candidates = [
 
 // Leere Submodul-Pins (gitlink ohne Checkout) sind keine KB.
 import { readdirSync } from 'node:fs'
-const hasContent = (c) => { try { return existsSync(c) && readdirSync(c).length > 0 } catch { return false } }
+const hasContent = (c) => {
+  try {
+    return existsSync(c) && readdirSync(c).length > 0
+  } catch {
+    return false
+  }
+}
 export const KB_DIR = candidates.find(hasContent) ?? null
 if (!KB_DIR) {
   throw new Error(`Fitness-KB nicht gefunden. FITNESS_KB_DIR setzen. Gesucht:\n  ${candidates.join('\n  ')}`)
