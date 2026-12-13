@@ -4,6 +4,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { KB_DIR } from './lib/kb-dir.mjs'
+import { readReviewedExercises } from './lib/reviewed-exercises.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
@@ -38,8 +40,10 @@ if (!existsSync(YUHONAS_JSON)) {
 }
 const exercises = JSON.parse(readFileSync(YUHONAS_JSON, 'utf-8')).map(fromYuhonasRaw).filter(Boolean)
 
+const reviewed = readReviewedExercises(join(KB_DIR, 'exercises'))
+
 const banner = `// AUTO-GENERATED — nicht manuell editieren.
-// Quelle: vendor/free-exercise-db/dist/exercises.json
+// Quellen: Yuhonas-Submodul und bestätigte Fitness-KB-Übungen
 `
 
 writeFileSync(
@@ -47,7 +51,11 @@ writeFileSync(
   `${banner}
 export const EXERCISE_BULK_DATA = ${JSON.stringify(exercises, null, 2)};
 
+export const EXPERT_EXERCISES = ${JSON.stringify(reviewed, null, 2)};
+
 export default EXERCISE_BULK_DATA;
 `,
 )
-console.log(`exerciseBulkData.generated.js geschrieben: ${exercises.length} Bulk-Übungen.`)
+console.log(
+  `exerciseBulkData.generated.js geschrieben: ${exercises.length} Yuhonas-Übungen, ${reviewed.length} bestätigte Übungen.`,
+)
