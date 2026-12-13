@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T08:11:16+00:00",
+  "generated_at": "2026-12-13T09:18:56+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-13T08:10:57Z",
+   "pushed_at": "2026-12-13T09:18:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 44,
+   "dev_behind": 45,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "e133fdac 2026-12-13T09:10:37+01:00"
+   "master_head": "31ee23ba 2026-12-13T10:18:03+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e133fdacdcf97aca988c7fdafa8bde5813e5d359"
+   "sha": "31ee23ba123863e0b643f091e2bd1337ffd93069"
   },
   "commits": [
+   {
+    "sha": "31ee23ba",
+    "date": "2026-12-13T10:18:03+01:00",
+    "author": "nimmsel23",
+    "subject": "Install Vercel Web Analytics from #92"
+   },
    {
     "sha": "e133fdac",
     "date": "2026-12-13T09:10:37+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-06T17:49:27+01:00",
     "author": "nimmsel23",
     "subject": "Design the A/B training plan workflow from session to macrocycle"
-   },
-   {
-    "sha": "a78ae503",
-    "date": "2026-12-06T15:30:10Z",
-    "author": "nimmsel23",
-    "subject": "fix(ci): raise the minimatch floor to 11.0.8 (#58)"
    }
   ],
   "activity": [
@@ -233,39 +233,29 @@
    },
    {
     "day": "2026-12-13",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T08:11:02Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085683874",
-    "sha": "e133fda"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-13T08:10:59Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085680313",
-    "sha": "e133fda"
-   },
    {
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T08:10:59Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085680295",
-    "sha": "e133fda"
+    "created_at": "2026-12-13T09:18:38Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49091898099",
+    "sha": "31ee23b"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T09:18:38Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49091898055",
+    "sha": "31ee23b"
    },
    {
     "name": "Preview Plan",
@@ -273,8 +263,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T08:10:59Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085680292",
+    "created_at": "2026-12-13T09:18:38Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49091898026",
+    "sha": "31ee23b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T08:11:46Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085748635",
     "sha": "e133fda"
    },
    {
@@ -416,16 +416,6 @@
     "created_at": "2026-12-09T15:46:26Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48340552468",
     "sha": "25352cf"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/org-bot-cursor-prefix",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T14:17:52Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48079736087",
-    "sha": "a90b106"
    }
   ],
   "issues": [
