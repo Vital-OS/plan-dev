@@ -1,9 +1,10 @@
-// Same imported Yuhonas records used by the existing KB; no second downloader.
-import { EXERCISE_BULK_DATA } from '../../../lib/db/firestore/exerciseBulkData.generated.js';
+// Pinned Yuhonas entries and approved coach catalog entries.
+import { EXERCISE_BULK_DATA, EXPERT_EXERCISES } from '../../../lib/db/firestore/exerciseBulkData.generated.js';
 
 const list = (value) => Array.isArray(value) ? value : value ? [value] : [];
 export function normalizePlanExercise(raw = {}) {
-  const ref = raw.yuhonas_id || list(raw.external_ids?.yuhonas)[0] || null;
+  const ref = raw.yuhonas_id || list(raw.external_ids?.yuhonas)[0]
+    || list(raw.origin?.source_refs?.yuhonas)[0] || raw.origin?.yuhonas?.yuhonas_id || null;
   const equipment = list(raw.equipment);
   const category = raw.category || '';
   return {
@@ -14,6 +15,7 @@ export function normalizePlanExercise(raw = {}) {
     primaryMuscles: list(raw.primaryMuscles || raw.primary_muscles),
     secondaryMuscles: list(raw.secondaryMuscles || raw.secondary_muscles),
     equipment,
+    aliases: [...new Set([...list(raw.aliases), ...list(raw.search_aliases)])],
     instructions: list(raw.instructions || raw.steps || raw.coaching_notes),
     trackingType: raw.trackingType || (category === 'cardio' ? 'distance_time'
       : equipment.some((e) => /body only|bodyweight/i.test(e)) ? 'bodyweight_reps' : 'weight_reps'),
@@ -23,8 +25,9 @@ export const YUHONAS_EXERCISES = EXERCISE_BULK_DATA.filter((ex) => ex.yuhonas_id
 
 export function mergeCatalog(curated = []) {
   const byRef = new Map(YUHONAS_EXERCISES.map((ex) => [ex.yuhonas_id, ex]));
-  const others = [];
-  for (const raw of curated) {
+  const others = new Map();
+  for (const raw of [...EXPERT_EXERCISES, ...curated]) {
+    if (list(raw.tags).includes('bulk_import') && raw.review_state?.status !== 'approved') continue;
     const ex = normalizePlanExercise(raw);
     if (ex.yuhonas_id) {
       const base = byRef.get(ex.yuhonas_id);
@@ -36,9 +39,9 @@ export function mergeCatalog(curated = []) {
         instructions: ex.instructions.length ? ex.instructions : base.instructions,
       } : ex);
     }
-    else others.push(ex);
+    else if (ex.id) others.set(ex.id, ex);
   }
-  return [...byRef.values(), ...others];
+  return [...byRef.values(), ...others.values()];
 }
 
 export function filterCatalog(items, { q = '', muscle = '', equipment = '' } = {}) {

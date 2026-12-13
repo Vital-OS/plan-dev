@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
     paths:
+      - 'training/6pack'
       - 'training/6pack/**'
       - '.github/workflows/deploy-core-skills.yml'
   pull_request:
@@ -39,6 +40,9 @@ jobs:
       FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
       - uses: actions/checkout@v7
+      - name: Checkout 6Pack master
+        working-directory: .
+        run: git submodule update --init --remote --depth 1 training/6pack
       - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0

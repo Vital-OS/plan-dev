@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* eslint-env node */
 // Dünner Wrapper um die beiden Exercise-KB-Build-Skripte
-// (build-exercise-bulk-data.mjs + build-ppl-data.mjs) — beide lesen aus
-// fitness/catalog/kb/exercises/ und erzeugen src/lib/db/firestore/*.generated.js,
+// (build-exercise-bulk-data.mjs + build-ppl-data.mjs) lesen den Yuhonas-Pin
+// und die kuratierten Fitness-KB-Listen für src/lib/db/firestore/*.generated.js,
 // laufen aber unabhängig voneinander (kein gemeinsamer State). Ein npm-Command
 // dafür statt zwei einzelner `&&`-verketteter Aufrufe in build:kb-data.
 // Einzeln bleiben sie über `build:bulk-data`/`build:ppl-data` weiter aufrufbar.

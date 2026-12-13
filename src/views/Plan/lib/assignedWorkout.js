@@ -1,7 +1,8 @@
-import { normalizePlanExercise, YUHONAS_EXERCISES } from './catalog.js';
+import { mergeCatalog, normalizePlanExercise, YUHONAS_EXERCISES } from './catalog.js';
 
-const byId = new Map(YUHONAS_EXERCISES.map((ex) => [ex.id, ex]));
-const byRef = new Map(YUHONAS_EXERCISES.map((ex) => [ex.yuhonas_id, ex]));
+const exercises = mergeCatalog();
+const byId = new Map([...YUHONAS_EXERCISES, ...exercises].map((ex) => [ex.id, ex]));
+const byRef = new Map(exercises.filter((ex) => ex.yuhonas_id).map((ex) => [ex.yuhonas_id, ex]));
 // Adapt legacy coach assignments once, retaining source identity and prescriptions.
 export function assignedWorkoutBody(plan) {
   const exercises = (plan.exercises || []).map((raw, order) => {

@@ -80,6 +80,10 @@ jobs:
       FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
       - uses: actions/checkout@v7
+      - name: Checkout 6Pack master and pinned exercise catalog
+        run: |
+          git submodule update --init --remote --depth 1 training/6pack
+          git submodule update --init --depth 1 vendor/free-exercise-db
 
       # Gemeinsame Quellen: plan-dev/src liegt per Overlay über fitness-dev/src
       # (vite-fitness-overlay.mjs). Der Stand steht in fitness.ref (Branch oder Commit-SHA).
@@ -105,7 +109,6 @@ jobs:
           repository: nimmsel23/fitness
           ref: main
           path: fitness-kb
-          submodules: recursive
 
       - name: KB einhängen + FITNESS_KB_DIR
         run: |
@@ -131,6 +134,10 @@ jobs:
         run: |
           node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));for(const k of ['dependencies','devDependencies','optionalDependencies'])delete p[k]?.['@vos/cross-app-aliases'];fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
           pnpm install --frozen-lockfile --ignore-scripts --config.node-linker=hoisted
+
+      - name: Install Fitness overlay dependencies
+        working-directory: .fitness-dev
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       # *.generated.js sind gitignored und werden vom Plan-Build nicht selbst erzeugt
       - name: KB-Daten generieren

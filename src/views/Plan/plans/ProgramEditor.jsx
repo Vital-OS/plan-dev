@@ -19,5 +19,5 @@ export default function ProgramEditor({ program, coachUid, templates, onSave, on
   }, [program.id, program.updatedAt, coachUid, attempt]);
   if (error) return <div role="alert"><p>{error}</p><button className="min-h-[44px] underline" onClick={() => setAttempt((n) => n + 1)}>Erneut versuchen</button><button className="min-h-[44px] px-3" onClick={onClose}>Zurück</button></div>;
   if (!plan) return <p role="status">Programm wird geöffnet…</p>;
-  return <PlanEditor key={`${program.id}:${program.updatedAt}`} plan={plan} uid={coachUid} draftNamespace="program" templates={templates} apiClient={createPlanApi(coachUid)} onClose={onClose} onSaved={onSaved} saveDraft={(draft) => onSave(planToProgram(program, draft))} />;
+  return <PlanEditor key={`${program.id || program.draftKey}:${program.updatedAt}`} plan={plan} uid={coachUid} draftNamespace={`program:${program.id || program.draftKey || 'new'}`} templates={templates} apiClient={createPlanApi(coachUid)} onClose={onClose} onSaved={onSaved} saveDraft={(draft) => onSave(planToProgram(program, draft))} />;
 }

@@ -9,6 +9,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const rel = 'fitness/catalog/kb'
 const candidates = [
   process.env.FITNESS_KB_DIR,
+  // Lokale KB-Ablage (SOT-Spiegel von nimmsel23/fitness) — greift, wenn die
+  // Submodul-Pins in den Geschwister-Checkouts nicht ausgecheckt sind.
+  join(process.env.HOME || '', '.local', 'fitness', 'backend', 'catalog', 'kb'),
   join(root, '..', 'coach-dev', rel),
   join(root, '..', 'fitness-dev', rel),
   // Meta-Repo ~/vitalos: Nachbar heißt fitness-app (nicht fitness-dev)
@@ -22,7 +25,16 @@ const candidates = [
   join(root, '.fitness-dev', rel),
 ].filter(Boolean)
 
-export const KB_DIR = candidates.find((c) => existsSync(c)) ?? null
+// Leere Submodul-Pins (gitlink ohne Checkout) sind keine KB.
+import { readdirSync } from 'node:fs'
+const hasContent = (c) => {
+  try {
+    return existsSync(c) && readdirSync(c).length > 0
+  } catch {
+    return false
+  }
+}
+export const KB_DIR = candidates.find(hasContent) ?? null
 if (!KB_DIR) {
   throw new Error(`Fitness-KB nicht gefunden. FITNESS_KB_DIR setzen. Gesucht:\n  ${candidates.join('\n  ')}`)
 }
