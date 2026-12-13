@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import App from './App.jsx'
 import { fetchWorkspaceFont } from './lib/workspaceFont.js'
 import '@src/styles.css'
@@ -12,6 +13,7 @@ createRoot(document.getElementById('root')).render(
   <UserProvider>
     <SettingsProvider>
       <App />
+      <Analytics />
     </SettingsProvider>
   </UserProvider>
 )

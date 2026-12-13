@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import { ClipboardList } from 'lucide-react'
 import Settings from './views/Settings/index.jsx'
 import StrongApp from './views/Plan/shell/StrongApp.jsx'
@@ -120,6 +121,7 @@ createRoot(document.getElementById('root')).render(
   <UserProvider>
     <SettingsProvider>
       <PlanShell />
+      <Analytics />
     </SettingsProvider>
   </UserProvider>
 )
