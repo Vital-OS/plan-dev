@@ -108,3 +108,9 @@ Kurzfassung dauerhaft relevanten Wissens aus dem früheren Arbeitslog, thematisc
 - Shell-Pins zeigen auf `origin/master`. Arbeitszweige sind `codex/`, `vibe/`, `claude/`, `research/`, `orch/`; PRs gehen direkt gegen `master`. Danach pinnt `vos-release` bzw. `vos-ship` `origin/master` und bumpt den Meta-Pointer.
 - CI: Kein Auto-Vorspulen von `vitalos`. Der Org-Bot mergt Agenten-PRs. `merge-agent.yml` liegt unter `.github/workflows.disabled/`. PR-Checks laufen auf `[master, coach]`, der Check zusätzlich auf Push nach `master`.
 - Zielbranch vor dem Öffnen eines PRs prüfen: `master` (Ausnahme `coach`, wo der Workflow ihn noch führt). Vorfall: PR #43, 2026-11-10, Draft gegen `dev`.
+
+## Commit-Nachrichten für das VOS-Changelog
+
+- Formuliere den Titel so, dass Nutzer die sichtbare Änderung ohne Commit-Diff verstehen. Nenne die betroffene Ansicht oder Aktion und das konkrete Ergebnis, etwa `fix(workout): Trainingsentwurf nach Reload wiederherstellen`.
+- Verwende `feat` für neue Funktionen und `fix` für Fehlerkorrekturen. Kennzeichne reine Technik- oder Doku-Änderungen entsprechend, damit sie aus dem Changelog herausgefiltert werden können.
+- Prüfe bei einem Squash den endgültigen Commit-Titel auf `master`. Der Changelog übernimmt die Titel der dort veröffentlichten Änderungen.
