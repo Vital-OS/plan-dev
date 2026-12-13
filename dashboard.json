@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T10:00:22+00:00",
+  "generated_at": "2026-12-13T10:05:35+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-13T10:00:01Z",
+   "pushed_at": "2026-12-13T10:05:14Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 48,
+   "dev_behind": 50,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
-   "master_head": "faeffc07 2026-12-13T10:59:59+01:00"
+   "master_head": "c7bc0a0d 2026-12-13T11:04:51+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "faeffc078c712ac13e46a01cab2eb507c93c654e"
+   "sha": "c7bc0a0d6bf2906342943cd77bd25828c0d91733"
   },
   "commits": [
+   {
+    "sha": "c7bc0a0d",
+    "date": "2026-12-13T11:04:51+01:00",
+    "author": "nimmsel23",
+    "subject": "Build 6Pack from upstream master without bumping pins"
+   },
+   {
+    "sha": "691227cc",
+    "date": "2026-12-13T11:02:19+01:00",
+    "author": "nimmsel23",
+    "subject": "Revert \"Automatically sync the checked 6Pack master pin\""
+   },
    {
     "sha": "faeffc07",
     "date": "2026-12-13T10:59:59+01:00",
@@ -136,18 +148,6 @@
     "date": "2026-12-07T13:55:53+01:00",
     "author": "nimmsel23",
     "subject": "Load hosted Fuel Eat in standalone 6Pack"
-   },
-   {
-    "sha": "e9af544a",
-    "date": "2026-12-07T13:46:19+01:00",
-    "author": "nimmsel23",
-    "subject": "Open Fuel inside standalone 6Pack"
-   },
-   {
-    "sha": "3a0047fe",
-    "date": "2026-12-07T07:53:14Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(plan): preserve coach program microcycles (#79)"
    }
   ],
   "activity": [
@@ -233,39 +233,19 @@
    },
    {
     "day": "2026-12-13",
-    "n": 11
+    "n": 13
    }
   ],
   "workflows": [
-   {
-    "name": "Sync 6Pack master pin",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-13T10:00:14Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095747183",
-    "sha": "faeffc0"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-13T10:00:04Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095727489",
-    "sha": "faeffc0"
-   },
    {
     "name": "Preview Plan",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T10:00:04Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095727477",
-    "sha": "faeffc0"
+    "created_at": "2026-12-13T10:05:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243445",
+    "sha": "c7bc0a0"
    },
    {
     "name": "Check (Plan)",
@@ -273,9 +253,39 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T10:00:04Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095727425",
-    "sha": "faeffc0"
+    "created_at": "2026-12-13T10:05:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243416",
+    "sha": "c7bc0a0"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T10:05:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243411",
+    "sha": "c7bc0a0"
+   },
+   {
+    "name": "6Pack deploy (Plan source)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T10:05:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243381",
+    "sha": "c7bc0a0"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T10:05:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243329",
+    "sha": "c7bc0a0"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -283,29 +293,19 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-13T09:19:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49091989771",
-    "sha": "31ee23b"
+    "created_at": "2026-12-13T10:00:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095809805",
+    "sha": "faeffc0"
    },
    {
-    "name": "Core Skills deploy (Plan source)",
+    "name": "Sync 6Pack master pin",
     "branch": "master",
-    "event": "push",
+    "event": "workflow_dispatch",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-13T08:08:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085483062",
-    "sha": "dca4c95"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T08:08:48Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085483059",
-    "sha": "dca4c95"
+    "created_at": "2026-12-13T10:00:14Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095747183",
+    "sha": "faeffc0"
    },
    {
     "name": "Preview Plan",
@@ -375,16 +375,6 @@
     "conclusion": "success",
     "created_at": "2026-12-09T17:34:59Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363388447",
-    "sha": "f682f6e"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "vibe/plan-checkout-recovery",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:33:31Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/48363086339",
     "sha": "f682f6e"
    }
   ],
