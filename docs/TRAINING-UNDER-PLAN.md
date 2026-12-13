@@ -1,11 +1,8 @@
 # Training unter Plan
 
-Stand 2026-12-02. 6Pack und Core Skills liegen als normale Quelle unter
-`training/6pack/` in diesem Repo (path-scoped Subtree aus Fitness, Historie
-beibehalten). Das ist **kein** Rückfall der Fitness-Fork-Schuld: Session-Log,
-Anatomy-KB und Backend gehören weiter Fitness/Coach.
+Plan bindet 6Pack und Core Skills als gepinntes Git-Submodul unter `training/6pack/` ein. Die Quelle liegt auf `master` von `Vital-OS/6pack-dev`.
 
-- SOT: `plan-dev/training/6pack/` (Skills: `training/6pack/skills/`)
+- Lokaler Checkout: `git submodule update --init training/6pack`
 - Builds: `pnpm run build:6pack`, `pnpm run build:skills`, `pnpm run test:core-apps`
 - Deploys: `.github/workflows/deploy-sixpack.yml`, `deploy-core-skills.yml`
   (Sites `vos-6pack` / `vos-skills`, Projekt `fitness-aos`). Calendar-Functions

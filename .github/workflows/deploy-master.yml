@@ -46,6 +46,10 @@ jobs:
           # Volle Historie: der Changelog (scripts/vos-changelog) liest bei workflow_dispatch `git log <parent>..HEAD`.
           fetch-depth: 0
 
+      - name: Checkout pinned 6Pack
+        working-directory: plan-dev
+        run: git submodule update --init --depth 1 training/6pack
+
       - name: Checkout Nachbarn (${{ env.NEIGHBOR_REF }})
         run: |
           set -euo pipefail
