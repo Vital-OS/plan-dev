@@ -1,6 +1,6 @@
 // One Vercel deployment: Plan plus the independently built training apps.
 import { spawnSync } from 'node:child_process'
-import { cpSync, copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { cpSync, copyFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { mkdtempSync } from 'node:fs'
@@ -32,16 +32,9 @@ if (process.env.VERCEL) {
   run('pnpm', ['install', '--ignore-scripts', '--frozen-lockfile'], resolve(root, 'training/6pack'))
   env.FITNESS_ROOT = checkout('fitness', 'Vital-OS/fitness-dev', 'fitness.ref')
   env.FITNESS_KB_DIR = checkout('kb', 'nimmsel23/fitness', 'fitness-kb.ref')
-  const ref = readFileSync(resolve(root, 'yuhonas.ref'), 'utf8').trim()
-  if (!/^[a-f0-9]{40}$/.test(ref)) throw new Error('Expected pinned SHA in yuhonas.ref')
-  const response = await fetch(`https://raw.githubusercontent.com/yuhonas/free-exercise-db/${ref}/dist/exercises.json`)
-  if (!response.ok) throw new Error(`Exercise source HTTP ${response.status}`)
-  const exercises = await response.text()
-  if (!Array.isArray(JSON.parse(exercises))) throw new Error('Invalid exercise source')
-  for (const owner of [root, env.FITNESS_KB_DIR]) {
-    const target = resolve(owner, 'vendor/free-exercise-db/dist')
-    mkdirSync(target, { recursive: true })
-    writeFileSync(resolve(target, 'exercises.json'), exercises)
+  run('pnpm', ['install', '--ignore-scripts', '--frozen-lockfile'], env.FITNESS_ROOT)
+  if (!existsSync(resolve(root, 'vendor/free-exercise-db/dist/exercises.json'))) {
+    run('git', ['submodule', 'update', '--init', '--depth', '1', 'vendor/free-exercise-db'])
   }
 }
 const node = process.execPath

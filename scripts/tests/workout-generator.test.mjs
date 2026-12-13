@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,6 +18,12 @@ import { prescriptionGroups, repetitionLabel } from '../../src/views/Plan/lib/pl
 import { PLAN_PRESETS, planFromPreset } from '../../src/views/Plan/lib/planPresets.js'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
+const yuhonas = new Map(
+  JSON.parse(readFileSync(join(root, 'vendor/free-exercise-db/dist/exercises.json'), 'utf8')).map((exercise) => [
+    exercise.id,
+    exercise,
+  ]),
+)
 const cli = (...args) =>
   spawnSync(process.execPath, [join(root, 'bin/plan-generate'), ...args], { encoding: 'utf8', cwd: tmpdir() })
 const build = (options = {}, data = catalog) =>
@@ -35,9 +41,8 @@ test('all templates × 3 levels generate valid source-backed, independent plans'
         assert.deepEqual(routine.weekdays, template.cycleDays === 7 ? [routine.cycleDay - 1] : [])
         for (const ex of routine.exercises) {
           if (ex.yuhonas_id) {
-            const path = join(root, 'vendor/free-exercise-db/exercises', `${ex.yuhonas_id}.json`)
-            assert(existsSync(path), ex.yuhonas_id)
-            const source = JSON.parse(readFileSync(path, 'utf8'))
+            const source = yuhonas.get(ex.yuhonas_id)
+            assert(source, ex.yuhonas_id)
             assert.deepEqual(ex.primaryMuscles, source.primaryMuscles)
             assert.deepEqual(ex.secondaryMuscles, source.secondaryMuscles)
           } else {
@@ -232,11 +237,9 @@ test('new templates keep core defaults overridable and require truthful equipmen
         const choices = slot.selector ? catalog.selectors[slot.selector].choices : [slot.exercise]
         for (const key of choices) {
           const ex = catalog.exercises[key]
-          const source = JSON.parse(
-            readFileSync(
-              join(root, 'vendor/free-exercise-db/exercises', `${ex.yuhonas_id || ex.source?.related_yuhonas_id}.json`),
-            ),
-          )
+          const sourceId = ex.yuhonas_id || ex.source?.related_yuhonas_id
+          const source = yuhonas.get(sourceId)
+          assert(source, sourceId)
           const equipment = !source.equipment || source.equipment === 'body only' ? 'bodyweight' : source.equipment
           if (!ex.sourceVariation) assert(template.equipment.includes(equipment), `${id}/${key}: ${equipment}`)
           assert(

@@ -80,8 +80,8 @@ jobs:
       FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
       - uses: actions/checkout@v7
-      - name: Checkout pinned 6Pack
-        run: git submodule update --init --depth 1 training/6pack
+      - name: Checkout pinned 6Pack and exercise catalog
+        run: git submodule update --init --depth 1 training/6pack vendor/free-exercise-db
 
       # Gemeinsame Quellen: plan-dev/src liegt per Overlay über fitness-dev/src
       # (vite-fitness-overlay.mjs). Der Stand steht in fitness.ref (Branch oder Commit-SHA).
@@ -107,7 +107,6 @@ jobs:
           repository: nimmsel23/fitness
           ref: main
           path: fitness-kb
-          submodules: recursive
 
       - name: KB einhängen + FITNESS_KB_DIR
         run: |
