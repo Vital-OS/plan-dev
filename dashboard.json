@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T10:29:17+00:00",
+  "generated_at": "2026-12-13T19:27:33+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-13T10:28:57Z",
+   "pushed_at": "2026-12-13T10:29:22Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -153,7 +153,7 @@
   "activity": [
    {
     "day": "2026-11-23",
-    "n": 14
+    "n": 13
    },
    {
     "day": "2026-11-24",
@@ -238,11 +238,21 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T10:29:45Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098505909",
+    "sha": "0f8fb0d"
+   },
+   {
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T10:28:59Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098437528",
     "sha": "0f8fb0d"
@@ -251,8 +261,8 @@
     "name": "Live Deploy (Plan master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T10:28:59Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098437282",
     "sha": "0f8fb0d"
@@ -266,16 +276,6 @@
     "created_at": "2026-12-13T10:28:55Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098432020",
     "sha": "94f598e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T10:28:30Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098394587",
-    "sha": "c7bc0a0"
    },
    {
     "name": "Core Skills deploy (Plan source)",
