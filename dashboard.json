@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T19:27:33+00:00",
+  "generated_at": "2026-12-14T21:31:46+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-13T10:29:22Z",
+   "pushed_at": "2026-12-14T10:35:55Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -19,9 +19,9 @@
    "main": "master",
    "has_dev": true,
    "dev_behind": 51,
-   "dev_ahead": 0,
-   "oldest_unpromoted": null,
-   "dev_head": "b54fd842 2026-11-26T15:28:01+01:00",
+   "dev_ahead": 1,
+   "oldest_unpromoted": "2026-12-14T11:35:51+01:00",
+   "dev_head": "c62f8ca4 2026-12-14T11:35:51+01:00",
    "master_head": "0f8fb0da 2026-12-13T11:28:55+01:00"
   },
   "work": {
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-23",
-    "n": 13
-   },
-   {
     "day": "2026-11-24",
-    "n": 8
+    "n": 0
    },
    {
     "day": "2026-11-25",
@@ -234,17 +230,41 @@
    {
     "day": "2026-12-13",
     "n": 14
+   },
+   {
+    "day": "2026-12-14",
+    "n": 0
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T10:29:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098505909",
+    "conclusion": "success",
+    "created_at": "2026-12-14T10:42:24Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49267747146",
+    "sha": "0f8fb0d"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "dev",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T10:35:57Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49266613511",
+    "sha": "c62f8ca"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T08:45:11Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49247147737",
     "sha": "0f8fb0d"
    },
    {
@@ -396,16 +416,6 @@
     "created_at": "2026-12-13T08:05:14Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49085172897",
     "sha": "42af5dd"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T04:19:52Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49066046800",
-    "sha": "3064584"
    }
   ],
   "issues": [
@@ -509,15 +519,21 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "diverged",
+    "text": "dev und master sind auseinandergelaufen (1 vor, 51 hinter) — Auto-Promote kann nicht vorspulen"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
  "inventory": {
   "status": "failed",
-  "attempted_at": "2026-12-07T16:11:07Z",
-  "source_sha": "3a0047fe"
+  "attempted_at": "2026-12-14T21:31:53Z",
+  "source_sha": "0f8fb0da"
  },
  "product": [
   {
