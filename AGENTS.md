@@ -95,10 +95,6 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
    ~/.org/venv/bin/python ~/aos/bin/aos door plan quadrants --json`
    (Eisenhower-Sicht Q1–Q4).
 
-## Destillat aus der RESULTS.md (2026-11-12)
-
-Kurzfassung dauerhaft relevanten Wissens aus dem früheren Arbeitslog, thematisch einsortiert vom thin-results-Dienst.
-
 ## Branch- und Merge-Regeln (Stand 2026-11-10)
 
 - Shell-Pins zeigen auf `origin/master`. Arbeitsbranch ist `dev`. Der Weg ist `dev` → `master` (Auto-Promote). Danach pinnt `vos-release` bzw. `vos-ship` `origin/master` und bumpt den Meta-Pointer.
