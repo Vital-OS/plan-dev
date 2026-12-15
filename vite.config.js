@@ -7,7 +7,7 @@ import { fitnessOverlay } from './vite-fitness-overlay.mjs'
 import { sixpackSources } from './vite-sixpack-sources.mjs'
 import { KB_DIR } from './scripts/lib/kb-dir.mjs'
 
-const BACKEND = 'http://localhost:9150'
+const BACKEND = 'http://127.0.0.1:9150'
 
 // Sibling-Repos existieren unter zwei Namen, je nach Checkout-Kontext:
 // ~/<name>-dev (Home-Root, dev-Branch-Arbeitskopie) oder
@@ -91,7 +91,9 @@ export default defineConfig(async ({ mode }) => {
       dedupe: ['react', 'react-dom', '@tanstack/react-query', 'firebase', 'firebase/app', 'firebase/auth', 'firebase/firestore'],
     },
     server: {
-      port: 5902,
+      host: '127.0.0.1',
+      port: 5173,
+      strictPort: true,
       fs: {
         allow: [
           __dirname,
