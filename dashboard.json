@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-16T15:36:48+00:00",
+  "generated_at": "2026-12-16T23:51:20+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-16T00:41:44Z",
+   "pushed_at": "2026-12-16T23:51:01Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,59 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 51,
+   "dev_behind": 58,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-14T11:35:51+01:00",
    "dev_head": "c62f8ca4 2026-12-14T11:35:51+01:00",
-   "master_head": "0f8fb0da 2026-12-13T11:28:55+01:00"
+   "master_head": "d4ad0a3b 2026-12-17T00:40:35+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "0f8fb0da7181916b5079441dca988eae9fcda9df"
+   "sha": "d4ad0a3bdcf9aca6f38a49a6a8178d5f27cdd046"
   },
   "commits": [
+   {
+    "sha": "d4ad0a3b",
+    "date": "2026-12-17T00:40:35+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge codex/vos-training-client-onboarding into master"
+   },
+   {
+    "sha": "7f13ed4e",
+    "date": "2026-12-15T14:55:54+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(dev): Vite auf 127.0.0.1:5173"
+   },
+   {
+    "sha": "f3f5fe4e",
+    "date": "2026-12-15T14:09:27+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: vos-training as client onboarding app"
+   },
+   {
+    "sha": "413c0936",
+    "date": "2026-12-15T14:09:27+01:00",
+    "author": "nimmsel23",
+    "subject": "Remove obsolete RESULTS and NEXT guidance"
+   },
+   {
+    "sha": "cfa6fd3a",
+    "date": "2026-12-15T14:09:27+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: write user-facing commit titles for the VOS changelog"
+   },
+   {
+    "sha": "9b359a5e",
+    "date": "2026-12-14T11:28:20+01:00",
+    "author": "nimmsel23",
+    "subject": "Remove obsolete RESULTS and NEXT guidance"
+   },
+   {
+    "sha": "1ac45d96",
+    "date": "2026-12-13T17:01:43+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: write user-facing commit titles for the VOS changelog"
+   },
    {
     "sha": "0f8fb0da",
     "date": "2026-12-13T11:28:55+01:00",
@@ -106,48 +148,6 @@
     "date": "2026-12-13T08:59:05+01:00",
     "author": "nimmsel23",
     "subject": "Remove unchanged documentation inherited from Fitness"
-   },
-   {
-    "sha": "f9641b1b",
-    "date": "2026-12-13T08:43:34+01:00",
-    "author": "nimmsel23",
-    "subject": "Stop creating local build snapshots"
-   },
-   {
-    "sha": "3064584d",
-    "date": "2026-12-11T23:49:00+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: training/6pack als Submodule auf 6pack-dev master umstellen"
-   },
-   {
-    "sha": "178f81ef",
-    "date": "2026-12-11T21:33:02+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(scripts): kb-dir.mjs — ~/.local/fitness als KB-Quelle, leere Submodul-Pins ignorieren"
-   },
-   {
-    "sha": "9506395c",
-    "date": "2026-12-09T20:18:28+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: Fuel-in-6Pack + A/B-Workflow-Doku aus codex/consolidation-audit"
-   },
-   {
-    "sha": "21a8feb7",
-    "date": "2026-12-09T20:16:28+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(pins): fitness.ref + fitness-kb.ref folgen master statt gefrorener SHA"
-   },
-   {
-    "sha": "3db0e459",
-    "date": "2026-12-09T17:34:51Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(recovery): Checkout-Reste aus codex/consolidation-audit übernehmen (#90)"
-   },
-   {
-    "sha": "fe6f41c4",
-    "date": "2026-12-08T14:17:42Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(org-bot): cursor/ als Agenten-Branch erkennen (#87)"
    }
   ],
   "activity": [
@@ -221,15 +221,15 @@
    },
    {
     "day": "2026-12-13",
-    "n": 14
+    "n": 15
    },
    {
     "day": "2026-12-14",
-    "n": 0
+    "n": 1
    },
    {
     "day": "2026-12-15",
-    "n": 0
+    "n": 4
    },
    {
     "day": "2026-12-16",
@@ -238,13 +238,43 @@
   ],
   "workflows": [
    {
+    "name": "Preview Plan",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-16T23:51:03Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49935594549",
+    "sha": "d4ad0a3"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-16T23:51:03Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49935594532",
+    "sha": "d4ad0a3"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-16T23:51:03Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49935594497",
+    "sha": "d4ad0a3"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-16T14:51:46Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49824946961",
+    "created_at": "2026-12-16T22:37:01Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49922638992",
     "sha": "0f8fb0d"
    },
    {
@@ -253,8 +283,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-16T14:13:29Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49816801240",
+    "created_at": "2026-12-16T22:20:14Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49919461444",
     "sha": "0f8fb0d"
    },
    {
@@ -266,26 +296,6 @@
     "created_at": "2026-12-14T10:35:57Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49266613511",
     "sha": "c62f8ca"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T10:28:59Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098437528",
-    "sha": "0f8fb0d"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T10:28:59Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098437282",
-    "sha": "0f8fb0d"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -326,16 +336,6 @@
     "created_at": "2026-12-13T10:27:27Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098300727",
     "sha": "94f598e"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T10:05:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243445",
-    "sha": "c7bc0a0"
    },
    {
     "name": "6Pack deploy (Plan source)",
@@ -535,7 +535,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 51 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 58 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
