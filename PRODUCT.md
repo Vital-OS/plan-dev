@@ -6,7 +6,7 @@ web
 
 ## Product Purpose
 
-Plan is the shared source for routines, training plans, program versions and the 6Pack/Skills training applications. A user must be able to prepare and understand a training session and find the next action. Coach owns client delivery; Fitness owns the session journal.
+Plan is the shared source for routines, training plans, program versions and the 6Pack/Skills training applications. A user must be able to prepare and understand a training session and find the next action. Coach owns client delivery; Fitness owns the session journal; which both got nothing to do with plan-devs source code.
 
 ## Users and constraints
 

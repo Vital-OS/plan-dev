@@ -7,7 +7,7 @@ dist-federation/
 .firebase/
 .firebase/hosting.*.cache
 *.log
-.env
+*.env
 .env.*.local
 .DS_Store
 *.bak

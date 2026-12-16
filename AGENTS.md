@@ -28,6 +28,11 @@ Plan ist die Strong-App. Coach hostet die Schmiede/Local-Backend
 (`coach_local_plans` lädt heute noch `modules/plan/runtime` — Umzug nach Coach
 ist offen). Fitness zeigt denselben Plan-Tab, ohne Coach-Imports.
 
+`vos-training` (`~/.local/dev/vos-training`, `vos-training.web.app`) ist die
+einfache Klienten-App für den Einstieg und neue Klienten. Sie baut auf Fitness
+und Plan auf: Plan bleibt Editor und Quelle der veröffentlichten Trainingspläne;
+Klienten nutzen dafür die separate, reduzierte App statt des Fitness-Session-Tabs.
+
 Change shared UI here, commit, then deliberately advance Coach's `modules/plan`
 pointer. Publish Plan commits before pushing a Coach pointer referencing them.
 Kein zweiter Editor in Coach; kein Local-Backend-Ausbau in plan-dev.

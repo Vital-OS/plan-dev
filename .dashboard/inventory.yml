@@ -1,0 +1,95 @@
+version: 1
+app: plan
+source_roots:
+  - src/views/Plan
+  - src/views/Settings
+navigation_sources:
+  - plan.html
+  - src/plan-main.jsx
+  - src/views/Plan/shell/PlanNavigation.jsx
+  - src/views/Plan/shell/StrongApp.jsx
+  - vercel.json
+areas:
+  - id: training
+    label: Training und Routinen
+    entry: src/views/Plan/training/PlanView.jsx
+    nav_refs: [workout]
+    host: Eigenständige Plan-PWA
+    task: Routinen öffnen und bearbeiten und ein Training starten.
+    services: [Plan API, Routinen]
+    stage: benutzbar
+    evidence:
+      - {path: plan.html, line: 29}
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 91}
+      - {path: src/views/Plan/training/PlanView.jsx, line: 34}
+      - {path: src/views/Plan/training/PlanView.jsx, line: 40}
+  - id: active-workout
+    label: Laufendes Workout
+    entry: src/views/Plan/training/WorkoutSession.jsx
+    nav_refs: [workout]
+    host: Unteransicht von Training
+    task: Sätze erfassen, ein aktives Workout wieder öffnen und das Training abschließen.
+    services: [Plan API, lokale Workout-Entwürfe]
+    stage: benutzbar
+    evidence:
+      - {path: src/views/Plan/training/PlanView.jsx, line: 47}
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 55}
+  - id: exercises
+    label: Übungen
+    entry: src/views/Plan/exercises/ExercisesView.jsx
+    nav_refs: [exercises]
+    host: Eigenständige Plan-PWA
+    task: Den Übungskatalog durchsuchen und Übungsdetails öffnen.
+    services: [Yuhonas-Katalog, bestätigte Fitness-KB-Einträge]
+    stage: benutzbar
+    evidence:
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 98}
+      - {path: scripts/build-exercise-bulk-data.mjs, line: 52}
+  - id: history
+    label: Verlauf
+    entry: src/views/Plan/history/HistoryView.jsx
+    nav_refs: [history]
+    host: Eigenständige Plan-PWA
+    task: Abgeschlossene Workouts ansehen und ein Training wiederholen.
+    services: [Plan API, Workout-Historie]
+    stage: benutzbar
+    evidence:
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 83}
+  - id: profile
+    label: Profil und Einstellungen
+    entry: src/views/Plan/profile/ProfileView.jsx
+    nav_refs: [profile, '#settings']
+    host: Eigenständige Plan-PWA
+    task: Das Profil öffnen und die App-Einstellungen verwalten.
+    services: [UserContext, SettingsContext]
+    stage: benutzbar
+    evidence:
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 82}
+      - {path: src/plan-main.jsx, line: 55}
+  - id: client-plans
+    label: Klientenpläne
+    entry: src/views/Plan/coach/CoachWorkspace.jsx
+    nav_refs: [workout]
+    host: Rollenabhängiger Einstieg in der Plan-PWA
+    task: Klientenpläne im vorhandenen Coach-Arbeitsbereich öffnen und bearbeiten.
+    services: [Coach-Rollenprüfung, Plan API]
+    stage: benutzbar
+    gap: Der Einstieg ist angemeldeten Coaches vorbehalten.
+    evidence:
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 24}
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 78}
+      - {path: src/views/Plan/shell/StrongApp.jsx, line: 81}
+  - id: training-apps
+    label: 6Pack, Core Skills und Video-Control
+    entry: scripts/build-vercel.mjs
+    nav_refs: [/6pack/, /skills/, /videos/]
+    host: Separate Einstiegspfade im aktuellen Vercel-Build von Plan
+    task: Die Trainings-Apps und die Video-Verwaltung über ihren jeweiligen Einstieg öffnen.
+    services: [6pack-dev master, Vercel-Rewrites]
+    stage: benutzbar
+    gap: Die Einstiegspfade gehören zum kombinierten Vercel-Build. Die Plan-PWA selbst hat dafür keine eigenen Navigationstabs.
+    evidence:
+      - {path: vercel.json, line: 19}
+      - {path: vercel.json, line: 23}
+      - {path: vercel.json, line: 27}
+      - {path: docs/TRAINING-UNDER-PLAN.md, line: 3}

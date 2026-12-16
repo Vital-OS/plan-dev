@@ -62,4 +62,3 @@ Bei einer Änderung in der Wochenansicht wählt der Coach „Nur diese Woche“ 
 
 **Stand der Vorlage.** Der lokale Plan-Code enthält Abschnittsgruppierung und mehrwöchige Phasenregeln. Die Gruppierung sortiert aktuell nach festen Abschnittstypen. Eine konkrete Verknüpfung eines Primers mit einem Lift ist eine Erweiterung. Die vier Nachweise oben sind Abnahmekriterien für die Umsetzung. Sie dokumentieren keine bereits erfolgte praktische Abnahme.
 
-**Benchmark.** Bei Hevy Coach sind Katalogsuche, Satzvorgaben und Zusammenfassung im Workout Builder eng verbunden. Für diese V2 übernehmen wir den kurzen Weg von der Übungsauswahl zur Dosierung. Die für A/B entscheidende Ergänzung ist die sichtbare Beziehung zwischen Vorbereitung und Hauptübung, die auch in der Wochenplanung erhalten bleibt. [Hevy Coach Workout Builder](https://hevycoach.com/features/workout-builder/)
