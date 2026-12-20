@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T10:22:38+00:00",
+  "generated_at": "2026-12-20T18:20:11+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-19T10:16:14Z",
+   "pushed_at": "2026-12-20T18:19:42Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 58,
+   "dev_behind": 59,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-14T11:35:51+01:00",
    "dev_head": "c62f8ca4 2026-12-14T11:35:51+01:00",
-   "master_head": "d4ad0a3b 2026-12-17T00:40:35+01:00"
+   "master_head": "61970c18 2026-12-20T19:19:39+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "d4ad0a3bdcf9aca6f38a49a6a8178d5f27cdd046"
+   "sha": "61970c18bbefd7d16b934eae9bbc70dab0ef5d2c"
   },
   "commits": [
+   {
+    "sha": "61970c18",
+    "date": "2026-12-20T19:19:39+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): 6pack auf master (fe203fed: video-control entfernt, stille Updates, Offline-Videos-Status)"
+   },
    {
     "sha": "d4ad0a3b",
     "date": "2026-12-17T00:40:35+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T09:02:14+01:00",
     "author": "nimmsel23",
     "subject": "Merge commit '3064584df6b1df7cbec73f7afed8d8f334e6c092' into codex/remove-inherited-fitness-docs"
-   },
-   {
-    "sha": "5f00de15",
-    "date": "2026-12-13T08:59:05+01:00",
-    "author": "nimmsel23",
-    "subject": "Remove unchanged documentation inherited from Fitness"
    }
   ],
   "activity": [
@@ -233,19 +233,49 @@
    },
    {
     "day": "2026-12-20",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "6Pack deploy (Plan source)",
     "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T08:01:19Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50599428000",
-    "sha": "d4ad0a3"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T18:19:45Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50662311697",
+    "sha": "61970c1"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T18:19:45Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50662311669",
+    "sha": "61970c1"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T18:19:44Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50662311650",
+    "sha": "61970c1"
+   },
+   {
+    "name": "Core Skills deploy (Plan source)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T18:19:44Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50662311639",
+    "sha": "61970c1"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -253,8 +283,18 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-20T04:50:26Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50582790788",
+    "created_at": "2026-12-20T16:05:27Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50647913920",
+    "sha": "d4ad0a3"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T14:28:31Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50637514559",
     "sha": "d4ad0a3"
    },
    {
@@ -318,26 +358,6 @@
     "sha": "d4ad0a3"
    },
    {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T23:51:03Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49935594532",
-    "sha": "d4ad0a3"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T23:51:03Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49935594497",
-    "sha": "d4ad0a3"
-   },
-   {
     "name": "Check (Plan)",
     "branch": "dev",
     "event": "push",
@@ -386,36 +406,6 @@
     "created_at": "2026-12-13T10:27:27Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49098300727",
     "sha": "94f598e"
-   },
-   {
-    "name": "6Pack deploy (Plan source)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T10:05:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243381",
-    "sha": "c7bc0a0"
-   },
-   {
-    "name": "Core Skills deploy (Plan source)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T10:05:17Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49096243329",
-    "sha": "c7bc0a0"
-   },
-   {
-    "name": "Sync 6Pack master pin",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T10:00:14Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49095747183",
-    "sha": "faeffc0"
    }
   ],
   "issues": [
@@ -551,7 +541,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 58 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 59 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
