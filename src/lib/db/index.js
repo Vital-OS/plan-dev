@@ -13,7 +13,6 @@ export * from "./local/analysis.js";
 export * from "./local/user.js";
 export * from "./local/slotTemplates.js";
 export * from "./local/utils.js";
-export * from "./local/tours.js";
 export * from "./local/historyEntries.js";
 
 // Shared utilities always available in both modes
