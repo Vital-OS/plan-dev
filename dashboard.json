@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T11:47:15+00:00",
+  "generated_at": "2026-12-23T14:51:41+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-22T12:00:47Z",
+   "pushed_at": "2026-12-23T14:51:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 59,
+   "dev_behind": 60,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-14T11:35:51+01:00",
    "dev_head": "c62f8ca4 2026-12-14T11:35:51+01:00",
-   "master_head": "61970c18 2026-12-20T19:19:39+01:00"
+   "master_head": "7f6771c7 2026-12-23T15:51:01+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "61970c18bbefd7d16b934eae9bbc70dab0ef5d2c"
+   "sha": "7f6771c7ad6f26de095ca03f5faa1eb12cc27b02"
   },
   "commits": [
+   {
+    "sha": "7f6771c7",
+    "date": "2026-12-23T15:51:01+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(db): Touren-Exports entfernt (tours.js existiert nicht mehr)"
+   },
    {
     "sha": "61970c18",
     "date": "2026-12-20T19:19:39+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T09:07:31+01:00",
     "author": "nimmsel23",
     "subject": "Build Plan and Training from the pinned 6Pack submodule"
-   },
-   {
-    "sha": "9eb2b944",
-    "date": "2026-12-13T09:02:14+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge commit '3064584df6b1df7cbec73f7afed8d8f334e6c092' into codex/remove-inherited-fitness-docs"
    }
   ],
   "activity": [
@@ -233,10 +233,40 @@
    },
    {
     "day": "2026-12-23",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T14:51:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/51361006616",
+    "sha": "7f6771c"
+   },
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T14:51:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/51361006441",
+    "sha": "7f6771c"
+   },
+   {
+    "name": "Preview Plan",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T14:51:17Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/51361006168",
+    "sha": "7f6771c"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -265,26 +295,6 @@
     "conclusion": "success",
     "created_at": "2026-12-20T18:19:45Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50662311697",
-    "sha": "61970c1"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T18:19:45Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50662311669",
-    "sha": "61970c1"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T18:19:44Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/50662311650",
     "sha": "61970c1"
    },
    {
@@ -346,16 +356,6 @@
     "created_at": "2026-12-16T23:52:29Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49935821725",
     "sha": "5182cfb"
-   },
-   {
-    "name": "Preview Plan",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T23:51:03Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/49935594549",
-    "sha": "d4ad0a3"
    }
   ],
   "issues": [
@@ -491,7 +491,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 59 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 60 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
