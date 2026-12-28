@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T13:39:39+00:00",
+  "generated_at": "2026-12-28T16:44:18+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-28T01:28:30Z",
+   "pushed_at": "2026-12-28T16:43:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 61,
+   "dev_behind": 62,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-14T11:35:51+01:00",
    "dev_head": "c62f8ca4 2026-12-14T11:35:51+01:00",
-   "master_head": "24093225 2026-12-28T02:28:02+01:00"
+   "master_head": "9377793d 2026-12-28T17:43:49+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "24093225901f4d9c7b7e7fda67590a4093cbc423"
+   "sha": "9377793d7d06a928931b7eb55a5ad62951b79cbc"
   },
   "commits": [
+   {
+    "sha": "9377793d",
+    "date": "2026-12-28T17:43:49+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(rules): clientStatus nur für Coach beschreibbar"
+   },
    {
     "sha": "24093225",
     "date": "2026-12-28T02:28:02+01:00",
@@ -142,18 +148,12 @@
     "date": "2026-12-13T09:09:42+01:00",
     "author": "nimmsel23",
     "subject": "Fix Plan preview dependency install and tooling format"
-   },
-   {
-    "sha": "dca4c952",
-    "date": "2026-12-13T09:08:44+01:00",
-    "author": "nimmsel23",
-    "subject": "Initialize training gitlink from repository root in CI"
    }
   ],
   "activity": [
    {
     "day": "2026-12-08",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-12-09",
@@ -233,18 +233,38 @@
    },
    {
     "day": "2026-12-28",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
    {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T16:43:55Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52339740229",
+    "sha": "9377793"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T16:43:55Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52339739918",
+    "sha": "9377793"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-28T09:44:07Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52268817807",
+    "conclusion": "success",
+    "created_at": "2026-12-28T16:39:19Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52338928878",
     "sha": "2409322"
    },
    {
@@ -258,16 +278,6 @@
     "sha": "2409322"
    },
    {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-28T01:28:07Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52202428681",
-    "sha": "2409322"
-   },
-   {
     "name": "Preview Plan",
     "branch": "master",
     "event": "push",
@@ -275,16 +285,6 @@
     "conclusion": "success",
     "created_at": "2026-12-28T01:28:07Z",
     "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52202428541",
-    "sha": "2409322"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T01:28:07Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52202428473",
     "sha": "2409322"
    },
    {
@@ -313,7 +313,7 @@
     "number": 93,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-14T21:31:56Z",
-    "updated_at": "2026-12-28T01:28:29Z",
+    "updated_at": "2026-12-28T13:41:14Z",
     "labels": [
      "dashboard"
     ],
@@ -440,14 +440,8 @@
   "signals": [
    {
     "level": "red",
-    "key": "ci:Check (Plan):master",
-    "text": "„Check (Plan)“ auf master ist rot (failure, 2409322)",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52202428681"
-   },
-   {
-    "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 61 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 62 hinter) — Auto-Promote kann nicht vorspulen"
    },
    {
     "level": "yellow",
