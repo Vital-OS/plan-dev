@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { applyExternalCorrection, loadCorrectionIndex } from './lib/external-corrections.mjs'
 import { KB_DIR } from './lib/kb-dir.mjs'
 import { readReviewedExercises } from './lib/reviewed-exercises.mjs'
 
@@ -38,7 +39,11 @@ if (!existsSync(YUHONAS_JSON)) {
     `Yuhonas-Katalog fehlt: ${YUHONAS_JSON}\nAuschecken mit: git submodule update --init vendor/free-exercise-db`,
   )
 }
-const exercises = JSON.parse(readFileSync(YUHONAS_JSON, 'utf-8')).map(fromYuhonasRaw).filter(Boolean)
+const corrections = loadCorrectionIndex(KB_DIR)
+const exercises = JSON.parse(readFileSync(YUHONAS_JSON, 'utf-8'))
+  .map(fromYuhonasRaw)
+  .filter(Boolean)
+  .map((ex) => applyExternalCorrection(ex, corrections))
 
 const reviewed = readReviewedExercises(join(KB_DIR, 'exercises'))
 
