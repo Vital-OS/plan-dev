@@ -1,5 +1,20 @@
 # Plan development and Fitness integration
 
+## Dokumentationsvertrag
+
+- Jede Verhaltensänderung, Erweiterung, Architektur-, Datenvertrags- oder
+  Releaseänderung wird im selben Commit in der zuständigen Repo-Doku beschrieben.
+- Technische Orientierung und Ownership:
+  [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- Produktablauf, geteilte Verträge und Verbraucher:
+  [`docs/PLAN-COACH-INTEGRATION.md`](docs/PLAN-COACH-INTEGRATION.md),
+  [`docs/TRAINING-UNDER-PLAN.md`](docs/TRAINING-UNDER-PLAN.md) und die jeweils
+  zuständige Design-Doku.
+- Release und Installierbarkeit:
+  [`docs/DEPLOY.md`](docs/DEPLOY.md). Plan besitzt kein eigenes Firebase-
+  Hosting- oder Cloud-Functions-Deployment; Firebase- und Function-Verträge
+  in den Owner-Repos dokumentieren statt sie hier zu duplizieren.
+
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. CI-Spine: Check auf PR und auf `master` → Org-Bot mergt grün → Deploy
 
 - Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
