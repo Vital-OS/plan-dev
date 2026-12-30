@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-30T12:37:50+00:00",
+  "generated_at": "2026-12-30T12:48:03+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-30T12:37:23Z",
+   "pushed_at": "2026-12-30T12:47:28Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 64,
+   "dev_behind": 65,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-14T11:35:51+01:00",
    "dev_head": "c62f8ca4 2026-12-14T11:35:51+01:00",
-   "master_head": "d091373c 2026-12-30T13:37:20+01:00"
+   "master_head": "7e825cb8 2026-12-30T13:47:22+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "d091373c9bc74be9120ee16ff508badbcfa1cd25"
+   "sha": "7e825cb8fad078164ba351bf236363148a98ddc1"
   },
   "commits": [
+   {
+    "sha": "7e825cb8",
+    "date": "2026-12-30T13:47:22+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: map plan firebase and architecture"
+   },
    {
     "sha": "d091373c",
     "date": "2026-12-30T13:37:20+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T10:26:44+01:00",
     "author": "nimmsel23",
     "subject": "Build the Plan catalog directly from its Yuhonas gitlink"
-   },
-   {
-    "sha": "31ee23ba",
-    "date": "2026-12-13T10:18:03+01:00",
-    "author": "nimmsel23",
-    "subject": "Install Vercel Web Analytics from #92"
    }
   ],
   "activity": [
@@ -233,39 +233,39 @@
    },
    {
     "day": "2026-12-30",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-30T12:37:25Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52751463948",
-    "sha": "d091373"
-   },
    {
     "name": "Check (Plan)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-30T12:37:25Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52751463836",
-    "sha": "d091373"
+    "created_at": "2026-12-30T12:47:31Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52753100827",
+    "sha": "7e825cb"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-30T12:47:31Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52753100798",
+    "sha": "7e825cb"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "workflow_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-30T10:38:37Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52732576503",
-    "sha": "101e8bd"
+    "conclusion": "skipped",
+    "created_at": "2026-12-30T12:38:11Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52751585246",
+    "sha": "d091373"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -293,7 +293,7 @@
     "number": 93,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-14T21:31:56Z",
-    "updated_at": "2026-12-29T13:00:17Z",
+    "updated_at": "2026-12-30T12:37:56Z",
     "labels": [
      "dashboard"
     ],
@@ -421,7 +421,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 64 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 65 hinter) — Auto-Promote kann nicht vorspulen"
    },
    {
     "level": "yellow",
