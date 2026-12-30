@@ -2,6 +2,19 @@
 
 Stand: 2026-11-09
 
+## Dokumentationskarte
+
+- [`FIREBASE.md`](FIREBASE.md): Hosting-Targets, Firebase-Projekt und
+  delegierte Mini-App-Deploys.
+- [`PLAN-COACH-INTEGRATION.md`](PLAN-COACH-INTEGRATION.md): Ownership,
+  Verbraucher und gemeinsame Datenverträge.
+- [`TRAINING-UNDER-PLAN.md`](TRAINING-UNDER-PLAN.md): Trainings-Apps unter Plan.
+- [`DEPLOY.md`](DEPLOY.md): Installierbarkeit und Releaseweg.
+- Cloud-Function-Quellen bleiben bei ihren Ownern: 6Pack-Functions in
+  [6pack-dev](https://github.com/Vital-OS/6pack-dev/blob/master/docs/CLOUD-FUNCTIONS.md),
+  Fitness-Functions in
+  [fitness-functions](https://github.com/Vital-OS/fitness-functions/blob/master/docs/CLOUD-FUNCTIONS.md).
+
 ## Backend-Breakthrough (2026-11-09)
 
 Fitness und Fuel wuchsen aus Python-„Agent“-Modulen (`fitness-agent` /

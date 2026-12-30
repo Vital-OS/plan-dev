@@ -12,8 +12,11 @@
   zuständige Design-Doku.
 - Release und Installierbarkeit:
   [`docs/DEPLOY.md`](docs/DEPLOY.md). Plan besitzt kein eigenes Firebase-
-  Hosting- oder Cloud-Functions-Deployment; Firebase- und Function-Verträge
-  in den Owner-Repos dokumentieren statt sie hier zu duplizieren.
+  Cloud-Functions-Quellrepo: Hosting-Konfiguration und 6Pack-Deploy-Workflows
+  liegen hier, während deren Function-Code in `6pack-dev` bleibt.
+  Fitness-Functions liegen in `fitness-functions`; Rules gehören zum
+  VitalOS-Owner. Function-Verträge beim jeweiligen Quellcode-Owner dokumentieren,
+  hier den delegierten Hosting- und Workflow-Weg.
 
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. CI-Spine: Check auf PR und auf `master` → Org-Bot mergt grün → Deploy
 
