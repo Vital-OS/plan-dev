@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2027-01-01T13:08:19+00:00",
+  "generated_at": "2027-01-01T18:22:53+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2026-12-31T12:40:30Z",
+   "pushed_at": "2027-01-01T18:22:32Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 65,
+   "dev_behind": 66,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-14T11:35:51+01:00",
    "dev_head": "c62f8ca4 2026-12-14T11:35:51+01:00",
-   "master_head": "7e825cb8 2026-12-30T13:47:22+01:00"
+   "master_head": "387f9dc4 2027-01-01T19:22:26+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7e825cb8fad078164ba351bf236363148a98ddc1"
+   "sha": "387f9dc4fc0b2da89bc640ef165785cada743e07"
   },
   "commits": [
+   {
+    "sha": "387f9dc4",
+    "date": "2027-01-01T19:22:26+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "docs: projektübergreifende Wiederverwendung und direkte Pushes festlegen"
+   },
    {
     "sha": "7e825cb8",
     "date": "2026-12-30T13:47:22+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T10:30:23+01:00",
     "author": "nimmsel23",
     "subject": "Include approved exercise YAML in the Plan catalog"
-   },
-   {
-    "sha": "93832153",
-    "date": "2026-12-13T10:26:44+01:00",
-    "author": "nimmsel23",
-    "subject": "Build the Plan catalog directly from its Yuhonas gitlink"
    }
   ],
   "activity": [
@@ -233,18 +233,38 @@
    },
    {
     "day": "2027-01-01",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Plan)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2027-01-01T18:22:34Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53179924933",
+    "sha": "387f9dc"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2027-01-01T18:22:34Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53179924782",
+    "sha": "387f9dc"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2027-01-01T09:40:37Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53120668134",
+    "created_at": "2027-01-01T18:08:39Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53178183648",
     "sha": "7e825cb"
    },
    {
@@ -253,28 +273,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2027-01-01T08:54:03Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53115788717",
-    "sha": "7e825cb"
-   },
-   {
-    "name": "Check (Plan)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-30T12:47:31Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52753100827",
-    "sha": "7e825cb"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-30T12:47:31Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52753100798",
+    "created_at": "2027-01-01T17:19:51Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53172255921",
     "sha": "7e825cb"
    },
    {
@@ -420,14 +420,8 @@
   "signals": [
    {
     "level": "red",
-    "key": "ci:Check (Plan):master",
-    "text": "„Check (Plan)“ auf master ist rot (failure, 7e825cb)",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/52753100827"
-   },
-   {
-    "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 65 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 66 hinter) — Auto-Promote kann nicht vorspulen"
    },
    {
     "level": "yellow",
