@@ -1,5 +1,22 @@
 # Plan development and Fitness integration
 
+## Gemeinsames Frontend von Fitness, Plan und Coach
+
+- Bei jeder Quellcodeänderung die betroffenen Aufrufer und ähnliche Implementierungen
+  in den drei Projekten prüfen. Im berührten Bereich schrittweise Duplikate abbauen.
+  Gleiche Dateinamen allein belegen keine Austauschbarkeit.
+- Fitness-dev pflegt gemeinsame Fitness-UI wie ExerciseSearchInput, Anatomie und
+  Trainingsprotokoll. Plan-dev pflegt Editor und Planlogik. Coach-dev verantwortet
+  Klientenauswahl, Rechte und Zuweisung. App-spezifische Daten und Aktionen über
+  Props oder Adapter anbinden. Keine gegenseitigen Importzyklen einführen.
+- Gemeinsamen Code an der Quelle ändern und Importpfad, Schnittstelle und Beispiel
+  dort dokumentieren. Tatsächliche Alias-Auflösung prüfen. Erst die Quelle testen
+  und veröffentlichen, dann betroffene Verbraucher gezielt aktualisieren und testen.
+  Keine ganzen Quellbäume kopieren. Im Abschlussbericht die Wiederverwendung oder
+  den Grund für getrennte Implementierungen nennen.
+- Geprüfte Änderungen mit origin/master abgleichen und direkt auf master pushen.
+  Keine neuen PRs anlegen, keine Force-Pushes. Anschließend CI prüfen.
+
 ## Dokumentationsvertrag
 
 - Jede Verhaltensänderung, Erweiterung, Architektur-, Datenvertrags- oder
@@ -18,7 +35,7 @@
   VitalOS-Owner. Function-Verträge beim jeweiligen Quellcode-Owner dokumentieren,
   hier den delegierten Hosting- und Workflow-Weg.
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. CI-Spine: Check auf PR und auf `master` → Org-Bot mergt grün → Deploy
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Nach dem Push CI prüfen.
 
 - Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
   `docs/TRAINING-UNDER-PLAN.md`. Session-Logging bleibt fitness-dev.
