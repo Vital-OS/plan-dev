@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2027-01-01T18:22:53+00:00",
+  "generated_at": "2027-01-02T11:43:19+00:00",
   "repo": "Vital-OS/plan-dev",
   "meta": {
    "name": "plan-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/plan-dev",
-   "pushed_at": "2027-01-01T18:22:32Z",
+   "pushed_at": "2027-01-01T18:23:01Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/plan-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-12-12",
-    "n": 0
-   },
-   {
     "day": "2026-12-13",
-    "n": 15
+    "n": 1
    },
    {
     "day": "2026-12-14",
@@ -234,27 +230,21 @@
    {
     "day": "2027-01-01",
     "n": 1
+   },
+   {
+    "day": "2027-01-02",
+    "n": 0
    }
   ],
   "workflows": [
    {
-    "name": "Check (Plan)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2027-01-01T18:22:34Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53179924933",
-    "sha": "387f9dc"
-   },
-   {
-    "name": "Live Deploy (Plan master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2027-01-01T18:22:34Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53179924782",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-02T10:49:48Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53286909938",
     "sha": "387f9dc"
    },
    {
@@ -263,19 +253,29 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2027-01-01T18:08:39Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53178183648",
-    "sha": "7e825cb"
+    "created_at": "2027-01-02T06:13:41Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53258715216",
+    "sha": "387f9dc"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Check (Plan)",
     "branch": "master",
-    "event": "schedule",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2027-01-01T18:22:34Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53179924933",
+    "sha": "387f9dc"
+   },
+   {
+    "name": "Live Deploy (Plan master)",
+    "branch": "master",
+    "event": "push",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2027-01-01T17:19:51Z",
-    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53172255921",
-    "sha": "7e825cb"
+    "created_at": "2027-01-01T18:22:34Z",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53179924782",
+    "sha": "387f9dc"
    },
    {
     "name": "Preview Plan",
@@ -293,7 +293,7 @@
     "number": 93,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-14T21:31:56Z",
-    "updated_at": "2026-12-31T12:40:29Z",
+    "updated_at": "2027-01-01T18:22:59Z",
     "labels": [
      "dashboard"
     ],
@@ -418,6 +418,12 @@
  "assessment": {
   "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Plan):master",
+    "text": "„Check (Plan)“ auf master ist rot (failure, 387f9dc)",
+    "url": "https://github.com/Vital-OS/plan-dev/actions/runs/53179924933"
+   },
    {
     "level": "red",
     "key": "diverged",
